@@ -13,7 +13,8 @@ Plataforma web para que estudiantes y profesores reserven equipos y espacios de 
 
 | Documento | Ubicación | Créditos |
 |-----------|-----------|----------|
-| PRD | [`docs/prd/prd.md`](docs/prd/prd.md) | Equipo |
+| PRD | [`docs/prd/prd.md`](docs/prd/prd.md) · huecos [`docs/prd/huecos-prd.md`](docs/prd/huecos-prd.md) | Equipo |
+| Catálogo demo | [`catalogo_demo_estudiantes/`](catalogo_demo_estudiantes/) | Base para Supabase |
 | Brand board | [`docs/diseno/brand-board.html`](docs/diseno/brand-board.html) · [`brand-board.jpg`](docs/diseno/brand-board.jpg) | Paula Hidalgo, Amelia Duclos |
 | Sistema de diseño | [`DESIGN.md`](DESIGN.md) | Paula Hidalgo, Amelia Duclos (identidad); Ismael Zambrano (repo) |
 
@@ -46,8 +47,9 @@ Plataforma web para que estudiantes y profesores reserven equipos y espacios de 
 
 - `[1]` Revisión actual (local + GitHub + recomendaciones)
 - `[2]` Actualizar repo y estado (`docs/estado.md`)
+- `[3]` Actualizar PRD (auditoría + plantillas; ver `docs/prd/huecos-prd.md`)
 - `[9]` Cerrar sesión (guardar y checklist para cerrar Cursor)
-- `[3]`–`[8]` libres
+- `[4]`–`[8]` libres
 
 ## Hooks de commits (autoría humana)
 

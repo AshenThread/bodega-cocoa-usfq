@@ -17,6 +17,9 @@ cd "$ROOT"
 SCRIPT_AUTHOR="Ismael Zambrano"
 SCRIPT_NAME="menu.sh"
 ESTADO_FILE="$ROOT/docs/estado.md"
+PRD_FILE="$ROOT/docs/prd/prd.md"
+HUECOS_FILE="$ROOT/docs/prd/huecos-prd.md"
+CATEGORIES_CSV="$ROOT/catalogo_demo_estudiantes/csv/categories.csv"
 REPO_URL="https://github.com/AshenThread/bodega-cocoa-usfq"
 
 red()  { printf '\033[0;31m%s\033[0m\n' "$*"; }
@@ -282,6 +285,212 @@ opcion_libre() {
   pause
 }
 
+# --- Opción 3: Actualizar PRD (auditoría + plantillas) ---
+
+prd_audit() {
+  cyn "▸ Archivos"
+  for f in "$PRD_FILE" "$HUECOS_FILE" "$CATEGORIES_CSV"; do
+    if [[ -f "$f" ]]; then
+      grn "  ✓ ${f#$ROOT/}"
+    else
+      red "  ✗ FALTA ${f#$ROOT/}"
+    fi
+  done
+  echo
+
+  cyn "▸ Secciones clave en prd.md"
+  if [[ -f "$PRD_FILE" ]]; then
+    if grep -q 'PRD:REGLAS-DIAS' "$PRD_FILE"; then
+      grn "  ✓ Bloque PRD:REGLAS-DIAS"
+    else
+      ylw "  · Falta bloque PRD:REGLAS-DIAS (plantilla)"
+    fi
+    if grep -q 'PRD:PREGUNTAS' "$PRD_FILE"; then
+      grn "  ✓ Bloque PRD:PREGUNTAS"
+    else
+      ylw "  · Falta bloque PRD:PREGUNTAS (plantilla)"
+    fi
+    if grep -q 'PRD:INFRA' "$PRD_FILE"; then
+      grn "  ✓ Bloque PRD:INFRA (Supabase/Render)"
+    else
+      ylw "  · Falta bloque PRD:INFRA (plantilla)"
+    fi
+    if grep -qiE 'assets|stock_items|kits' "$PRD_FILE"; then
+      grn "  ✓ Menciona assets / stock_items / kits"
+    else
+      ylw "  · No menciona tipos de unidad del catálogo"
+    fi
+    if grep -qiE 'aprobar|rechaz' "$PRD_FILE"; then
+      grn "  ✓ Menciona aprobación/rechazo admin"
+    else
+      red "  ✗ No menciona aprobación/rechazo"
+    fi
+    if grep -qi 'pedido multi' "$PRD_FILE" || grep -qi 'multi-ítem' "$PRD_FILE"; then
+      grn "  ✓ Pedido multi-ítem documentado"
+    else
+      ylw "  · Reforzar pedido multi-ítem"
+    fi
+  fi
+  echo
+
+  cyn "▸ Huecos abiertos (docs/prd/huecos-prd.md)"
+  if [[ -f "$HUECOS_FILE" ]]; then
+    local abiertos
+    abiertos="$(grep -E '\| H[0-9]+ \|' "$HUECOS_FILE" | grep -c '| Abierto |' || true)"
+    echo "  Abiertos: $abiertos"
+    echo
+    grep -E '\| H[0-9]+ \|' "$HUECOS_FILE" | grep '| Abierto |' | head -n 5 | while IFS= read -r line; do
+      echo "  · $line"
+    done
+  else
+    red "  Sin archivo de huecos."
+  fi
+}
+
+prd_apply_templates() {
+  if [[ ! -f "$PRD_FILE" ]]; then
+    red "No existe $PRD_FILE"
+    return 1
+  fi
+  if [[ ! -f "$CATEGORIES_CSV" ]]; then
+    red "No existe $CATEGORIES_CSV"
+    return 1
+  fi
+
+  python3 - "$PRD_FILE" "$CATEGORIES_CSV" "$HUECOS_FILE" <<'PY'
+import csv, re, sys
+from datetime import date
+from pathlib import Path
+
+prd_path = Path(sys.argv[1])
+cats_path = Path(sys.argv[2])
+huecos_path = Path(sys.argv[3])
+text = prd_path.read_text(encoding="utf-8")
+
+# categories (skip BOM)
+rows = []
+with cats_path.open(encoding="utf-8-sig", newline="") as f:
+    for row in csv.DictReader(f):
+        name = (row.get("name") or "").strip()
+        if name:
+            rows.append(name)
+
+table_lines = [
+    "| Categoría | Días retiro permitidos | Días devolución permitidos | Notas | Estado |",
+    "|-----------|------------------------|----------------------------|-------|--------|",
+]
+for name in rows:
+    note = "Cliente: ejemplo no devolver sábados" if name == "Cámaras" else ""
+    table_lines.append(f"| {name} | PENDIENTE | PENDIENTE | {note} | Abierto |")
+table_lines.append(
+    "| *(default sin regla)* | Lun–Vie (supuesto) | Lun–Vie (supuesto) | Hasta confirmar | Supuesto |"
+)
+table = "\n".join(table_lines)
+
+block = f"""<!-- PRD:REGLAS-DIAS -->
+### 4.4 Matriz de días de retiro y devolución (por categoría)
+
+Fuente de categorías: `catalogo_demo_estudiantes` ({len(rows)} categorías).  
+**No inventar valores del cliente:** celdas en `PENDIENTE` hasta confirmar.  
+**Supuesto temporal:** si una categoría no tiene regla, se asume **Lun–Vie** para retiro y devolución.
+
+{table}
+
+Checklist operativo de pendientes: [`docs/prd/huecos-prd.md`](huecos-prd.md).
+<!-- /PRD:REGLAS-DIAS -->"""
+
+pattern = re.compile(
+    r"<!-- PRD:REGLAS-DIAS -->.*?<!-- /PRD:REGLAS-DIAS -->",
+    re.S,
+)
+if pattern.search(text):
+    text = pattern.sub(block, text)
+    action = "actualizado"
+else:
+    # Insert before section 5 if possible
+    m = re.search(r"\n## 5\. Fuera de alcance", text)
+    if m:
+        text = text[: m.start()] + "\n" + block + "\n" + text[m.start() :]
+    else:
+        text = text.rstrip() + "\n\n" + block + "\n"
+    action = "insertado"
+
+meses = [
+    "enero", "febrero", "marzo", "abril", "mayo", "junio",
+    "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre",
+]
+hoy = date.today()
+fecha_es = f"{hoy.day} de {meses[hoy.month - 1]} de {hoy.year}"
+text = re.sub(r"\*\*Fecha:\*\*.*", f"**Fecha:** {fecha_es}", text, count=1)
+text = re.sub(
+    r"\*\*Versión:\*\*.*",
+    "**Versión:** 1.1 (reglas de reserva + catálogo demo)",
+    text,
+    count=1,
+)
+
+prd_path.write_text(text, encoding="utf-8")
+
+if huecos_path.exists():
+    h = huecos_path.read_text(encoding="utf-8")
+    stamp = date.today().isoformat()
+    h2, n = re.subn(
+        r"\*\*Última revisión menú \[3\]:\*\*.*",
+        f"**Última revisión menú [3]:** {stamp} (plantilla REGLAS-DIAS {action})",
+        h,
+        count=1,
+    )
+    if n:
+        huecos_path.write_text(h2, encoding="utf-8")
+
+print(f"OK: bloque REGLAS-DIAS {action} ({len(rows)} categorías).")
+PY
+}
+
+opcion_3_prd() {
+  cls
+  bold "════════════════════════════════════════"
+  bold "  3 · Actualizar PRD (auditoría + plantillas)"
+  bold "════════════════════════════════════════"
+  echo
+  echo "  Autoría script: $SCRIPT_AUTHOR"
+  echo
+
+  prd_audit
+  echo
+
+  cyn "▸ Top pendientes para ir llenando"
+  if [[ -f "$HUECOS_FILE" ]]; then
+    grep -E '\| H[0-9]+ \|' "$HUECOS_FILE" | grep '| Abierto |' | head -n 5 | sed 's/^/  /'
+  fi
+  echo
+  ylw "  Confirmado con cliente: pedido multi-ítem + admin aprueba/rechaza (manual)."
+  echo
+
+  local ans="n"
+  read -r -p "¿Aplicar/refrescar plantillas al PRD ahora? [s/N]: " ans || true
+
+  if [[ "${ans:-}" =~ ^[sS]$ ]]; then
+    echo
+    if prd_apply_templates; then
+      grn "Plantillas aplicadas."
+      echo
+      prd_audit
+    else
+      red "No se pudieron aplicar las plantillas."
+    fi
+  else
+    ylw "Sin cambios de plantilla. Revisa docs/prd/huecos-prd.md y completa a mano."
+  fi
+
+  echo
+  cyn "▸ Siguiente"
+  echo "  1. Llena celdas PENDIENTE de la matriz de días cuando el cliente confirme."
+  echo "  2. Actualiza estados en docs/prd/huecos-prd.md."
+  echo "  3. Usa [2] para commit + push a GitHub."
+  pause
+}
+
 mostrar_menu() {
   cls
   bold "╔════════════════════════════════════════╗"
@@ -294,7 +503,7 @@ mostrar_menu() {
   echo
   echo "  [1] Revisión actual (local + GitHub + recomendaciones)"
   echo "  [2] Actualizar repo y estado"
-  echo "  [3] (libre)"
+  echo "  [3] Actualizar PRD (auditoría + plantillas)"
   echo "  [4] (libre)"
   echo "  [5] (libre)"
   echo "  [6] (libre)"
@@ -318,7 +527,8 @@ main() {
     case "${op:-}" in
       1) opcion_1_revision ;;
       2) opcion_2_actualizar ;;
-      3|4|5|6|7|8) opcion_libre "$op" ;;
+      3) opcion_3_prd ;;
+      4|5|6|7|8) opcion_libre "$op" ;;
       9) opcion_9_cerrar ;;
       0) echo "Hasta luego."; exit 0 ;;
       *) ylw "Opción no válida."; sleep 1 ;;

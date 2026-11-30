@@ -11,7 +11,7 @@
 
 | Archivo | Descripción | Autor |
 |---------|-------------|-------|
-| `menu.sh` | Hoja de comandos (revisión, sync, cierre de sesión) | Ismael Zambrano |
+| `menu.sh` | Hoja de comandos (revisión, sync, PRD opción 3, cierre de sesión) | Ismael Zambrano |
 
 Todo script nuevo en esta carpeta debe declarar en su cabecera:
 
