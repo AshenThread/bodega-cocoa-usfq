@@ -1,11 +1,34 @@
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
+import { useAuth } from '../context/AuthContext'
+import { useCart } from '../context/CartContext'
 import { supabase } from '../lib/supabase'
 import type { KitRow } from '../types/catalog'
 
 export function KitsPage() {
+  const { user } = useAuth()
+  const { addLine } = useCart()
   const [kits, setKits] = useState<KitRow[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
+  const [msg, setMsg] = useState<string | null>(null)
+  const [busyId, setBusyId] = useState<number | null>(null)
+
+  async function handleAddKit(kit: KitRow) {
+    if (!user) {
+      setMsg('Inicia sesión para reservar.')
+      return
+    }
+    setBusyId(kit.id)
+    setMsg(null)
+    const result = await addLine({
+      kind: 'kit',
+      kitId: kit.id,
+      label: kit.name,
+    })
+    setBusyId(null)
+    setMsg(result ?? `Kit «${kit.name}» agregado al carrito.`)
+  }
 
   useEffect(() => {
     let cancelled = false
@@ -51,6 +74,15 @@ export function KitsPage() {
           No se pudieron cargar los kits: {error}
         </div>
       )}
+      {msg && (
+        <p
+          className={`form-msg ${msg.includes('agregado') ? 'form-msg--info' : 'form-msg--error'}`}
+        >
+          {msg}{' '}
+          {msg.includes('agregado') && <Link to="/carrito">Ver carrito</Link>}
+          {msg.includes('Inicia sesión') && <Link to="/login">Entrar</Link>}
+        </p>
+      )}
       {!loading && !error && kits.length === 0 && (
         <div className="state-block">No hay kits en el catálogo.</div>
       )}
@@ -92,6 +124,15 @@ export function KitsPage() {
                   ))}
                 </ul>
               )}
+              <button
+                type="button"
+                className="btn btn--primary"
+                style={{ marginTop: 12, width: '100%' }}
+                disabled={busyId === kit.id}
+                onClick={() => void handleAddKit(kit)}
+              >
+                Reservar kit
+              </button>
             </div>
           </article>
         ))}

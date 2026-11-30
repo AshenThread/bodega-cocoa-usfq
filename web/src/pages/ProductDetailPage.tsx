@@ -1,16 +1,67 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { StatusBadge } from '../components/StatusBadge'
+import { useAuth } from '../context/AuthContext'
+import { useCart } from '../context/CartContext'
 import { supabase } from '../lib/supabase'
 import type { AssetUnit, CatalogItem, StockItem } from '../types/catalog'
 
 export function ProductDetailPage() {
   const { slug } = useParams<{ slug: string }>()
+  const { user } = useAuth()
+  const { addLine } = useCart()
   const [product, setProduct] = useState<CatalogItem | null>(null)
   const [assets, setAssets] = useState<AssetUnit[]>([])
   const [stock, setStock] = useState<StockItem[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
+  const [actionMsg, setActionMsg] = useState<string | null>(null)
+  const [busyKey, setBusyKey] = useState<string | null>(null)
+
+  async function handleAddAsset(unit: AssetUnit) {
+    if (!product) return
+    if (!user) {
+      setActionMsg('Inicia sesión para reservar.')
+      return
+    }
+    if (unit.status !== 'disponible') {
+      setActionMsg('Solo se pueden agregar unidades disponibles.')
+      return
+    }
+    setBusyKey(`a-${unit.id}`)
+    setActionMsg(null)
+    const result = await addLine({
+      kind: 'asset',
+      assetId: unit.id,
+      productId: product.id,
+      label: `${unit.name}${unit.serial_number ? ` · ${unit.serial_number}` : ` · ID ${unit.id}`}`,
+    })
+    setBusyKey(null)
+    setActionMsg(result ?? 'Agregado al carrito.')
+  }
+
+  async function handleAddStock(row: StockItem) {
+    if (!product) return
+    if (!user) {
+      setActionMsg('Inicia sesión para reservar.')
+      return
+    }
+    if (row.quantity < 1) {
+      setActionMsg('Sin stock disponible.')
+      return
+    }
+    setBusyKey(`s-${row.id}`)
+    setActionMsg(null)
+    const result = await addLine({
+      kind: 'stock',
+      stockItemId: row.id,
+      productId: product.id,
+      label: row.name,
+      quantity: 1,
+    })
+    setBusyKey(null)
+    setActionMsg(result ?? 'Agregado al carrito.')
+  }
 
   useEffect(() => {
     if (!slug) return
@@ -135,6 +186,20 @@ export function ProductDetailPage() {
             <p className="detail__desc">Sin descripción en el catálogo demo.</p>
           )}
 
+          {actionMsg && (
+            <p
+              className={`form-msg ${actionMsg.includes('Agregado') ? 'form-msg--info' : 'form-msg--error'}`}
+            >
+              {actionMsg}{' '}
+              {actionMsg.includes('Agregado') && (
+                <Link to="/carrito">Ver carrito</Link>
+              )}
+              {actionMsg.includes('Inicia sesión') && (
+                <Link to="/login">Entrar</Link>
+              )}
+            </p>
+          )}
+
           {assets.length > 0 && (
             <>
               <h2 className="section-title">Unidades con serie</h2>
@@ -152,7 +217,19 @@ export function ProductDetailPage() {
                           : ''}
                       </div>
                     </div>
-                    <StatusBadge status={unit.status} />
+                    <div className="unit-item__actions">
+                      <StatusBadge status={unit.status} />
+                      <button
+                        type="button"
+                        className="btn btn--primary"
+                        disabled={
+                          unit.status !== 'disponible' || busyKey === `a-${unit.id}`
+                        }
+                        onClick={() => void handleAddAsset(unit)}
+                      >
+                        Reservar
+                      </button>
+                    </div>
                   </li>
                 ))}
               </ul>
@@ -171,7 +248,19 @@ export function ProductDetailPage() {
                         <div className="unit-item__serial">{row.notes}</div>
                       )}
                     </div>
-                    <span className="badge badge--muted">Cantidad {row.quantity}</span>
+                    <div className="unit-item__actions">
+                      <span className="badge badge--muted">
+                        Cantidad {row.quantity}
+                      </span>
+                      <button
+                        type="button"
+                        className="btn btn--primary"
+                        disabled={row.quantity < 1 || busyKey === `s-${row.id}`}
+                        onClick={() => void handleAddStock(row)}
+                      >
+                        Reservar
+                      </button>
+                    </div>
                   </li>
                 ))}
               </ul>

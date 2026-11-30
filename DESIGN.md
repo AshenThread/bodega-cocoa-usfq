@@ -24,33 +24,40 @@ Plataforma clara, institucional y directa. El rojo USFQ marca las acciones princ
 
 ## Principios
 
-1. El estado de un equipo o reserva debe entenderse al instante.
+1. El estado de un equipo o reserva debe entenderse al instante (texto + color, nunca solo color).
 2. Respetar la identidad visual del brand board (rojo, negro, blanco, tipografías definidas).
 3. Acciones primarias siempre en rojo USFQ.
 4. Nada automatizado en el flujo de aprobación (según el cliente).
-5. Transparencia controlada: el usuario ve mantenimiento; el admin ve daño/extravío.
+5. Transparencia controlada: el usuario ve mantenimiento; el admin ve daño/extravío / baja.
 
 ## Colores
 
-| Nombre       | Hex       | Uso |
-|--------------|-----------|-----|
-| Rojo USFQ    | `#E11B22` | Botones primarios, acentos, títulos destacados |
-| Negro        | `#231F20` | Textos principales, fondos oscuros, encabezados |
-| Gris         | `#939598` | Textos secundarios, bordes, elementos neutros |
-| Blanco       | `#FFFFFF` | Fondos, tarjetas, contraste |
-| Success      | `#16A34A` | Disponible / Aprobada / éxito |
-| Warning      | `#F59E0B` | En mantenimiento / Pendiente / carga prolongada |
-| Danger       | `#DC2626` | Rechazada / error / atrasada (admin) |
+| Nombre       | Hex       | Contraste s/ blanco | Uso |
+|--------------|-----------|---------------------|-----|
+| Rojo USFQ    | `#E11B22` | (blanco sobre rojo OK) | Botones primarios, acentos, títulos destacados |
+| Negro        | `#231F20` | ≥ 4.5:1 | Textos principales, fondos oscuros, encabezados |
+| Gris         | `#939598` | &lt; 4.5:1 | Solo bordes y elementos neutros — **no** como texto crítico |
+| Gris texto   | `#5C5E60` | ≥ 4.5:1 | Textos secundarios legibles |
+| Blanco       | `#FFFFFF` | — | Fondos, contraste |
+| Success      | `#15803D` | **5.02:1** | Texto/badge Disponible / Aprobada / Completada / éxito |
+| Warning      | `#B45309` | **5.02:1** | Texto/badge En mantenimiento / Pendiente / Atrasada |
+| Danger       | `#DC2626` | **≈ 4.8:1** | Texto/badge Rechazada / error / Dañado / Extraviado |
+
+> Corrección v1.2: los valores anteriores `#16A34A` (≈ 3.3:1) y `#F59E0B` (≈ 2.2:1) **no** cumplen 4.5:1 como texto sobre blanco. Quedan reemplazados por `#15803D` y `#B45309` en brand board, tokens y UI.
 
 Contraste de texto: negro sobre blanco y blanco sobre rojo/negro cumplen ≥ 4.5:1. No usar gris `#939598` como único color de texto sobre fondos claros para contenido crítico.
 
 ## Tipografía
 
-| Familia | Pesos | Uso |
-|---------|-------|-----|
-| Helvetica / Helvetica Neue | Light, Regular, Bold | UI, cuerpo, botones, navegación |
-| Baskerville | Regular | Títulos secundarios y citas |
-| University Roman | Regular | Uso institucional / títulos de marca puntuales |
+Familias de marca (print / referencia) y **alternativas web con licencia** (obligatorias en producto):
+
+| Rol | Referencia de marca | Web (licencia) | Uso |
+|-----|---------------------|----------------|-----|
+| Sans UI | Helvetica / Helvetica Neue | **IBM Plex Sans** (SIL OFL) | UI, cuerpo, botones, navegación |
+| Serif | Baskerville | **Libre Baskerville** (SIL OFL) | Títulos secundarios y citas |
+| Display | University Roman | **Cinzel** (SIL OFL) | Lockups de marca / títulos institucionales puntuales |
+
+Cargar desde Google Fonts (o self-host OFL). No depender de Helvetica/Baskerville/University Roman instaladas en el sistema: no están garantizadas ni licenciadas para web.
 
 | Token | Tamaño | Uso |
 |-------|--------|-----|
@@ -89,9 +96,10 @@ Contraste de texto: negro sobre blanco y blanco sobre rojo/negro cumplen ≥ 4.5
   --color-rojo-hover: #C4101C;
   --color-negro: #231F20;
   --color-gris: #939598;
+  --color-gris-texto: #5C5E60;
   --color-blanco: #FFFFFF;
-  --color-success: #16A34A;
-  --color-warning: #F59E0B;
+  --color-success: #15803D;
+  --color-warning: #B45309;
   --color-danger: #DC2626;
 
   --radius-sm: 4px;
@@ -113,9 +121,9 @@ Contraste de texto: negro sobre blanco y blanco sobre rojo/negro cumplen ≥ 4.5
   --text-2xl: 32px;
   --text-3xl: 40px;
 
-  --font-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --font-serif: "Baskerville", "Times New Roman", serif;
-  --font-display: "University Roman", serif;
+  --font-sans: "IBM Plex Sans", system-ui, sans-serif;
+  --font-serif: "Libre Baskerville", Georgia, serif;
+  --font-display: "Cinzel", "Libre Baskerville", serif;
 }
 ```
 
@@ -129,26 +137,29 @@ Contraste de texto: negro sobre blanco y blanco sobre rojo/negro cumplen ≥ 4.5
 
 ### Campos
 - Fondo blanco, borde `#939598`, radio 4px, texto `#231F20`
-- Label arriba en Helvetica Regular 14px
+- Label arriba en IBM Plex Sans Regular 14px
 - Focus: borde `#E11B22`
 - Error: borde `#DC2626` + mensaje debajo en danger
-- Placeholder en gris; nunca sustituye al label
+- Placeholder en gris texto; nunca sustituye al label
 
 ### Tarjeta de equipo / espacio
 - Foto (1–2), nombre, **ID único** de la unidad
 - Badge de estado de ítem (Disponible / En mantenimiento)
 - Botón “Reservar equipo” (deshabilitado si no aplica)
-- Ítems dañados/extraviados: no se muestran al usuario; solo en admin
+- Ítems dañados/extraviados/baja: no se muestran al usuario; solo en admin
 
-### Estados de reserva (alineados al PRD)
+### Estados de reserva (alineados al PRD §4.1)
 
-| Estado | Color | Texto visible |
-|--------|-------|---------------|
-| En carrito | Gris | En carrito |
-| Pendiente | Warning | Pendiente de aprobación |
-| Aprobada | Success | Aprobada |
-| Rechazada | Danger | Rechazada |
-| Cancelada | Gris | Cancelada |
+| Estado | Código PRD | Color | Texto visible |
+|--------|------------|-------|---------------|
+| En carrito | `en_carrito` | Gris texto `#5C5E60` | En carrito |
+| Pendiente de aprobación | `pendiente` | Warning `#B45309` | Pendiente de aprobación |
+| Aprobada | `aprobada` | Success `#15803D` | Aprobada |
+| Rechazada | `rechazada` | Danger `#DC2626` | Rechazada |
+| Cancelada | `cancelada` | Gris texto `#5C5E60` | Cancelada |
+| En préstamo | `en_prestamo` | Success `#15803D` | En préstamo |
+| Atrasada | `atrasada` | Warning `#B45309` | Atrasada |
+| Completada | `completada` | Success `#15803D` | Completada |
 
 ### Estados de ítem (inventario)
 
@@ -158,6 +169,7 @@ Contraste de texto: negro sobre blanco y blanco sobre rojo/negro cumplen ≥ 4.5
 | En mantenimiento | Usuario y admin | Warning | En mantenimiento |
 | Dañado | Solo admin | Danger | Dañado |
 | Extraviado | Solo admin | Danger | Extraviado |
+| Baja | Solo admin | Danger | Baja |
 
 ### Estados de interfaz
 
@@ -171,7 +183,7 @@ Contraste de texto: negro sobre blanco y blanco sobre rojo/negro cumplen ≥ 4.5
 ## Datos y textos
 
 - Fechas: `DD/MM/YYYY`
-- Horarios: formato 24h (`HH:mm`)
+- Horarios: formato 24h (`HH:mm`); slots de retiro/devolución dentro de **09:00–18:00** lun–vie (PRD)
 - Cantidades: enteros; IDs de equipo siempre visibles en tarjetas y PDF
 - Estados: exactamente los textos de las tablas anteriores
 - Nombre de producto en UI y título de página: **Bodega COCOA USFQ**
@@ -184,7 +196,8 @@ Directo, claro e institucional.
 “Reserva el equipo que necesitas.”  
 “Tu reserva fue aprobada. Descarga el PDF.”  
 “Este equipo está en mantenimiento.”  
-“Tu carrito expira en 60 minutos.”
+“Tu carrito expira en 60 minutos.”  
+“La bodega atiende de 09:00 a 18:00.”
 
 **Así no**  
 “Request processed.”  
@@ -194,7 +207,7 @@ Lenguaje ambiguo o en inglés en la UI principal.
 
 ## Accesibilidad
 
-- Contraste mínimo 4.5:1 en texto.
+- Contraste mínimo **4.5:1** en todo texto (incluidos badges de estado).
 - Botones e inputs táctiles ≥ 44 px de altura.
 - Estados no solo por color (texto + icono/badge).
 - Focus visible en teclado (borde rojo USFQ).
@@ -203,12 +216,13 @@ Lenguaje ambiguo o en inglés en la UI principal.
 
 - Aprobaciones automáticas.
 - Ocultar equipos en mantenimiento al usuario.
-- Mostrar “dañado” o “extraviado” a usuarios finales.
+- Mostrar “dañado”, “extraviado” o “baja” a usuarios finales.
 - Renovaciones de reservas.
 - Interfaz solo en un dispositivo.
 - Librerías de UI (Tailwind, Bootstrap, MUI, etc.) salvo indicación contraria.
 - Colores o tipografías fuera de este sistema.
+- Usar `#16A34A` o `#F59E0B` como color de texto.
 
 ---
 
-Este `DESIGN.md` está alineado con el brand board y con los estados/reglas del PRD. Créditos de identidad visual: **Paula Hidalgo** y **Amelia Duclos**.
+Este `DESIGN.md` está alineado con el brand board y con el ciclo de estados/reglas del PRD v1.2. Créditos de identidad visual: **Paula Hidalgo** y **Amelia Duclos**.

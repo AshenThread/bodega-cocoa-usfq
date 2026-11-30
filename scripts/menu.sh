@@ -424,7 +424,7 @@ fecha_es = f"{hoy.day} de {meses[hoy.month - 1]} de {hoy.year}"
 text = re.sub(r"\*\*Fecha:\*\*.*", f"**Fecha:** {fecha_es}", text, count=1)
 text = re.sub(
     r"\*\*Versión:\*\*.*",
-    "**Versión:** 1.1 (reglas de reserva + catálogo demo)",
+    "**Versión:** 1.2 (ciclo de estados, reglas con cifras, prioridad 2 dic)",
     text,
     count=1,
 )

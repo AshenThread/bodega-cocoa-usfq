@@ -4,17 +4,23 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Brand Board — Bodega COCOA USFQ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=IBM+Plex+Sans:wght@300;400;500;700&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --rojo: #E11B22;
       --negro: #231F20;
       --gris: #939598;
+      --gris-texto: #5C5E60;
       --blanco: #FFFFFF;
-      --success: #16A34A;
-      --warning: #F59E0B;
+      /* Texto sobre blanco ≥ 4.5:1 (antes #16A34A ≈3.3:1 y #F59E0B ≈2.2:1) */
+      --success: #15803D;
+      --warning: #B45309;
       --danger: #DC2626;
-      --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
-      --serif: Baskerville, "Times New Roman", serif;
+      --sans: "IBM Plex Sans", system-ui, sans-serif;
+      --serif: "Libre Baskerville", Georgia, serif;
+      --display: "Cinzel", "Libre Baskerville", serif;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -171,6 +177,7 @@
 
     .type-helvetica { font-family: var(--sans); font-size: 28px; font-weight: 700; }
     .type-baskerville { font-family: var(--serif); font-size: 26px; }
+    .type-display { font-family: var(--display); font-size: 28px; letter-spacing: 0.04em; }
     .type-scale {
       display: flex;
       flex-wrap: wrap;
@@ -298,7 +305,7 @@
       text-transform: uppercase;
     }
 
-    .pill.gris { color: #5C5E60; }
+    .pill.gris { color: var(--gris-texto); }
     .pill.ok { color: var(--success); }
     .pill.warn { color: var(--warning); }
     .pill.bad { color: var(--danger); }
@@ -398,15 +405,16 @@
       padding: 14px;
     }
 
-    .voice-box h4 {
+    .voice-box h3 {
+      font-family: var(--sans);
       font-size: 12px;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       margin-bottom: 10px;
     }
 
-    .voice-box.yes h4 { color: var(--success); }
-    .voice-box.no h4 { color: var(--danger); }
+    .voice-box.yes h3 { color: var(--success); }
+    .voice-box.no h3 { color: var(--danger); }
 
     .voice-box ul {
       padding-left: 18px;
@@ -472,21 +480,43 @@
             <div class="meta"><strong>Blanco</strong><code>#FFFFFF — fondos y contraste</code></div>
           </div>
         </div>
+        <div class="swatches" style="margin-top:12px">
+          <div class="swatch">
+            <div class="chip" style="background:#15803D"></div>
+            <div class="meta"><strong>Success</strong><code>#15803D — 5.02:1 s/ blanco · texto de estado</code></div>
+          </div>
+          <div class="swatch">
+            <div class="chip" style="background:#B45309"></div>
+            <div class="meta"><strong>Warning</strong><code>#B45309 — 5.02:1 s/ blanco · texto de estado</code></div>
+          </div>
+          <div class="swatch">
+            <div class="chip" style="background:#DC2626"></div>
+            <div class="meta"><strong>Danger</strong><code>#DC2626 — ≈4.8:1 s/ blanco · error / rechazo</code></div>
+          </div>
+          <div class="swatch">
+            <div class="chip" style="background:#5C5E60"></div>
+            <div class="meta"><strong>Gris texto</strong><code>#5C5E60 — secundario legible (≥4.5:1)</code></div>
+          </div>
+        </div>
         <p style="margin-top:14px;font-size:13px;color:#5C5E60">
-          Contraste de texto ≥ 4.5:1 (negro sobre blanco; blanco sobre rojo/negro).
-          Semánticos: Success <code>#16A34A</code> · Warning <code>#F59E0B</code> · Danger <code>#DC2626</code>.
+          Contraste de texto ≥ 4.5:1. Semánticos anteriores
+          <code>#16A34A</code> / <code>#F59E0B</code> no se usan como texto.
         </p>
       </section>
 
       <section>
         <h2>Tipografía</h2>
         <div class="type-row">
-          <div class="name">Helvetica — UI y cuerpo</div>
+          <div class="name">IBM Plex Sans (OFL) — UI y cuerpo · ref. Helvetica</div>
           <div class="type-helvetica">Aa Bb Cc 123</div>
         </div>
         <div class="type-row">
-          <div class="name">Baskerville — títulos secundarios</div>
+          <div class="name">Libre Baskerville (OFL) — títulos secundarios · ref. Baskerville</div>
           <div class="type-baskerville">Reserva con claridad</div>
+        </div>
+        <div class="type-row">
+          <div class="name">Cinzel (OFL) — display / marca · ref. University Roman</div>
+          <div class="type-display">BODEGA COCOA</div>
         </div>
         <div class="type-scale">
           Escala:
@@ -518,13 +548,16 @@
         </div>
 
         <div>
-          <h3 style="font-family:var(--sans);font-size:14px;margin-bottom:10px">Estados de una reserva</h3>
+          <h3 style="font-family:var(--sans);font-size:14px;margin-bottom:10px">Estados de una reserva (PRD §4.1)</h3>
           <div class="states">
-            <div class="state"><span>En carrito</span><span class="pill gris">Gris</span></div>
-            <div class="state"><span>Pendiente de aprobación</span><span class="pill warn">Warning</span></div>
-            <div class="state"><span>Aprobada</span><span class="pill ok">Success</span></div>
-            <div class="state"><span>Rechazada</span><span class="pill bad">Danger</span></div>
-            <div class="state"><span>Cancelada</span><span class="pill gris">Gris</span></div>
+            <div class="state"><span>En carrito</span><span class="pill gris">#5C5E60</span></div>
+            <div class="state"><span>Pendiente de aprobación</span><span class="pill warn">#B45309</span></div>
+            <div class="state"><span>Aprobada</span><span class="pill ok">#15803D</span></div>
+            <div class="state"><span>Rechazada</span><span class="pill bad">#DC2626</span></div>
+            <div class="state"><span>Cancelada</span><span class="pill gris">#5C5E60</span></div>
+            <div class="state"><span>En préstamo</span><span class="pill ok">#15803D</span></div>
+            <div class="state"><span>Atrasada</span><span class="pill warn">#B45309</span></div>
+            <div class="state"><span>Completada</span><span class="pill ok">#15803D</span></div>
           </div>
         </div>
       </div>
@@ -567,7 +600,7 @@
       <p style="margin-bottom:14px;font-size:14px">Directo, claro e institucional.</p>
       <div class="voice">
         <div class="voice-box yes">
-          <h4>Así sí</h4>
+          <h3>Así sí</h3>
           <ul>
             <li>“Reserva el equipo que necesitas.”</li>
             <li>“Tu reserva fue aprobada. Descarga el PDF.”</li>
@@ -575,7 +608,7 @@
           </ul>
         </div>
         <div class="voice-box no">
-          <h4>Así no</h4>
+          <h3>Así no</h3>
           <ul>
             <li>“Request processed.”</li>
             <li>“Item unavailable.”</li>

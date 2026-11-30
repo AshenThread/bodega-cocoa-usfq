@@ -47,13 +47,30 @@ Plataforma web para que estudiantes y profesores reserven equipos y espacios de 
 ## Reglas clave del MVP
 
 - Sin aprobación automática: todo lo decide el administrador.
+- Ciclo de estados: En carrito → Pendiente → Aprobada/Rechazada/Cancelada → En préstamo → Completada (o Atrasada).
 - Cada unidad de equipo tiene ID único (aunque sea del mismo modelo).
-- Carrito multi-ítem con expiración a 1 hora.
-- Cancelación con mínimo 1 hora de anticipación.
-- Horarios en formato 24 horas.
-- Responsive prioritario en interfaz de usuario y de administrador.
-- Colores y tipografías solo los definidos en `DESIGN.md`.
+- Carrito multi-ítem con expiración a 60 minutos; cancelación ≥ 60 min antes del retiro.
+- Bodega: lun–vie 09:00–18:00 (supuesto); UI en 24h; tolerancia de devolución 30 min.
+- Reportes Excel (.xlsx) para admin (reservas e inventario).
+- Colores y tipografías solo los definidos en `DESIGN.md` (contraste texto ≥ 4.5:1; fuentes OFL).
 - Sin librerías de UI (Tailwind, Bootstrap, MUI, etc.) salvo indicación contraria.
+
+## Prioridad 2 de diciembre (Avance #3)
+
+Ver [`docs/prd/prd.md`](docs/prd/prd.md) §3.1 — **P0** ya en código:
+
+1. Entra con un usuario demo (abajo) o regístrate con `@usfq.edu.ec`.
+2. Reserva unidades/kits → Carrito → Enviar a aprobación.
+3. En **Admin**, aprueba o rechaza.
+
+### Usuarios demo (Supabase Auth)
+
+| Rol | Correo | Contraseña |
+|-----|--------|------------|
+| Admin | `admin.demo@usfq.edu.ec` | `BodegaAdmin2026!` |
+| Estudiante | `estudiante.demo@usfq.edu.ec` | `BodegaEstudiante2026!` |
+
+Solo para pruebas del curso; cámbialas antes de un entorno real.
 
 ## Épicas del MVP
 

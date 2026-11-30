@@ -11,6 +11,33 @@
         ],
         "createdAt": "2026-11-26T03:26:28.209Z",
         "reason": "Brand board documental: muestra paleta USFQ (rojo/negro/gris oficiales) y mockups; texto de UI legible ya usa #5C5E60 / #D0D1D2."
+      },
+      {
+        "rule": "tiny-text",
+        "value": "*",
+        "files": [
+          "docs/diseno/brand-board.html"
+        ],
+        "createdAt": "2026-11-30T16:47:38.564Z",
+        "reason": "Brand board documental: labels de sección y pills de muestra usan escala compacta a propósito; no es UI de producto."
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "docs/diseno/brand-board.html"
+        ],
+        "createdAt": "2026-11-30T16:47:38.591Z",
+        "reason": "Brand board: h2 son labels uppercase de sección (12px), no jerarquía de producto; el display está en el hero."
+      },
+      {
+        "rule": "skipped-heading",
+        "value": "*",
+        "files": [
+          "docs/diseno/brand-board.html"
+        ],
+        "createdAt": "2026-11-30T16:47:38.617Z",
+        "reason": "Brand board: cajas de tono usan subtítulos locales; se corrige a h3 en el mismo cambio."
       }
     ]
   }
