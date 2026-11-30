@@ -33,6 +33,33 @@ function validateInstitutionalEmail(email: string): string | null {
   return null
 }
 
+/** Traduce mensajes habituales de Auth (Supabase los devuelve en inglés). */
+function translateAuthError(message: string): string {
+  const lower = message.toLowerCase()
+  if (lower.includes('invalid login credentials')) {
+    return 'Correo o contraseña incorrectos'
+  }
+  if (lower.includes('email not confirmed')) {
+    return 'Confirma tu correo antes de iniciar sesión'
+  }
+  if (lower.includes('user already registered')) {
+    return 'Este correo ya está registrado'
+  }
+  if (lower.includes('password should be at least')) {
+    return 'La contraseña debe tener al menos 8 caracteres'
+  }
+  if (lower.includes('signup is disabled')) {
+    return 'El registro está deshabilitado'
+  }
+  if (lower.includes('email rate limit') || lower.includes('over_email_send_rate_limit')) {
+    return 'Demasiados intentos. Espera un momento e inténtalo de nuevo'
+  }
+  if (lower.includes('network') || lower.includes('failed to fetch')) {
+    return 'No se pudo conectar. Revisa tu conexión e inténtalo de nuevo'
+  }
+  return message
+}
+
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<Session | null>(null)
   const [profile, setProfile] = useState<Profile | null>(null)
@@ -99,7 +126,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       email: email.trim().toLowerCase(),
       password,
     })
-    return error?.message ?? null
+    return error ? translateAuthError(error.message) : null
   }
 
   async function signUp(email: string, password: string, fullName: string) {
@@ -115,7 +142,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         data: { full_name: fullName.trim() },
       },
     })
-    if (error) return error.message
+    if (error) return translateAuthError(error.message)
     if (!data.session) {
       return 'Revisa tu correo para confirmar la cuenta, o inicia sesión si ya está activa.'
     }

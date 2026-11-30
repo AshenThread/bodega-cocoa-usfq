@@ -25,7 +25,9 @@ export function ProductCard({ item }: Props) {
             </span>
           )}
           {item.stock_units > 0 && (
-            <span className="badge badge--muted">Stock {item.stock_units}</span>
+            <span className="badge badge--muted">
+              Existencias {item.stock_units}
+            </span>
           )}
           {item.serialized_units === 0 && item.stock_units === 0 && (
             <span className="badge badge--warning">Sin unidades libres</span>

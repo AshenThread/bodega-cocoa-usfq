@@ -166,7 +166,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
       const { error } = await supabase.from('order_items').insert(row)
       if (error) {
-        if (error.code === '23505') return 'Ese ítem ya está en el carrito'
+        if (error.code === '23505') return 'Ese artículo ya está en el carrito'
         return error.message
       }
       await touchExpiry(order.id)
@@ -199,7 +199,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
       if (new Date(input.pickupAt) >= new Date(input.returnAt)) {
         return 'La devolución debe ser después del retiro'
       }
-      if (!cart.order_items?.length) return 'Agrega al menos un ítem'
+      if (!cart.order_items?.length) return 'Agrega al menos un artículo'
 
       const { error } = await supabase
         .from('orders')

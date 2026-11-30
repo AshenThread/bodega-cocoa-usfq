@@ -26,7 +26,7 @@ export function Layout() {
             {user && (
               <NavLink to="/mis-reservas">Mis reservas</NavLink>
             )}
-            {isAdmin && <NavLink to="/admin">Admin</NavLink>}
+            {isAdmin && <NavLink to="/admin">Administración</NavLink>}
             {!loading && !user && <NavLink to="/login">Entrar</NavLink>}
             {user && (
               <button

@@ -18,7 +18,7 @@ export function AdminOrdersPage() {
     setError(null)
     const { data, error: fetchError } = await supabase
       .from('orders')
-      .select('*, order_items(*), profiles(email, full_name)')
+      .select('*, order_items(*), profiles!orders_user_id_fkey(email, full_name)')
       .neq('status', 'en_carrito')
       .order('created_at', { ascending: false })
 
@@ -68,7 +68,7 @@ export function AdminOrdersPage() {
   return (
     <>
       <section className="page-hero">
-        <h1>Panel admin</h1>
+        <h1>Panel de administración</h1>
         <p>
           Revisa cada pedido y aprueba o rechaza de forma manual. Nada
           automatizado.

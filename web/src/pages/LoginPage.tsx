@@ -41,7 +41,7 @@ export function LoginPage() {
       <h1>{mode === 'login' ? 'Iniciar sesión' : 'Crear cuenta'}</h1>
       <p className="auth-panel__lead">
         Solo correos institucionales <strong>@usfq.edu.ec</strong>. El primer
-        usuario registrado queda como administrador (bootstrap del demo).
+        usuario registrado queda como administrador (arranque de la demo).
       </p>
 
       <form className="form-stack" onSubmit={onSubmit}>

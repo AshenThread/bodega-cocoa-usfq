@@ -47,7 +47,7 @@ export function ProductDetailPage() {
       return
     }
     if (row.quantity < 1) {
-      setActionMsg('Sin stock disponible.')
+      setActionMsg('Sin existencias disponibles.')
       return
     }
     setBusyKey(`s-${row.id}`)
@@ -175,7 +175,7 @@ export function ProductDetailPage() {
             )}
             {product.stock_units > 0 && (
               <span className="badge badge--muted">
-                Stock {product.stock_units}
+                Existencias {product.stock_units}
               </span>
             )}
           </div>
@@ -183,7 +183,9 @@ export function ProductDetailPage() {
           {product.description ? (
             <p className="detail__desc">{product.description}</p>
           ) : (
-            <p className="detail__desc">Sin descripción en el catálogo demo.</p>
+            <p className="detail__desc">
+              Sin descripción en el catálogo de demostración.
+            </p>
           )}
 
           {actionMsg && (
@@ -238,7 +240,7 @@ export function ProductDetailPage() {
 
           {stock.length > 0 && (
             <>
-              <h2 className="section-title">Stock por cantidad</h2>
+              <h2 className="section-title">Existencias por cantidad</h2>
               <ul className="unit-list">
                 {stock.map((row) => (
                   <li key={row.id} className="unit-item">

@@ -127,7 +127,9 @@ export function MyOrdersPage() {
               ))}
             </ul>
             {order.admin_note && (
-              <p className="panel__meta">Nota admin: {order.admin_note}</p>
+              <p className="panel__meta">
+                Nota del administrador: {order.admin_note}
+              </p>
             )}
             {(order.status === 'pendiente' || order.status === 'aprobada') && (
               <button

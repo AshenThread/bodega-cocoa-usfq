@@ -64,8 +64,8 @@ export function CatalogPage() {
       <section className="page-hero">
         <h1>Catálogo de equipos</h1>
         <p>
-          Demo del inventario COCOA: 30 productos del catálogo de estudiantes,
-          con estado de unidades y fotos desde Supabase.
+          Inventario COCOA de demostración: 30 productos del catálogo de
+          estudiantes, con estado de unidades y fotos desde Supabase.
         </p>
       </section>
 

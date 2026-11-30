@@ -63,8 +63,8 @@ export function KitsPage() {
       <section className="page-hero">
         <h1>Kits</h1>
         <p>
-          Conjuntos prestables del catálogo demo. Cada kit muestra su contenido
-          (producto × cantidad).
+          Conjuntos prestables del catálogo de demostración. Cada kit muestra su
+          contenido (producto × cantidad).
         </p>
       </section>
 

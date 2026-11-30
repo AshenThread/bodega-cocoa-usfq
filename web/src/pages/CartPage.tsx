@@ -86,7 +86,7 @@ export function CartPage() {
         <div className="cart-layout">
           <div className="panel">
             <div className="panel__head">
-              <h2>Ítems</h2>
+              <h2>Artículos</h2>
               {cart && <OrderStatusBadge status={cart.status} />}
             </div>
             {expiresLabel && (
@@ -99,9 +99,11 @@ export function CartPage() {
                     <div className="unit-item__name">{item.label}</div>
                     <div className="unit-item__serial">
                       Cantidad {item.quantity}
-                      {item.asset_id ? ` · asset #${item.asset_id}` : ''}
+                      {item.asset_id ? ` · unidad #${item.asset_id}` : ''}
                       {item.kit_id ? ` · kit #${item.kit_id}` : ''}
-                      {item.stock_item_id ? ` · stock #${item.stock_item_id}` : ''}
+                      {item.stock_item_id
+                        ? ` · existencia #${item.stock_item_id}`
+                        : ''}
                     </div>
                   </div>
                   <button
