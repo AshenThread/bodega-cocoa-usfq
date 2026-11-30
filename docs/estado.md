@@ -1,9 +1,10 @@
 # Estado del proyecto — Bodega COCOA USFQ
 
 - **Actualizado:** 2026-11-30
-- **Nota:** MVP demo catálogo — Supabase `bodega-cocoa-usfq` + app `web/` lista para Render
+- **Nota:** MVP demo catálogo en vivo en Render
 - **Rama:** `main`
 - **Repo:** https://github.com/AshenThread/bodega-cocoa-usfq
+- **Demo:** https://bodega-cocoa-catalogo.onrender.com
 - **Supabase:** https://gptxccsgblbuwbljgqox.supabase.co (bucket `catalogo`, seed `catalogo_demo.sql`)
 - **Scripts (autoría):** Ismael Zambrano — `menu.sh`
 

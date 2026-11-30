@@ -13,7 +13,7 @@ Catálogo público alimentado por Supabase (`v_catalogo` / `v_kits`) a partir de
 |-------|---------|
 | App | [`web/`](web/) — Vite + React + TypeScript |
 | Datos | Proyecto Supabase `bodega-cocoa-usfq` |
-| Host | Render static site (`render.yaml`) |
+| Host | https://bodega-cocoa-catalogo.onrender.com (`render.yaml`) |
 
 ### Correr en local
 
