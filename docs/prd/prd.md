@@ -204,13 +204,13 @@ Checklist operativo de pendientes: [`docs/prd/huecos-prd.md`](huecos-prd.md).
 - Nada automatizado en el flujo de aprobación.
 
 <!-- PRD:INFRA -->
-### 9.1 Infra y datos (documentado, no implementado en este documento)
+### 9.1 Infra y datos (implementado para demo catálogo)
 
 | Pieza | Decisión |
 |-------|----------|
 | Catálogo | `catalogo_demo_estudiantes` (SQL + CSV + fotos) |
-| Base de datos | Supabase (Postgres + Storage bucket `catalogo`) |
-| App web | Render |
+| Base de datos | Supabase proyecto `bodega-cocoa-usfq` · `https://gptxccsgblbuwbljgqox.supabase.co` · bucket `catalogo` |
+| App web | Render · https://bodega-cocoa-catalogo.onrender.com · código en `web/` |
 | Pendiente de diseño | Tablas de usuarios, pedidos/reservas, líneas de pedido, políticas RLS de escritura |
 <!-- /PRD:INFRA -->
 

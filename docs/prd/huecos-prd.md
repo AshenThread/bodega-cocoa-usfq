@@ -1,7 +1,7 @@
 # Huecos del PRD — cola operativa
 
 **Proyecto:** Bodega COCOA USFQ  
-**Última revisión menú [3]:** 2026-11-30 (plantilla REGLAS-DIAS actualizado)
+**Última revisión menú [3]:** 2026-11-30 (plantilla REGLAS-DIAS actualizado; H14/H15 cerrados)
 **Fuente oficial:** [`prd.md`](prd.md) v1.1  
 
 Estados: `Abierto` | `Parcial` | `Cerrado`  
@@ -24,8 +24,8 @@ Al confirmar un dato con el cliente, cambia el estado aquí y refleja el valor e
 | H11 | Dominio correo institucional | Abierto | Supuesto: USFQ |
 | H12 | Aprobación parcial por línea vs pedido completo | Abierto | Supuesto actual: pedido completo |
 | H13 | Modelo de espacios (estudio TV, etc.) en catálogo | Abierto | |
-| H14 | Proyecto Supabase creado + URL | Abierto | Tú lo creas |
-| H15 | Deploy Render | Abierto | Tú lo configuras |
+| H14 | Proyecto Supabase creado + URL | Cerrado | `bodega-cocoa-usfq` · https://gptxccsgblbuwbljgqox.supabase.co |
+| H15 | Deploy Render | Cerrado | https://bodega-cocoa-catalogo.onrender.com |
 
 ## Confirmado (no tocar sin cliente)
 
