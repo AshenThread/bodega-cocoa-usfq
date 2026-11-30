@@ -1,19 +1,17 @@
 # Estado del proyecto — Bodega COCOA USFQ
 
-- **Actualizado:** 2026-11-30 11:15:34 -05
-- **Nota:** Repo actualizado vía menú opción 2
+- **Actualizado:** 2026-11-30 11:19:12 -05
+- **Nota:** Sesión cerrada — listo para continuar después
 - **Rama:** `main`
 - **Repo:** https://github.com/AshenThread/bodega-cocoa-usfq
-- **Demo:** https://bodega-cocoa-catalogo.onrender.com
-- **Supabase:** https://gptxccsgblbuwbljgqox.supabase.co
 - **GitHub:** Sincronizado con origin/main
-- **Commit:** `f40d7b2`
+- **Commit:** `7a087e7`
 - **Scripts (autoría):** Ismael Zambrano — `menu.sh`
 
 ## Entrega actual
 
-MVP demo catálogo (Supabase + Render) · PRD v1.1 con H14/H15 cerrados.
+Avance #2 — PRD, brand board y sistema de diseño.
 
 ## Próximo
 
-Avance #3 — auth, pedidos, aprobación admin, notificaciones y PDF.
+Avance #3 — implementación de épicas del MVP.
