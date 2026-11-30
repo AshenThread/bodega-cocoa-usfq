@@ -2,14 +2,40 @@
 
 Sistema de reservas de equipos audiovisuales de la Bodega COCOA — Universidad San Francisco de Quito.
 
-**Proyecto final · Web Development 3 · Avance #2**  
+**Proyecto final · Web Development 3**  
 **Equipo:** Grupo 1 — Ismael Zambrano, Paula Hidalgo, Amelia Duclos
+
+## Demo MVP (catálogo)
+
+Catálogo público alimentado por Supabase (`v_catalogo` / `v_kits`) a partir de [`catalogo_demo_estudiantes/`](catalogo_demo_estudiantes/), desplegado en Render.
+
+| Pieza | Detalle |
+|-------|---------|
+| App | [`web/`](web/) — Vite + React + TypeScript |
+| Datos | Proyecto Supabase `bodega-cocoa-usfq` |
+| Host | Render static site (`render.yaml`) |
+
+### Correr en local
+
+```bash
+cd web
+cp .env.example .env   # completa URL y anon key de Supabase
+npm install
+npm run dev
+```
+
+### Variables de entorno
+
+```
+VITE_SUPABASE_URL=https://<project>.supabase.co
+VITE_SUPABASE_ANON_KEY=<anon_or_publishable_key>
+```
 
 ## Descripción
 
 Plataforma web para que estudiantes y profesores reserven equipos y espacios de forma autónoma, con selección de unidades específicas (ID único), carrito multi-ítem, notificaciones por correo y gestión manual completa por el administrador.
 
-## Entrega Avance #2
+## Documentación Avance #2
 
 | Documento | Ubicación | Créditos |
 |-----------|-----------|----------|
@@ -32,7 +58,7 @@ Plataforma web para que estudiantes y profesores reserven equipos y espacios de 
 ## Épicas del MVP
 
 1. Autenticación y gestión de usuarios
-2. Catálogo e inventario
+2. Catálogo e inventario ← **demo actual**
 3. Proceso de reserva
 4. Aprobación, notificaciones y documentos
 5. Panel de administración
@@ -45,21 +71,6 @@ Plataforma web para que estudiantes y profesores reserven equipos y espacios de 
 ./scripts/menu.sh
 ```
 
-- `[1]` Revisión actual (local + GitHub + recomendaciones)
-- `[2]` Actualizar repo y estado (`docs/estado.md`)
-- `[3]` Actualizar PRD (auditoría + plantillas; ver `docs/prd/huecos-prd.md`)
-- `[9]` Cerrar sesión (guardar y checklist para cerrar Cursor)
-- `[4]`–`[8]` libres
-
-## Hooks de commits (autoría humana)
-
-```bash
-git config core.hooksPath .githooks
-```
-
-- `.githooks/` — limpia/bloquea co-autoría de IA
-- `.cursor/hooks/` — valida `--author` en commits del agente
-
 ## Estado
 
-Documentación del Avance #2 lista (PRD, brand board, DESIGN.md). Pendiente implementación de épicas en el Avance #3.
+Ver [`docs/estado.md`](docs/estado.md).
