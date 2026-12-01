@@ -10,6 +10,12 @@ import {
 } from '../lib/assetStatus'
 import { supabase } from '../lib/supabase'
 
+type ProductImage = {
+  url: string
+  is_primary: boolean
+  sort_order: number
+}
+
 type InventoryRow = {
   id: number
   name: string
@@ -21,10 +27,34 @@ type InventoryRow = {
     name: string
     slug: string
     categories: { name: string } | null
+    product_images: ProductImage[] | null
   } | null
 }
 
 type StatusFilter = 'todas' | AssetStatus
+
+function pickImageUrl(row: InventoryRow): string | null {
+  const images = row.products?.product_images ?? []
+  if (images.length === 0) return null
+  const primary = images.find((img) => img.is_primary)
+  if (primary?.url) return primary.url
+  return [...images].sort((a, b) => a.sort_order - b.sort_order)[0]?.url ?? null
+}
+
+function normalizeStatus(status: string): AssetStatus {
+  if (status === 'mantenimiento') return 'reparacion'
+  if (
+    status === 'disponible' ||
+    status === 'ocupado' ||
+    status === 'reparacion' ||
+    status === 'danado' ||
+    status === 'extraviado' ||
+    status === 'baja'
+  ) {
+    return status
+  }
+  return 'disponible'
+}
 
 export function AdminInventoryPage() {
   const { user, isAdmin, loading: authLoading } = useAuth()
@@ -45,7 +75,20 @@ export function AdminInventoryPage() {
     const { data, error: fetchError } = await supabase
       .from('assets')
       .select(
-        'id, name, serial_number, status, notes, product_id, products(name, slug, categories(name))',
+        `
+        id,
+        name,
+        serial_number,
+        status,
+        notes,
+        product_id,
+        products(
+          name,
+          slug,
+          categories(name),
+          product_images(url, is_primary, sort_order)
+        )
+      `,
       )
       .order('name')
 
@@ -141,7 +184,6 @@ export function AdminInventoryPage() {
       return
     }
 
-    // Si el admin deja disponible/ocupado, re-sincroniza con reservas activas.
     if (draft.status === 'disponible' || draft.status === 'ocupado') {
       await supabase.rpc('sync_asset_status_from_holds', {
         p_asset_id: row.id,
@@ -151,6 +193,36 @@ export function AdminInventoryPage() {
     setOk(
       `Unidad #${row.id} actualizada a ${ASSET_STATUS_LABEL[draft.status]}.`,
     )
+    await load()
+  }
+
+  async function quickSetStatus(row: InventoryRow, status: AssetStatus) {
+    updateDraft(row.id, { status })
+    setBusyId(row.id)
+    setError(null)
+    setOk(null)
+    const notes = drafts[row.id]?.notes ?? row.notes ?? ''
+    const { error: updError } = await supabase
+      .from('assets')
+      .update({
+        status,
+        notes: notes.trim() || null,
+      })
+      .eq('id', row.id)
+
+    setBusyId(null)
+    if (updError) {
+      setError(updError.message)
+      return
+    }
+
+    if (status === 'disponible' || status === 'ocupado') {
+      await supabase.rpc('sync_asset_status_from_holds', {
+        p_asset_id: row.id,
+      })
+    }
+
+    setOk(`Unidad #${row.id} → ${ASSET_STATUS_LABEL[status]}.`)
     await load()
   }
 
@@ -168,14 +240,17 @@ export function AdminInventoryPage() {
     }))
   }
 
+  function toggleFilter(next: StatusFilter) {
+    setStatusFilter((prev) => (prev === next ? 'todas' : next))
+  }
+
   return (
     <>
       <section className="page-hero">
         <h1>Inventario</h1>
         <p>
-          Controla el estado de cada unidad: disponible, ocupado, en
-          reparación, dañado o extraviado. Ocupado se activa solo al
-          reservar.
+          Vista en tarjetas: identifica cada unidad por foto y cambia su
+          estado en un toque.
         </p>
       </section>
 
@@ -183,53 +258,54 @@ export function AdminInventoryPage() {
 
       {!loading && (
         <div className="admin-stats" aria-label="Resumen de inventario">
-          <div className="admin-stats__cell">
+          <button
+            type="button"
+            className={
+              statusFilter === 'todas'
+                ? 'admin-stats__cell admin-stats__cell--btn admin-stats__cell--active'
+                : 'admin-stats__cell admin-stats__cell--btn'
+            }
+            onClick={() => setStatusFilter('todas')}
+          >
             <span className="admin-stats__value">{summary.total}</span>
             <span className="admin-stats__label">Total</span>
-          </div>
-          <div className="admin-stats__cell admin-stats__cell--aprobada">
-            <span className="admin-stats__value">{summary.disponible}</span>
-            <span className="admin-stats__label">Disponibles</span>
-          </div>
-          <div className="admin-stats__cell">
-            <span className="admin-stats__value">{summary.ocupado}</span>
-            <span className="admin-stats__label">Ocupados</span>
-          </div>
-          <div className="admin-stats__cell admin-stats__cell--pendiente">
-            <span className="admin-stats__value">{summary.reparacion}</span>
-            <span className="admin-stats__label">Reparación</span>
-          </div>
-          <div className="admin-stats__cell admin-stats__cell--rechazada">
-            <span className="admin-stats__value">{summary.danado}</span>
-            <span className="admin-stats__label">Dañados</span>
-          </div>
-          <div className="admin-stats__cell admin-stats__cell--rechazada">
-            <span className="admin-stats__value">{summary.extraviado}</span>
-            <span className="admin-stats__label">Extraviados</span>
-          </div>
+          </button>
+          {(
+            [
+              ['disponible', summary.disponible, 'aprobada'],
+              ['ocupado', summary.ocupado, ''],
+              ['reparacion', summary.reparacion, 'pendiente'],
+              ['danado', summary.danado, 'rechazada'],
+              ['extraviado', summary.extraviado, 'rechazada'],
+            ] as const
+          ).map(([status, value, tone]) => (
+            <button
+              key={status}
+              type="button"
+              className={[
+                'admin-stats__cell',
+                'admin-stats__cell--btn',
+                tone ? `admin-stats__cell--${tone}` : '',
+                statusFilter === status ? 'admin-stats__cell--active' : '',
+              ]
+                .filter(Boolean)
+                .join(' ')}
+              onClick={() => toggleFilter(status)}
+              aria-pressed={statusFilter === status}
+            >
+              <span className="admin-stats__value">{value}</span>
+              <span className="admin-stats__label">
+                {ASSET_STATUS_LABEL[status]}
+              </span>
+            </button>
+          ))}
         </div>
       )}
 
       <section className="admin-tools panel" aria-label="Filtros de inventario">
-        <div className="admin-tools__filters">
+        <div className="admin-tools__filters admin-tools__filters--inventory">
           <label className="field">
-            <span>Estado</span>
-            <select
-              value={statusFilter}
-              onChange={(e) =>
-                setStatusFilter(e.target.value as StatusFilter)
-              }
-            >
-              <option value="todas">Todos</option>
-              {ADMIN_ASSET_STATUSES.map((status) => (
-                <option key={status} value={status}>
-                  {ASSET_STATUS_LABEL[status]}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label className="field" style={{ gridColumn: 'span 3' }}>
-            <span>Buscar</span>
+            <span>Buscar unidad</span>
             <input
               type="search"
               value={search}
@@ -237,24 +313,35 @@ export function AdminInventoryPage() {
               placeholder="Nombre, serie, producto o ID"
             />
           </label>
-        </div>
-        <div className="btn-row">
-          <button
-            type="button"
-            className="btn btn--secondary"
-            disabled={loading}
-            onClick={() => void load()}
-          >
-            Actualizar lista
-          </button>
-          <span className="panel__meta" style={{ margin: 0 }}>
-            {filtered.length} unidades
-          </span>
+          <div className="btn-row admin-tools__actions">
+            <button
+              type="button"
+              className="btn btn--secondary"
+              disabled={loading}
+              onClick={() => void load()}
+            >
+              Actualizar
+            </button>
+            {(search || statusFilter !== 'todas') && (
+              <button
+                type="button"
+                className="btn btn--secondary"
+                onClick={() => {
+                  setSearch('')
+                  setStatusFilter('todas')
+                }}
+              >
+                Limpiar filtros
+              </button>
+            )}
+            <span className="panel__meta" style={{ margin: 0 }}>
+              {filtered.length} tarjetas
+            </span>
+          </div>
         </div>
         <p className="field__hint">
-          Dañado y extraviado quedan ocultos del catálogo de estudiantes.
-          Ocupado se pone solo cuando hay una reserva activa (carrito,
-          pendiente, aprobada o en préstamo).
+          Pulsa un contador arriba para filtrar. Dañado y extraviado quedan
+          ocultos del catálogo de estudiantes.
         </p>
       </section>
 
@@ -267,7 +354,7 @@ export function AdminInventoryPage() {
         <div className="state-block">No hay unidades con esos filtros.</div>
       )}
 
-      <div className="order-list">
+      <div className="inventory-grid">
         {filtered.map((row) => {
           const draft = drafts[row.id] ?? {
             status: normalizeStatus(row.status),
@@ -276,51 +363,78 @@ export function AdminInventoryPage() {
           const dirty =
             draft.status !== normalizeStatus(row.status) ||
             draft.notes !== (row.notes ?? '')
+          const imageUrl = pickImageUrl(row)
+          const productName = row.products?.name ?? 'Producto'
+          const category = row.products?.categories?.name ?? 'Sin categoría'
+          const current = normalizeStatus(row.status)
 
           return (
-            <article key={row.id} className="panel">
-              <div className="panel__head">
-                <h2>
-                  #{row.id} · {row.name}
-                </h2>
-                <StatusBadge status={row.status} />
+            <article
+              key={row.id}
+              className={`inventory-card inventory-card--${current}`}
+            >
+              <div className="inventory-card__media">
+                {imageUrl ? (
+                  <img
+                    src={imageUrl}
+                    alt={productName}
+                    width={480}
+                    height={360}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                ) : (
+                  <div className="card__placeholder">Sin foto</div>
+                )}
+                <div className="inventory-card__badge">
+                  <StatusBadge status={row.status} />
+                </div>
+                <span className="inventory-card__id">#{row.id}</span>
               </div>
-              <p className="panel__meta">
-                {row.products?.name ?? 'Producto'}
-                {row.products?.categories?.name
-                  ? ` · ${row.products.categories.name}`
-                  : ''}
-                {row.serial_number ? ` · Serie ${row.serial_number}` : ''}
-              </p>
 
-              <div className="form-stack">
+              <div className="inventory-card__body">
+                <span className="card__category">{category}</span>
+                <h2 className="inventory-card__title">{row.name}</h2>
+                <p className="inventory-card__meta">
+                  {productName}
+                  {row.serial_number ? ` · Serie ${row.serial_number}` : ''}
+                </p>
+
+                <div
+                  className="inventory-card__quick"
+                  role="group"
+                  aria-label={`Estado rápido unidad ${row.id}`}
+                >
+                  {ADMIN_ASSET_STATUSES.map((status) => (
+                    <button
+                      key={status}
+                      type="button"
+                      className={
+                        draft.status === status
+                          ? `inventory-chip inventory-chip--${status} inventory-chip--on`
+                          : `inventory-chip inventory-chip--${status}`
+                      }
+                      disabled={busyId === row.id}
+                      onClick={() => void quickSetStatus(row, status)}
+                      aria-pressed={draft.status === status}
+                      title={ASSET_STATUS_LABEL[status]}
+                    >
+                      {ASSET_STATUS_LABEL[status]}
+                    </button>
+                  ))}
+                </div>
+
                 <label className="field">
-                  <span>Estado</span>
-                  <select
-                    value={draft.status}
-                    onChange={(e) =>
-                      updateDraft(row.id, {
-                        status: e.target.value as AssetStatus,
-                      })
-                    }
-                  >
-                    {ADMIN_ASSET_STATUSES.map((status) => (
-                      <option key={status} value={status}>
-                        {ASSET_STATUS_LABEL[status]}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-                <label className="field">
-                  <span>Nota (visible según estado)</span>
+                  <span>Nota</span>
                   <input
                     value={draft.notes}
                     onChange={(e) =>
                       updateDraft(row.id, { notes: e.target.value })
                     }
-                    placeholder="Ej. lente rayado, en taller, reportado el…"
+                    placeholder="Detalle para el equipo…"
                   />
                 </label>
+
                 <div className="btn-row">
                   <button
                     type="button"
@@ -328,7 +442,7 @@ export function AdminInventoryPage() {
                     disabled={!dirty || busyId === row.id}
                     onClick={() => void saveStatus(row)}
                   >
-                    {busyId === row.id ? 'Guardando…' : 'Guardar estado'}
+                    {busyId === row.id ? 'Guardando…' : 'Guardar nota'}
                   </button>
                   {dirty && (
                     <button
@@ -353,19 +467,4 @@ export function AdminInventoryPage() {
       </div>
     </>
   )
-}
-
-function normalizeStatus(status: string): AssetStatus {
-  if (status === 'mantenimiento') return 'reparacion'
-  if (
-    status === 'disponible' ||
-    status === 'ocupado' ||
-    status === 'reparacion' ||
-    status === 'danado' ||
-    status === 'extraviado' ||
-    status === 'baja'
-  ) {
-    return status
-  }
-  return 'disponible'
 }
