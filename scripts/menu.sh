@@ -1,16 +1,38 @@
 #!/usr/bin/env bash
-# =============================================================================
-# Bodega COCOA USFQ — hoja de comandos del proyecto
-# -----------------------------------------------------------------------------
-# Auditoría / autoría
-#   Autor:     Ismael Zambrano
-#   Equipo:    Grupo 1 (Ismael Zambrano, Paula Hidalgo, Amelia Duclos)
-#   Proyecto:  Bodega COCOA USFQ · Web Development 3
-#   Repo:      https://github.com/AshenThread/bodega-cocoa-usfq
-#   Licencia:  Uso académico del equipo — no redistribuir sin crédito al autor
-# =============================================================================
+# ╔═══════════════════════════════════════════════════════════════════════════╗
+# ║                                                                           ║
+# ║   ██████╗  ██████╗ ██████╗ ███████╗ ██████╗  █████╗                       ║
+# ║   ██╔══██╗██╔═══██╗██╔══██╗██╔════╝██╔════╝ ██╔══██╗                      ║
+# ║   ██████╔╝██║   ██║██║  ██║█████╗  ██║  ███╗███████║                      ║
+# ║   ██╔══██╗██║   ██║██║  ██║██╔══╝  ██║   ██║██╔══██║                      ║
+# ║   ██████╔╝╚██████╔╝██████╔╝███████╗╚██████╔╝██║  ██║                      ║
+# ║   ╚═════╝  ╚═════╝ ╚═════╝ ╚══════╝ ╚═════╝ ╚═╝  ╚═╝                      ║
+# ║                                                                           ║
+# ║              C O C O A   U S F Q  ·  hoja de comandos                     ║
+# ║                                                                           ║
+# ╠═══════════════════════════════════════════════════════════════════════════╣
+# ║  Auditoría / autoría                                                      ║
+# ║                                                                           ║
+# ║    Autor      Ismael Zambrano                                              ║
+# ║    Equipo     Grupo 1 · Ismael Zambrano, Paula Hidalgo, Amelia Duclos     ║
+# ║    Proyecto   Bodega COCOA USFQ · Web Development 3                       ║
+# ║    Repo       github.com/AshenThread/bodega-cocoa-usfq                    ║
+# ║    Licencia   Uso académico del equipo — no redistribuir sin crédito      ║
+# ║                                                                           ║
+# ╠═══════════════════════════════════════════════════════════════════════════╣
+# ║  Mapa del script                                                          ║
+# ║                                                                           ║
+# ║    [1]  Revisión actual     local + GitHub + checklist Avance             ║
+# ║    [2]  Sync repo           add → commit → push → docs/estado.md          ║
+# ║    [3]  PRD                 auditoría + plantillas REGLAS-DIAS            ║
+# ║    [4–8] Libres             reservadas para siguientes avances            ║
+# ║    [9]  Cerrar sesión       guarda estado y sale con checklist            ║
+# ║    [0]  Salir               sale sin cerrar sesión                        ║
+# ║                                                                           ║
+# ╚═══════════════════════════════════════════════════════════════════════════╝
 set -euo pipefail
 
+# ─── Rutas y constantes ─────────────────────────────────────────────────────
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 
@@ -22,12 +44,14 @@ HUECOS_FILE="$ROOT/docs/prd/huecos-prd.md"
 CATEGORIES_CSV="$ROOT/catalogo_demo_estudiantes/csv/categories.csv"
 REPO_URL="https://github.com/AshenThread/bodega-cocoa-usfq"
 
+# ─── Paleta ANSI (salida en terminal) ───────────────────────────────────────
 red()  { printf '\033[0;31m%s\033[0m\n' "$*"; }
 grn()  { printf '\033[0;32m%s\033[0m\n' "$*"; }
 ylw()  { printf '\033[0;33m%s\033[0m\n' "$*"; }
 cyn()  { printf '\033[0;36m%s\033[0m\n' "$*"; }
 bold() { printf '\033[1m%s\033[0m\n' "$*"; }
 
+# ─── Utilidades de UI ───────────────────────────────────────────────────────
 cls() { clear 2>/dev/null || printf '\n'; }
 
 pause() {
@@ -37,6 +61,10 @@ pause() {
   fi
 }
 
+# ┌───────────────────────────────────────────────────────────────────────────┐
+# │  escribir_estado                                                          │
+# │  Regenera docs/estado.md con rama, sync y nota de la sesión.              │
+# └───────────────────────────────────────────────────────────────────────────┘
 escribir_estado() {
   local nota="${1:-Actualización manual}"
   local branch remote_status dirty ahead behind
@@ -72,6 +100,10 @@ Avance #3 — implementación de épicas del MVP.
 EOF
 }
 
+# ┌───────────────────────────────────────────────────────────────────────────┐
+# │  [1]  Revisión actual                                                     │
+# │  Snapshot local + sync GitHub + archivos clave + recomendaciones.         │
+# └───────────────────────────────────────────────────────────────────────────┘
 opcion_1_revision() {
   cls
   bold "════════════════════════════════════════"
@@ -167,6 +199,10 @@ opcion_1_revision() {
   pause
 }
 
+# ┌───────────────────────────────────────────────────────────────────────────┐
+# │  [2]  Actualizar repo y estado                                            │
+# │  Flujo: fetch → add → commit → push → docs/estado.md                      │
+# └───────────────────────────────────────────────────────────────────────────┘
 opcion_2_actualizar() {
   cls
   bold "════════════════════════════════════════"
@@ -196,7 +232,7 @@ opcion_2_actualizar() {
 
   git add -A
   if [[ -n "$(git status --porcelain 2>/dev/null)" ]]; then
-    # Evitar Co-authored-by de IA; autor = identidad Git local
+    # ── Commit: autor = identidad Git local (sin Co-authored-by de IA) ──
     if git commit -m "$msg"; then
       grn "Commit creado: $(git rev-parse --short HEAD)"
       echo "Autor: $(git log -1 --format='%an <%ae>')"
@@ -218,7 +254,7 @@ opcion_2_actualizar() {
   fi
 
   escribir_estado "Repo actualizado vía menú opción 2"
-  # Si estado.md quedó dirty, un segundo commit pequeño
+  # ── Si estado.md quedó dirty → segundo commit mínimo + push ──
   if [[ -n "$(git status --porcelain docs/estado.md 2>/dev/null)" ]]; then
     git add docs/estado.md
     git commit -m "Actualiza docs/estado.md tras sync." || true
@@ -229,6 +265,10 @@ opcion_2_actualizar() {
   pause
 }
 
+# ┌───────────────────────────────────────────────────────────────────────────┐
+# │  [9]  Cerrar sesión                                                       │
+# │  Avisa si hay trabajo sin push, registra estado y checklist de salida.    │
+# └───────────────────────────────────────────────────────────────────────────┘
 opcion_9_cerrar() {
   cls
   bold "════════════════════════════════════════"
@@ -278,6 +318,10 @@ opcion_9_cerrar() {
   exit 0
 }
 
+# ┌───────────────────────────────────────────────────────────────────────────┐
+# │  [4–8]  Slots libres                                                      │
+# │  Placeholder hasta que lleguen más flujos del MVP.                        │
+# └───────────────────────────────────────────────────────────────────────────┘
 opcion_libre() {
   local n="$1"
   cls
@@ -285,8 +329,11 @@ opcion_libre() {
   pause
 }
 
-# --- Opción 3: Actualizar PRD (auditoría + plantillas) ---
+# ═══════════════════════════════════════════════════════════════════════════
+#  [3]  PRD — auditoría + plantillas
+# ═══════════════════════════════════════════════════════════════════════════
 
+# ── Auditoría rápida de prd.md / huecos / categorías ───────────────────────
 prd_audit() {
   cyn "▸ Archivos"
   for f in "$PRD_FILE" "$HUECOS_FILE" "$CATEGORIES_CSV"; do
@@ -347,6 +394,7 @@ prd_audit() {
   fi
 }
 
+# ── Inserta/refresca bloque <!-- PRD:REGLAS-DIAS --> desde categories.csv ──
 prd_apply_templates() {
   if [[ ! -f "$PRD_FILE" ]]; then
     red "No existe $PRD_FILE"
@@ -367,7 +415,7 @@ cats_path = Path(sys.argv[2])
 huecos_path = Path(sys.argv[3])
 text = prd_path.read_text(encoding="utf-8")
 
-# categories (skip BOM)
+# ── Categorías del catálogo demo (UTF-8-SIG por si hay BOM) ──
 rows = []
 with cats_path.open(encoding="utf-8-sig", newline="") as f:
     for row in csv.DictReader(f):
@@ -407,7 +455,7 @@ if pattern.search(text):
     text = pattern.sub(block, text)
     action = "actualizado"
 else:
-    # Insert before section 5 if possible
+    # ── Primera vez: insertar antes de «## 5. Fuera de alcance» ──
     m = re.search(r"\n## 5\. Fuera de alcance", text)
     if m:
         text = text[: m.start()] + "\n" + block + "\n" + text[m.start() :]
@@ -447,6 +495,10 @@ print(f"OK: bloque REGLAS-DIAS {action} ({len(rows)} categorías).")
 PY
 }
 
+# ┌───────────────────────────────────────────────────────────────────────────┐
+# │  [3]  Actualizar PRD                                                      │
+# │  Corre auditoría, lista huecos abiertos y opcionalmente aplica plantillas.│
+# └───────────────────────────────────────────────────────────────────────────┘
 opcion_3_prd() {
   cls
   bold "════════════════════════════════════════"
@@ -491,6 +543,10 @@ opcion_3_prd() {
   pause
 }
 
+# ┌───────────────────────────────────────────────────────────────────────────┐
+# │  Menú principal                                                           │
+# │  Caja ASCII + opciones numeradas. Se redibuja en cada vuelta del loop.    │
+# └───────────────────────────────────────────────────────────────────────────┘
 mostrar_menu() {
   cls
   bold "╔════════════════════════════════════════╗"
@@ -515,6 +571,10 @@ mostrar_menu() {
   printf "Elige una opción: "
 }
 
+# ┌───────────────────────────────────────────────────────────────────────────┐
+# │  main                                                                     │
+# │  Valida repo git y despacha al loop interactivo.                          │
+# └───────────────────────────────────────────────────────────────────────────┘
 main() {
   if ! git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
     red "No es un repo git: $ROOT"

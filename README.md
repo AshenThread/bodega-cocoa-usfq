@@ -57,11 +57,19 @@ Plataforma web para que estudiantes y profesores reserven equipos y espacios de 
 
 ## Prioridad 2 de diciembre (Avance #3)
 
-Ver [`docs/prd/prd.md`](docs/prd/prd.md) §3.1 — **P0** ya en código:
+Ver [`docs/prd/prd.md`](docs/prd/prd.md) §3.1.
 
-1. Entra con un usuario demo (abajo) o regístrate con `@usfq.edu.ec`.
-2. Reserva unidades/kits → Carrito → Enviar a aprobación.
-3. En **Admin**, aprueba o rechaza.
+**App demo:** https://bodega-cocoa-catalogo.onrender.com · local: `cd web && npm run dev`
+
+### Checklist de demo (P0)
+
+1. Abre la app (Render o local) e inicia sesión como **estudiante**.
+2. En Catálogo, abre ≥ 2 productos/unidades (o un kit) y agrégalos al carrito.
+3. Ve a **Carrito**: comentario 20–280 caracteres, retiro/devolución lun–vie 09:00–18:00 → **Enviar a aprobación**.
+4. En **Mis reservas**, confirma estado **Pendiente de aprobación**.
+5. Cierra sesión → entra como **admin** → **Admin**.
+6. Aprueba o rechaza el pedido (≤ 3 clics; nota opcional).
+7. Vuelve a entrar como estudiante y muestra el estado **Aprobada** / **Rechazada**.
 
 ### Usuarios demo (Supabase Auth)
 

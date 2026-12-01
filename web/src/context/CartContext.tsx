@@ -7,6 +7,7 @@ import {
   useState,
   type ReactNode,
 } from 'react'
+import { validateBodegaSchedule } from '../lib/bodegaHours'
 import { supabase } from '../lib/supabase'
 import type { Order, OrderItem } from '../types/orders'
 import { useAuth } from './AuthContext'
@@ -193,12 +194,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
       if (comment.length < 20 || comment.length > 280) {
         return 'El comentario de uso debe tener entre 20 y 280 caracteres'
       }
-      if (!input.pickupAt || !input.returnAt) {
-        return 'Indica fecha/hora de retiro y devolución'
-      }
-      if (new Date(input.pickupAt) >= new Date(input.returnAt)) {
-        return 'La devolución debe ser después del retiro'
-      }
+      const scheduleError = validateBodegaSchedule(input.pickupAt, input.returnAt)
+      if (scheduleError) return scheduleError
       if (!cart.order_items?.length) return 'Agrega al menos un artículo'
 
       const { error } = await supabase

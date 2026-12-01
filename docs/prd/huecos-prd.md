@@ -9,26 +9,26 @@ Al confirmar un dato con el cliente, cambia el estado aquí y refleja el valor e
 
 ## Checklist priorizado
 
-| ID | Tema | Estado | Notas / valor confirmado |
-|----|------|--------|--------------------------|
-| H01 | Matriz días retiro/devolución por las 13 categorías | Abierto | Tabla §4.6; default Lun–Vie (S13) |
-| H02 | Excepciones por producto o kit (¿sí/no?) | Abierto | |
-| H03 | Horario físico Bodega vs UI 24h | Parcial | Supuesto S2: lun–vie **09:00–18:00**; UI 24h |
-| H04 | Kits como un solo ítem de carrito | Parcial | Supuesto S5: sí, una línea |
-| H05 | stock_items: cantidad vs unidad lógica | Parcial | Supuesto S6: por cantidad |
-| H06 | `baja` vs dañado / extraviado | Parcial | Supuesto S8: no prestable; solo admin |
-| H07 | Límite caracteres comentario de uso | Parcial | Supuesto S4: **20–280** |
-| H08 | Contenido exacto del PDF | Parcial | Supuesto S11 |
-| H09 | Duración default bloqueo usuario | Parcial | Supuesto S9: **7 días** |
-| H10 | Feriados / fines de semana / semestre | Parcial | Supuesto S14: bloquear sáb–dom |
-| H11 | Dominio correo institucional | Parcial | Supuesto S1: `@usfq.edu.ec` |
-| H12 | Aprobación parcial por línea vs pedido completo | Parcial | Supuesto S7: pedido completo |
-| H13 | Modelo de espacios (estudio TV, etc.) en catálogo | Parcial | Supuesto S10 |
-| H14 | Proyecto Supabase creado + URL | Cerrado | `bodega-cocoa-usfq` · https://gptxccsgblbuwbljgqox.supabase.co |
-| H15 | Deploy Render | Cerrado | https://bodega-cocoa-catalogo.onrender.com |
-| H16 | Tolerancia de atraso (15–30 min) | Parcial | Fijada en **30 min** (S3) hasta confirmar |
-| H17 | Columnas exactas reportes Excel | Abierto | Supuesto S12: reservas + inventario |
-| H18 | Ciclo de estados de reserva en PRD | Cerrado | §4.1 — 8 estados + transiciones |
+| ID  | Tema                                                | Estado  | Notas / valor confirmado                                                                                             |
+| --- | --------------------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------- |
+| H01 | Matriz días retiro/devolución por las 13 categorías | Abierto | Tabla §4.6; default Lun–Vie (S13)                                                                                    |
+| H02 | Excepciones por producto o kit (¿sí/no?)            | Abierto |                                                                                                                      |
+| H03 | Horario físico Bodega vs UI 24h                     | Cerrado | lun–vie **08:00–17:00**; UI 24h                                                                                      |
+| H04 | Kits como un solo ítem de carrito                   | Cerrado | sí, una línea                                                                                                        |
+| H05 | stock_items: cantidad vs unidad lógica              | Cerrado | por cantidad                                                                                                         |
+| H06 | `baja` vs dañado / extraviado                       | Cerrado | Extraviado o dañado solo ve admin, y no disponible los usuarios                                                      |
+| H07 | Límite caracteres comentario de uso                 | Cerrado | 5 palabras minimo                                                                                                    |
+| H08 | Contenido exacto del PDF                            | Parcial | Detalles del pedido, hora, fecha y cantidad e items especificos, notas de admin (opcional) y fecha maxima de entrega |
+| H09 | Duración default bloqueo usuario                    | Cerrado | **7 días**                                                                                                           |
+| H10 | Feriados / fines de semana / semestre               | Cerrado | loquear sáb–dom y feriados (lo puede cerrar admin desde su panel)                                                    |
+| H11 | Dominio correo institucional                        | Cerrado | `@usfq.edu.ec y @estud.usfq.edu.ec`                                                                                  |
+| H12 | Aprobación parcial por línea vs pedido completo     | Cerrado | Pedido completo                                                                                                      |
+| H13 | Modelo de espacios (estudio TV, etc.) en catálogo   | Abierto | Supuesto S10                                                                                                         |
+| H14 | Proyecto Supabase creado + URL                      | Cerrado | `bodega-cocoa-usfq` · https://gptxccsgblbuwbljgqox.supabase.co                                                       |
+| H15 | Deploy Render                                       | Cerrado | https://bodega-cocoa-catalogo.onrender.com                                                                           |
+| H16 | Tolerancia de atraso (15–30 min)                    | Cerrado | Fijada en **30 min** (S3) hasta confirmar                                                                            |
+| H17 | Columnas exactas reportes Excel                     | Cerrado | Supuesto S12: reservas + inventario                                                                                  |
+| H18 | Ciclo de estados de reserva en PRD                  | Cerrado | §4.1 — 8 estados + transiciones                                                                                      |
 
 ## Confirmado (no tocar sin cliente)
 

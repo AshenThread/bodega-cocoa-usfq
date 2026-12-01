@@ -155,7 +155,8 @@ export function CartPage() {
               />
             </label>
             <p className="field__hint">
-              Horario de bodega (supuesto): lun–vie 09:00–18:00 · formato 24h
+              Retiro y devolución solo lun–vie 09:00–18:00 (formato 24h). Fuera
+              de ese horario el envío se rechaza.
             </p>
             {error && <p className="form-msg form-msg--error">{error}</p>}
             {ok && <p className="form-msg form-msg--info">{ok}</p>}

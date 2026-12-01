@@ -639,6 +639,35 @@ select {
   gap: var(--space-3);
 }
 
+.admin-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: var(--space-3);
+  margin: 0 0 var(--space-4);
+}
+
+.admin-summary__item {
+  background: var(--color-blanco);
+  border: 1px solid rgba(35, 31, 32, 0.08);
+  border-radius: var(--radius-md);
+  padding: var(--space-3);
+  display: grid;
+  gap: 4px;
+}
+
+.admin-summary__value {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 600;
+  color: var(--color-negro);
+  line-height: 1.1;
+}
+
+.admin-summary__label {
+  font-size: var(--text-xs);
+  color: var(--color-gris-texto);
+}
+
 .btn-row {
   display: flex;
   flex-wrap: wrap;

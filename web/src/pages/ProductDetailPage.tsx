@@ -214,8 +214,8 @@ export function ProductDetailPage() {
                         {unit.serial_number
                           ? `Serie ${unit.serial_number}`
                           : `ID ${unit.id}`}
-                        {unit.status === 'mantenimiento' && unit.notes
-                          ? ` · ${unit.notes}`
+                        {unit.status === 'mantenimiento'
+                          ? ` · ${unit.notes?.trim() || 'En mantenimiento — no disponible'}`
                           : ''}
                       </div>
                     </div>
@@ -228,8 +228,13 @@ export function ProductDetailPage() {
                           unit.status !== 'disponible' || busyKey === `a-${unit.id}`
                         }
                         onClick={() => void handleAddAsset(unit)}
+                        title={
+                          unit.status === 'mantenimiento'
+                            ? 'Unidad en mantenimiento'
+                            : undefined
+                        }
                       >
-                        Reservar
+                        {unit.status === 'mantenimiento' ? 'No disponible' : 'Reservar'}
                       </button>
                     </div>
                   </li>
