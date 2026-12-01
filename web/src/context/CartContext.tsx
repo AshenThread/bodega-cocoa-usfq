@@ -171,6 +171,12 @@ export function CartProvider({ children }: { children: ReactNode }) {
       const { error } = await supabase.from('order_items').insert(row)
       if (error) {
         if (error.code === '23505') return 'Ese artículo ya está en el carrito'
+        if (
+          error.message.toLowerCase().includes('no está disponible') ||
+          error.code === 'P0001'
+        ) {
+          return 'Esa unidad ya no está disponible. Elige otra o vuelve al catálogo.'
+        }
         return error.message
       }
       await touchExpiry(order.id)

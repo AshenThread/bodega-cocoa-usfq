@@ -2,6 +2,7 @@ import { HashRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { Layout } from './components/Layout'
 import { AuthProvider } from './context/AuthContext'
 import { CartProvider } from './context/CartContext'
+import { AdminInventoryPage } from './pages/AdminInventoryPage'
 import { AdminOrdersPage } from './pages/AdminOrdersPage'
 import { CartPage } from './pages/CartPage'
 import { CatalogPage } from './pages/CatalogPage'
@@ -26,6 +27,7 @@ export default function App() {
               <Route path="carrito" element={<CartPage />} />
               <Route path="mis-reservas" element={<MyOrdersPage />} />
               <Route path="admin" element={<AdminOrdersPage />} />
+              <Route path="admin/inventario" element={<AdminInventoryPage />} />
               <Route path="*" element={<Navigate to="/" replace />} />
             </Route>
           </Routes>

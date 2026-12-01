@@ -706,6 +706,52 @@ select {
   color: var(--color-danger);
 }
 
+.state-block--ok {
+  color: var(--color-success);
+}
+
+.admin-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-4);
+}
+
+.admin-nav__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid rgba(35, 31, 32, 0.18);
+  background: var(--color-blanco);
+  color: var(--color-negro);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.admin-nav__link:hover {
+  border-color: var(--color-rojo);
+  color: var(--color-rojo);
+}
+
+.admin-nav__link--active {
+  border-color: var(--color-negro);
+  background: var(--color-negro);
+  color: var(--color-blanco);
+}
+
+.admin-nav__link--active:hover {
+  border-color: var(--color-negro);
+  color: var(--color-blanco);
+}
+
+.admin-nav__link:focus-visible {
+  outline: 2px solid var(--color-rojo);
+  outline-offset: 2px;
+}
+
 .detail {
   display: grid;
   gap: var(--space-5);

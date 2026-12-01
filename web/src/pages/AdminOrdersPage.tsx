@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Navigate } from 'react-router-dom'
+import { AdminNav } from '../components/AdminNav'
 import { OrderStatusBadge } from '../components/OrderStatusBadge'
 import { useAuth } from '../context/AuthContext'
 import { validateBodegaSchedule } from '../lib/bodegaHours'
@@ -294,6 +295,8 @@ export function AdminOrdersPage() {
           automatizado.
         </p>
       </section>
+
+      <AdminNav />
 
       {!loading && (
         <div className="admin-stats" aria-label="Resumen de pedidos">

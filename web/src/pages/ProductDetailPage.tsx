@@ -3,6 +3,10 @@ import { Link, useParams } from 'react-router-dom'
 import { StatusBadge } from '../components/StatusBadge'
 import { useAuth } from '../context/AuthContext'
 import { useCart } from '../context/CartContext'
+import {
+  assetStatusHint,
+  isReservableAssetStatus,
+} from '../lib/assetStatus'
 import { supabase } from '../lib/supabase'
 import type { AssetUnit, CatalogItem, StockItem } from '../types/catalog'
 
@@ -24,7 +28,7 @@ export function ProductDetailPage() {
       setActionMsg('Inicia sesión para reservar.')
       return
     }
-    if (unit.status !== 'disponible') {
+    if (!isReservableAssetStatus(unit.status)) {
       setActionMsg('Solo se pueden agregar unidades disponibles.')
       return
     }
@@ -101,7 +105,6 @@ export function ProductDetailPage() {
             .from('assets')
             .select('id, name, serial_number, status, notes')
             .eq('product_id', item.id)
-            .neq('status', 'baja')
             .order('name'),
           supabase
             .from('stock_items')
@@ -214,8 +217,8 @@ export function ProductDetailPage() {
                         {unit.serial_number
                           ? `Serie ${unit.serial_number}`
                           : `ID ${unit.id}`}
-                        {unit.status === 'mantenimiento'
-                          ? ` · ${unit.notes?.trim() || 'En mantenimiento, no disponible'}`
+                        {assetStatusHint(unit.status, unit.notes)
+                          ? ` · ${assetStatusHint(unit.status, unit.notes)}`
                           : ''}
                       </div>
                     </div>
@@ -225,24 +228,28 @@ export function ProductDetailPage() {
                         type="button"
                         className="btn btn--primary"
                         disabled={
-                          unit.status !== 'disponible' || busyKey === `a-${unit.id}`
+                          !isReservableAssetStatus(unit.status) ||
+                          busyKey === `a-${unit.id}`
                         }
                         onClick={() => void handleAddAsset(unit)}
                         title={
-                          unit.status === 'mantenimiento'
-                            ? 'Unidad en mantenimiento'
-                            : undefined
+                          isReservableAssetStatus(unit.status)
+                            ? undefined
+                            : assetStatusHint(unit.status, unit.notes) ||
+                              'Unidad no disponible'
                         }
                       >
-                        {unit.status === 'mantenimiento' ? (
-                          'No disponible'
-                        ) : (
+                        {isReservableAssetStatus(unit.status) ? (
                           <>
                             Reservar equipo
                             <span className="btn__mark" aria-hidden="true">
                               →
                             </span>
                           </>
+                        ) : unit.status === 'ocupado' ? (
+                          'Ocupado'
+                        ) : (
+                          'No disponible'
                         )}
                       </button>
                     </div>

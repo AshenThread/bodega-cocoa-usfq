@@ -15,7 +15,14 @@ export type AssetUnit = {
   id: number
   name: string
   serial_number: string | null
-  status: 'disponible' | 'mantenimiento' | 'baja'
+  status:
+    | 'disponible'
+    | 'ocupado'
+    | 'reparacion'
+    | 'mantenimiento'
+    | 'danado'
+    | 'extraviado'
+    | 'baja'
   notes: string | null
 }
 
