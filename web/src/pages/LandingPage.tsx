@@ -62,7 +62,7 @@ export function LandingPage() {
 
         <div className="landing-hero__band">
           <div className="landing-hero__brand">
-            <h1 className="landing-hero__product">Bodega COCOA USFQ</h1>
+            <h1 className="landing-hero__product">Bodega</h1>
             <p className="landing-hero__line">
               Reserva el equipo audiovisual que necesitas.
             </p>

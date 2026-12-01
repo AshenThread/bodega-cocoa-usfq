@@ -118,9 +118,9 @@ select {
 }
 
 .brand {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
+  display: inline-flex;
+  align-items: center;
+  max-width: min(52vw, 240px);
 }
 
 .brand:focus-visible {
@@ -128,26 +128,12 @@ select {
   outline-offset: 4px;
 }
 
-.brand__bodega {
-  font-size: var(--text-xs);
-  letter-spacing: 0.28em;
-  font-weight: 300;
-  text-transform: uppercase;
-  opacity: 0.85;
-}
-
-.brand__cocoa {
-  font-family: var(--font-display);
-  font-size: 28px;
-  line-height: 1;
-  letter-spacing: 0.04em;
-}
-
-.brand__usfq {
-  font-size: var(--text-xs);
-  letter-spacing: 0.18em;
-  color: var(--color-rojo);
-  font-weight: 700;
+.brand__lockup {
+  width: 100%;
+  height: auto;
+  max-height: 48px;
+  object-fit: contain;
+  object-position: left center;
 }
 
 .nav-toggle {
@@ -1239,6 +1225,14 @@ select {
     width: clamp(96px, 28vw, 140px);
   }
 
+  .brand {
+    max-width: min(58vw, 180px);
+  }
+
+  .brand__lockup {
+    max-height: 40px;
+  }
+
   .landing-hero__frame::after {
     background:
       linear-gradient(
@@ -1293,8 +1287,3 @@ select {
   }
 }
 
-@media (max-width: 640px) {
-  .brand__cocoa {
-    font-size: 24px;
-  }
-}

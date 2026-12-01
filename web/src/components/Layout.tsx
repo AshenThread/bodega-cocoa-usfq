@@ -19,9 +19,16 @@ export function Layout() {
       <header className="site-header">
         <div className="site-header__inner">
           <NavLink to="/" className="brand" aria-label="Bodega COCOA USFQ">
-            <span className="brand__bodega">Bodega</span>
-            <span className="brand__cocoa">COCOA</span>
-            <span className="brand__usfq">USFQ</span>
+            <img
+              className="brand__lockup"
+              src="/logo-cocoa-lockup-440.png"
+              srcSet="/logo-cocoa-lockup-440.png 440w, /logo-cocoa-lockup.png 898w"
+              sizes="(max-width: 720px) 160px, 220px"
+              alt=""
+              width={220}
+              height={55}
+              decoding="async"
+            />
           </NavLink>
           <button
             type="button"
