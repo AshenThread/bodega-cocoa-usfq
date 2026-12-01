@@ -6,6 +6,7 @@ import { AdminOrdersPage } from './pages/AdminOrdersPage'
 import { CartPage } from './pages/CartPage'
 import { CatalogPage } from './pages/CatalogPage'
 import { KitsPage } from './pages/KitsPage'
+import { LandingPage } from './pages/LandingPage'
 import { LoginPage } from './pages/LoginPage'
 import { MyOrdersPage } from './pages/MyOrdersPage'
 import { ProductDetailPage } from './pages/ProductDetailPage'
@@ -17,7 +18,8 @@ export default function App() {
         <HashRouter>
           <Routes>
             <Route element={<Layout />}>
-              <Route index element={<CatalogPage />} />
+              <Route index element={<LandingPage />} />
+              <Route path="catalogo" element={<CatalogPage />} />
               <Route path="producto/:slug" element={<ProductDetailPage />} />
               <Route path="kits" element={<KitsPage />} />
               <Route path="login" element={<LoginPage />} />

@@ -133,7 +133,7 @@ export function ProductDetailPage() {
       <div className="state-block state-block--error">
         <p>{error}</p>
         <p>
-          <Link to="/" className="btn btn--ghost">
+          <Link to="/catalogo" className="btn btn--secondary">
             Volver al catálogo
           </Link>
         </p>
@@ -145,7 +145,7 @@ export function ProductDetailPage() {
   return (
     <>
       <p className="meta-row">
-        <Link to="/">← Catálogo</Link>
+        <Link to="/catalogo">← Catálogo</Link>
         <span>·</span>
         <span>{product.category ?? 'Sin categoría'}</span>
       </p>
@@ -215,7 +215,7 @@ export function ProductDetailPage() {
                           ? `Serie ${unit.serial_number}`
                           : `ID ${unit.id}`}
                         {unit.status === 'mantenimiento'
-                          ? ` · ${unit.notes?.trim() || 'En mantenimiento — no disponible'}`
+                          ? ` · ${unit.notes?.trim() || 'En mantenimiento, no disponible'}`
                           : ''}
                       </div>
                     </div>
@@ -234,7 +234,16 @@ export function ProductDetailPage() {
                             : undefined
                         }
                       >
-                        {unit.status === 'mantenimiento' ? 'No disponible' : 'Reservar'}
+                        {unit.status === 'mantenimiento' ? (
+                          'No disponible'
+                        ) : (
+                          <>
+                            Reservar equipo
+                            <span className="btn__mark" aria-hidden="true">
+                              →
+                            </span>
+                          </>
+                        )}
                       </button>
                     </div>
                   </li>
@@ -265,7 +274,16 @@ export function ProductDetailPage() {
                         disabled={row.quantity < 1 || busyKey === `s-${row.id}`}
                         onClick={() => void handleAddStock(row)}
                       >
-                        Reservar
+                        {row.quantity < 1 ? (
+                          'Sin existencias'
+                        ) : (
+                          <>
+                            Reservar equipo
+                            <span className="btn__mark" aria-hidden="true">
+                              →
+                            </span>
+                          </>
+                        )}
                       </button>
                     </div>
                   </li>

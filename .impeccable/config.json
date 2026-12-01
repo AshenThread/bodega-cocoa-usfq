@@ -19,7 +19,7 @@
           "docs/diseno/brand-board.html"
         ],
         "createdAt": "2026-11-30T16:47:38.564Z",
-        "reason": "Brand board documental: labels de sección y pills de muestra usan escala compacta a propósito; no es UI de producto."
+        "reason": "Brand board documental: labels de secci\u00f3n y pills de muestra usan escala compacta a prop\u00f3sito; no es UI de producto."
       },
       {
         "rule": "flat-type-hierarchy",
@@ -28,7 +28,7 @@
           "docs/diseno/brand-board.html"
         ],
         "createdAt": "2026-11-30T16:47:38.591Z",
-        "reason": "Brand board: h2 son labels uppercase de sección (12px), no jerarquía de producto; el display está en el hero."
+        "reason": "Brand board: h2 son labels uppercase de secci\u00f3n (12px), no jerarqu\u00eda de producto; el display est\u00e1 en el hero."
       },
       {
         "rule": "skipped-heading",
@@ -37,8 +37,9 @@
           "docs/diseno/brand-board.html"
         ],
         "createdAt": "2026-11-30T16:47:38.617Z",
-        "reason": "Brand board: cajas de tono usan subtítulos locales; se corrige a h3 en el mismo cambio."
+        "reason": "Brand board: cajas de tono usan subt\u00edtulos locales; se corrige a h3 en el mismo cambio."
       }
     ]
-  }
+  },
+  "buildPath": "comp"
 }

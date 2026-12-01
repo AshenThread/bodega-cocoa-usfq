@@ -33,6 +33,12 @@ export function ProductCard({ item }: Props) {
             <span className="badge badge--warning">Sin unidades libres</span>
           )}
         </div>
+        <span className="card__cta">
+          Ver disponibilidad
+          <span className="card__cta-mark" aria-hidden="true">
+            →
+          </span>
+        </span>
       </div>
     </Link>
   )

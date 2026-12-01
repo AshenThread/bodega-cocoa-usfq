@@ -310,15 +310,15 @@ export function AdminOrdersPage() {
                       disabled={busyId === order.id}
                       onClick={() => void decide(order.id, 'aprobada')}
                     >
-                      Aprobar
+                      Aprobar pedido
                     </button>
                     <button
                       type="button"
-                      className="btn btn--ghost"
+                      className="btn btn--danger"
                       disabled={busyId === order.id}
                       onClick={() => void decide(order.id, 'rechazada')}
                     >
-                      Rechazar
+                      Rechazar pedido
                     </button>
                   </div>
                 </div>
@@ -356,7 +356,7 @@ export function AdminOrdersPage() {
                       order.status === 'aprobada') && (
                       <button
                         type="button"
-                        className="btn btn--ghost"
+                        className="btn btn--danger"
                         disabled={busyId === order.id}
                         onClick={() =>
                           void setStatus(order, 'cancelada', {
@@ -367,12 +367,12 @@ export function AdminOrdersPage() {
                           })
                         }
                       >
-                        Cancelar (admin)
+                        Cancelar pedido
                       </button>
                     )}
                     <button
                       type="button"
-                      className="btn btn--ghost"
+                      className="btn btn--secondary"
                       disabled={busyId === order.id}
                       onClick={() =>
                         setEditingId(isEditing ? null : order.id)
@@ -441,7 +441,9 @@ export function AdminOrdersPage() {
                         disabled={busyId === order.id}
                         onClick={() => void saveEdit(order)}
                       >
-                        Guardar cambios
+                        {busyId === order.id
+                          ? 'Guardando…'
+                          : 'Guardar cambios'}
                       </button>
                     </>
                   )}
@@ -450,7 +452,7 @@ export function AdminOrdersPage() {
 
               {TERMINAL.includes(order.status) && (
                 <p className="panel__meta" style={{ marginTop: 12 }}>
-                  Estado terminal — sin más acciones.
+                  Estado terminal: sin más acciones.
                 </p>
               )}
             </article>

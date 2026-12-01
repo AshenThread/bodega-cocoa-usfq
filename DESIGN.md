@@ -84,9 +84,10 @@ Cargar desde Google Fonts (o self-host OFL). No depender de Helvetica/Baskervill
 
 | Token | Valor | Uso |
 |-------|-------|-----|
-| `--radius-sm` | 4px | Inputs, badges |
-| `--radius-md` | 8px | Botones, tarjetas |
+| `--radius-sm` | 4px | Inputs (no badges ni botones) |
+| `--radius-md` | 8px | Tarjetas (no botones) |
 | `--radius-lg` | 12px | Paneles / modales |
+| `--btn-tip` | 20px | Punta triangular derecha de botones de acción (solo hover/focus) |
 
 ## Variables CSS (`tokens.css`)
 
@@ -105,6 +106,7 @@ Cargar desde Google Fonts (o self-host OFL). No depender de Helvetica/Baskervill
   --radius-sm: 4px;
   --radius-md: 8px;
   --radius-lg: 12px;
+  --btn-tip: 20px;
 
   --space-1: 4px;
   --space-2: 8px;
@@ -130,10 +132,14 @@ Cargar desde Google Fonts (o self-host OFL). No depender de Helvetica/Baskervill
 ## Componentes
 
 ### Botones
-- Primario: fondo `#E11B22`, texto blanco, radio 8px, altura ≥ 44px → “Reservar equipo →”
+- Navegación superior: **rectos** (sin punta triangular, sin `border-radius`)
+- Botones de acción (`.btn`): **rectos en reposo**; en hover/focus la silueta pasa a **punta triangular** a la derecha (`clip-path`); **sin** `border-radius`
+- Primario: fondo `#E11B22`, texto blanco, altura ≥ 44px → “Reservar equipo →”
 - Secundario / outline: borde `#231F20`, fondo blanco, texto negro → “Ver disponibilidad →”
-- Hover primario: `#C4101C`
-- Deshabilitado: fondo/borde gris, sin acción
+- Peligro / rechazo: borde `#DC2626`, fondo blanco, texto danger
+- Hover primario: `#C4101C` + punta triangular
+- Deshabilitado: fondo/borde gris, forma recta, sin acción
+- Badges de estado (Disponible, etc.): rectos, `border-radius: 0`
 
 ### Campos
 - Fondo blanco, borde `#939598`, radio 4px, texto `#231F20`

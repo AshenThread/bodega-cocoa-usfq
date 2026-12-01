@@ -75,8 +75,11 @@ export function CartPage() {
         <div className="state-block">
           <p>{ok ?? 'Tu carrito está vacío.'}</p>
           <p>
-            <Link to="/" className="btn btn--primary">
+            <Link to="/catalogo" className="btn btn--primary">
               Explorar equipos
+              <span className="btn__mark" aria-hidden="true">
+                →
+              </span>
             </Link>
           </p>
         </div>
@@ -108,10 +111,10 @@ export function CartPage() {
                   </div>
                   <button
                     type="button"
-                    className="btn btn--ghost"
+                    className="btn btn--secondary"
                     onClick={() => void removeLine(item.id)}
                   >
-                    Quitar
+                    Quitar del carrito
                   </button>
                 </li>
               ))}
@@ -160,8 +163,17 @@ export function CartPage() {
             </p>
             {error && <p className="form-msg form-msg--error">{error}</p>}
             {ok && <p className="form-msg form-msg--info">{ok}</p>}
-            <button className="btn btn--primary" type="submit" disabled={busy}>
-              {busy ? 'Enviando…' : 'Enviar a aprobación'}
+            <button className="btn btn--primary btn--block" type="submit" disabled={busy}>
+              {busy ? (
+                'Enviando solicitud…'
+              ) : (
+                <>
+                  Enviar a aprobación
+                  <span className="btn__mark" aria-hidden="true">
+                    →
+                  </span>
+                </>
+              )}
             </button>
           </form>
         </div>

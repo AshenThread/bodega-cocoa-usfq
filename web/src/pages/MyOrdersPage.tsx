@@ -95,7 +95,7 @@ export function MyOrdersPage() {
       {!loading && orders.length === 0 && (
         <div className="state-block">
           Aún no tienes reservas.{' '}
-          <Link to="/">Explorar equipos</Link>
+          <Link to="/catalogo">Explorar equipos</Link>
         </div>
       )}
 
@@ -134,11 +134,11 @@ export function MyOrdersPage() {
             {(order.status === 'pendiente' || order.status === 'aprobada') && (
               <button
                 type="button"
-                className="btn btn--ghost"
+                className="btn btn--danger"
                 disabled={busyId === order.id}
                 onClick={() => void cancelOrder(order)}
               >
-                Cancelar reserva
+                {busyId === order.id ? 'Cancelando…' : 'Cancelar reserva'}
               </button>
             )}
           </article>

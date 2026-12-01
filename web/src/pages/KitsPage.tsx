@@ -126,12 +126,21 @@ export function KitsPage() {
               )}
               <button
                 type="button"
-                className="btn btn--primary"
-                style={{ marginTop: 12, width: '100%' }}
+                className="btn btn--primary btn--block"
+                style={{ marginTop: 12 }}
                 disabled={busyId === kit.id}
                 onClick={() => void handleAddKit(kit)}
               >
-                Reservar kit
+                {busyId === kit.id ? (
+                  'Agregando…'
+                ) : (
+                  <>
+                    Reservar kit
+                    <span className="btn__mark" aria-hidden="true">
+                      →
+                    </span>
+                  </>
+                )}
               </button>
             </div>
           </article>

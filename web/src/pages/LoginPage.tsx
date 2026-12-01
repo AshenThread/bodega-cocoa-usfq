@@ -82,8 +82,12 @@ export function LoginPage() {
         {error && <p className="form-msg form-msg--error">{error}</p>}
         {info && <p className="form-msg form-msg--info">{info}</p>}
 
-        <button className="btn btn--primary" type="submit" disabled={busy}>
-          {busy ? 'Espera…' : mode === 'login' ? 'Entrar' : 'Registrarme'}
+        <button className="btn btn--primary btn--block" type="submit" disabled={busy}>
+          {busy
+            ? 'Validando…'
+            : mode === 'login'
+              ? 'Iniciar sesión'
+              : 'Crear cuenta USFQ'}
         </button>
       </form>
 
