@@ -62,20 +62,10 @@ export function LandingPage() {
 
         <div className="landing-hero__band">
           <div className="landing-hero__brand">
-            <img
-              className="landing-hero__mark"
-              src="/logo-cocoa.svg"
-              alt=""
-              width={56}
-              height={56}
-              decoding="async"
-            />
-            <div>
-              <h1 className="landing-hero__product">Bodega COCOA USFQ</h1>
-              <p className="landing-hero__line">
-                Reserva el equipo audiovisual que necesitas.
-              </p>
-            </div>
+            <h1 className="landing-hero__product">Bodega COCOA USFQ</h1>
+            <p className="landing-hero__line">
+              Reserva el equipo audiovisual que necesitas.
+            </p>
           </div>
           <div className="landing-hero__actions">
             <Link to="/catalogo" className="btn btn--primary">
@@ -110,6 +100,33 @@ export function LandingPage() {
             →
           </span>
         </Link>
+      </section>
+
+      <section className="landing-place" aria-labelledby="ubicacion-title">
+        <div className="landing-place__copy">
+          <h2 id="ubicacion-title">Edificio Miguel de Santiago</h2>
+          <p>
+            La Bodega COCOA está en el campus USFQ Cumbayá, en el edificio Miguel
+            de Santiago. Ahí retiras y devuelves el equipo.
+          </p>
+        </div>
+        <picture className="landing-place__media">
+          <source
+            media="(max-width: 900px)"
+            srcSet="/campus-miguel-960.jpg"
+          />
+          <img
+            className="landing-place__img"
+            src="/campus-miguel-1600.jpg"
+            srcSet="/campus-miguel-960.jpg 960w, /campus-miguel-1600.jpg 1600w"
+            sizes="100vw"
+            alt="Edificio Miguel de Santiago en el campus USFQ Cumbayá, sede de la Bodega COCOA."
+            width={3200}
+            height={2396}
+            loading="lazy"
+            decoding="async"
+          />
+        </picture>
       </section>
 
       <section className="landing-section landing-section--dark">

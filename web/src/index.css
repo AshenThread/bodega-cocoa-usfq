@@ -119,28 +119,13 @@ select {
 
 .brand {
   display: flex;
-  flex-direction: row;
-  align-items: center;
-  gap: 12px;
+  flex-direction: column;
+  gap: 2px;
 }
 
 .brand:focus-visible {
   outline: 2px solid var(--color-rojo);
   outline-offset: 4px;
-}
-
-.brand__mark {
-  width: 40px;
-  height: 40px;
-  flex-shrink: 0;
-  border-radius: 50%;
-  background: #000;
-}
-
-.brand__text {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
 }
 
 .brand__bodega {
@@ -1062,18 +1047,7 @@ select {
 }
 
 .landing-hero__brand {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
   min-width: min(100%, 280px);
-}
-
-.landing-hero__mark {
-  width: 56px;
-  height: 56px;
-  border-radius: 50%;
-  background: #000;
-  flex-shrink: 0;
 }
 
 .landing-hero__product {
@@ -1166,6 +1140,45 @@ select {
 
 .landing-section--dark p {
   color: rgba(255, 255, 255, 0.88);
+}
+
+.landing-place {
+  background: var(--color-negro);
+  color: var(--color-blanco);
+  border-top: 3px solid var(--color-rojo);
+}
+
+.landing-place__copy {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: var(--space-6) var(--space-4) var(--space-4);
+  scroll-margin-top: 104px;
+}
+
+.landing-place__copy h2 {
+  margin: 0 0 var(--space-2);
+  font-size: clamp(24px, 3.5vw, var(--text-2xl));
+  letter-spacing: -0.02em;
+}
+
+.landing-place__copy p {
+  margin: 0;
+  max-width: 48ch;
+  color: rgba(255, 255, 255, 0.88);
+  font-size: var(--text-lg);
+  line-height: 1.5;
+}
+
+.landing-place__media {
+  display: block;
+  width: 100%;
+}
+
+.landing-place__img {
+  width: 100%;
+  height: clamp(240px, 52vw, 560px);
+  object-fit: cover;
+  object-position: center 40%;
 }
 
 @media (max-width: 860px) {

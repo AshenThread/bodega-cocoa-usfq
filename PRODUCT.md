@@ -43,7 +43,8 @@ Uso en laptop y celular (estudiantes/profesores). Admin principalmente en escrit
 - Claim: **We want more humans, more dragons.**
 - Palabras clave: Reserva · Crea · Explora.
 - Identidad visual fuente: brand board y `DESIGN.md` (rojo USFQ `#E11B22`, negro, blanco; tipografías web IBM Plex Sans / Libre Baskerville / Cinzel).
-- Assets de campaña para landing: foto de set `img/usfq-colegios-cocoa-estudiante-set-filmacion.webp`, logo USFQ blanco `img/usfq logo blanco.webp`, marca COCOA `img/CocoaUSFQ.svg`.
+- Assets de campaña para landing: foto de set `img/usfq-colegios-cocoa-estudiante-set-filmacion.webp`, logo USFQ blanco `img/usfq logo blanco.webp`, foto de ubicación edificio Miguel de Santiago `img/usfq-home-campus-cumbaya-miguel-santiago-posterior.webp`.
+- Isotipo COCOA (`img/CocoaUSFQ.svg`) solo como favicon; no repetirlo en nav ni en la banda del hero.
 
 ## Evidence on Hand
 

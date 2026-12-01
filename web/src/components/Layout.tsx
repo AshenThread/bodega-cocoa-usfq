@@ -19,18 +19,9 @@ export function Layout() {
       <header className="site-header">
         <div className="site-header__inner">
           <NavLink to="/" className="brand" aria-label="Bodega COCOA USFQ">
-            <img
-              className="brand__mark"
-              src="/logo-cocoa.svg"
-              alt=""
-              width={40}
-              height={40}
-            />
-            <span className="brand__text">
-              <span className="brand__bodega">Bodega</span>
-              <span className="brand__cocoa">COCOA</span>
-              <span className="brand__usfq">USFQ</span>
-            </span>
+            <span className="brand__bodega">Bodega</span>
+            <span className="brand__cocoa">COCOA</span>
+            <span className="brand__usfq">USFQ</span>
           </NavLink>
           <button
             type="button"
