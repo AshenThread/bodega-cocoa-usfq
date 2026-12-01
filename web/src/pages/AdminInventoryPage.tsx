@@ -372,7 +372,7 @@ export function AdminInventoryPage() {
               placeholder="Nombre, serie, producto o ID"
             />
           </label>
-          <div className="btn-row admin-tools__actions">
+          <div className="admin-tools__actions">
             <button
               type="button"
               className="btn btn--secondary"
@@ -409,7 +409,7 @@ export function AdminInventoryPage() {
                 Limpiar filtros
               </button>
             )}
-            <span className="panel__meta" style={{ margin: 0 }}>
+            <span className="admin-tools__count">
               {groups.length} productos · {unitCount} unidades
             </span>
           </div>

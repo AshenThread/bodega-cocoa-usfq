@@ -776,12 +776,38 @@ select {
 }
 
 .admin-tools__filters--inventory {
-  grid-template-columns: minmax(0, 1fr) auto;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
   align-items: end;
+  gap: var(--space-3);
+}
+
+.admin-tools__filters--inventory > .field {
+  flex: 1 1 auto;
+  min-width: 0;
 }
 
 .admin-tools__actions {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: var(--space-2);
+  flex: 0 0 auto;
   padding-bottom: 2px;
+  white-space: nowrap;
+}
+
+.admin-tools__actions .btn {
+  flex: 0 0 auto;
+}
+
+.admin-tools__count {
+  margin: 0;
+  color: var(--color-gris-texto);
+  font-size: var(--text-sm);
+  white-space: nowrap;
 }
 
 .inventory-accordion {
@@ -989,9 +1015,19 @@ select {
   color: var(--color-danger);
 }
 
-@media (max-width: 900px) {
+@media (max-width: 860px) {
   .admin-tools__filters--inventory {
-    grid-template-columns: 1fr;
+    flex-wrap: wrap;
+  }
+
+  .admin-tools__filters--inventory > .field {
+    flex: 1 1 100%;
+  }
+
+  .admin-tools__actions {
+    flex: 1 1 auto;
+    overflow-x: auto;
+    padding-bottom: 4px;
   }
 }
 
