@@ -8,75 +8,60 @@ web
 
 ## Users
 
-- **Usuario general:** estudiantes y profesores de COCOA / USFQ con correo institucional (`@usfq.edu.ec` y `@estud.usfq.edu.ec`). Arman un pedido multi-ítem (equipos, kits, espacios), ven disponibilidad y estado, envían a revisión, cancelan con anticipación y descargan PDF.
-- **Administrador:** personal de la Bodega (Santiago y Luis Daniel). Revisan cada pedido, aprueban o rechazan a mano, editan reservas, gestionan inventario y usuarios, exportan reportes a Excel. Uso principal en escritorio.
+Estudiantes y profesores de la comunidad USFQ (correo institucional) que necesitan reservar equipos, kits o espacios de la Bodega COCOA para rodajes, clases y producción.
+
+Administradores de la Bodega (personal operativo) que revisan, aprueban o rechazan pedidos a mano y gestionan inventario y usuarios.
 
 ## Product Purpose
 
-Reemplazar la plataforma defectuosa de la Bodega COCOA (carrito inestable, auth frágil, sin notificaciones) con un sistema web donde la comunidad USFQ reserve equipos audiovisuales y espacios de forma autónoma, y el administrador decida cada pedido completo. Éxito: menos solicitudes manuales ad hoc; flujo demostrable de punta a punta (catálogo → carrito → pendiente → decisión admin → estado visible).
+Plataforma web de reservas multi-ítem para la Bodega COCOA USFQ. Sustituye el sistema actual con fallas graves (carrito, auth, notificaciones, usabilidad) para que el usuario arme un pedido, lo envíe a revisión y el administrador decida manualmente, con estados visibles de punta a punta.
+
+Éxito: un pedido multi-ítem se envía, el admin aprueba o rechaza, y el usuario entiende el estado sin fricción operativa innecesaria.
 
 ## Positioning
 
-Aprobación **siempre manual** (nada automatizado). Unidades de equipo con **ID único** aunque compartan modelo. Pedido multi-ítem en una sola solicitud. Estados de reserva e inventario visibles con **texto + color**. Transparencia controlada: el usuario ve mantenimiento; daño/extravío/baja solo en admin.
+Reserva audiovisual institucional con aprobación humana obligatoria: nada se aprueba solo. El usuario ve mantenimiento con transparencia controlada; daño, extravío y baja quedan solo en admin.
 
 ## Operating Context
 
-- Bodega COCOA, Universidad San Francisco de Quito; horario confirmado lun–vie **08:00–17:00** (Ecuador); UI en formato 24h.
-- Proyecto académico Web Development 3 · Grupo 1 (Ismael Zambrano, Paula Hidalgo, Amelia Duclos).
-- Demo/catálogo: `web/` (Vite + React + TypeScript) + Supabase `bodega-cocoa-usfq`; host Render `bodega-cocoa-catalogo.onrender.com`.
-- Base de inventario demo: `catalogo_demo_estudiantes/`.
-- Prioridad Avance #3 (2 dic 2026): P0 auth + carrito multi-ítem + comentario + aprobar/rechazar + estados básicos.
+Uso en laptop y celular (estudiantes/profesores). Admin principalmente en escritorio. Retiro y devolución presencial en horario de bodega lun–vie 09:00–18:00. Flujo real: catálogo → carrito → solicitud con comentario de uso → decisión admin → préstamo/devolución.
 
 ## Capabilities and Constraints
 
-**Confirmado**
-
-- Auth solo correo institucional; el admin crea/elimina cuentas.
-- Catálogo de equipos, kits y espacios; selección de unidad (`assets`) o cantidad (`stock_items`); kit = una línea de carrito.
-- Carrito multi-ítem; comentario de uso obligatorio; envío → `pendiente`; admin aprueba/rechaza el **pedido completo**.
-- Ciclo de estados: `en_carrito` → `pendiente` → `aprobada`/`rechazada`/`cancelada` → `en_prestamo` → `completada` (o `atrasada`).
-- Carrito expira a **60 min**; cancelación de usuario ≥ **60 min** antes del retiro; tolerancia de atraso **30 min**.
-- Bloqueo de usuarios por admin (default **7 días**); sáb–dom y feriados bloqueables desde panel admin.
-- Sin renovaciones; sin aprobación parcial por línea.
-- Sin librerías de UI (Tailwind, Bootstrap, MUI, etc.) salvo indicación contraria.
-- Responsive: móvil ≥ 360 px, escritorio ≥ 1280 px; admin optimizado para computadora.
-
-**Abierto / parcial (no inventar en producto)**
-
-- Matriz de días retiro/devolución por las 13 categorías (H01).
-- Excepciones por producto o kit (H02).
-- Modelo de espacios en catálogo (H13).
-- Contenido exacto del PDF (H08, parcial).
+- Auth solo con correo institucional `@usfq.edu.ec` (según PRD).
+- Catálogo de equipos, kits y espacios; selección de unidad (asset) o cantidad (stock).
+- Pedido multi-ítem; aprobación/rechazo manual del pedido completo.
+- Ciclo de estados de reserva visible (texto + color).
+- Carrito con expiración; cancelación con anticipación mínima respecto al retiro.
+- Responsive: móvil ≥ 360 px, escritorio ≥ 1280 px; targets táctiles ≥ 44 px.
+- Prioridad de producto adicional confirmada: **muy buen rendimiento web** (peso de assets, LCP del hero, sin trabajo innecesario en el path crítico).
+- Stack existente: app React/Vite en `web/` (no greenfield).
 
 ## Brand Commitments
 
-- Nombre de producto en UI: **Bodega COCOA USFQ**.
-- Frase de marca: “We want more humans, more dragons.”
+- Nombre de producto: **Bodega COCOA USFQ**.
+- Claim: **We want more humans, more dragons.**
 - Palabras clave: Reserva · Crea · Explora.
-- Voz: directa, clara e institucional (español en UI principal).
-- Identidad visual fuente: brand board Paula Hidalgo / Amelia Duclos (`docs/diseno/brand-board.html`, `brand-board.jpg`); sistema en `DESIGN.md` (rojo USFQ `#E11B22`, negro, blanco; tipografías OFL).
-- Acciones primarias en rojo USFQ.
+- Identidad visual fuente: brand board y `DESIGN.md` (rojo USFQ `#E11B22`, negro, blanco; tipografías web IBM Plex Sans / Libre Baskerville / Cinzel).
+- Assets de campaña para landing: foto de set `img/usfq-colegios-cocoa-estudiante-set-filmacion.webp`, logo USFQ blanco `img/usfq logo blanco.webp`, marca COCOA `img/CocoaUSFQ.svg`.
 
 ## Evidence on Hand
 
-- PRD v1.2: `docs/prd/prd.md`; huecos: `docs/prd/huecos-prd.md`.
-- Brand board y `DESIGN.md`.
-- Catálogo demo CSV/datos: `catalogo_demo_estudiantes/`.
-- App runnable: `web/`; demo en Render y usuarios demo en README.
-- No fabricar testimonios, métricas de cliente ni claims de mercado ajenos al PRD.
+- PRD: `docs/prd/prd.md`
+- Huecos PRD: `docs/prd/huecos-prd.md`
+- Sistema de diseño: `DESIGN.md`
+- Catálogo demo + fotos: `catalogo_demo_estudiantes/`
+- App web demo: `web/`
+- No fabricar testimonios, métricas de impacto ni claims de clientes externos.
 
 ## Product Principles
 
-1. El estado de un equipo o reserva debe entenderse al instante (texto + color, nunca solo color).
-2. Toda decisión de préstamo la toma una persona de la Bodega; el software no aprueba solo.
-3. Identidad USFQ/COCOA vinculante: brand board y `DESIGN.md` mandan sobre gusto del agente.
-4. Transparencia controlada: mantenimiento visible al usuario; daño/extravío/baja solo admin.
-5. Preferir hechos del PRD y del catálogo real; no inventar contenido ni cerrar huecos abiertos.
+1. La decisión humana del administrador es no negociable en el flujo de aprobación.
+2. El estado de un equipo o reserva debe entenderse al instante (texto + color).
+3. Transparencia controlada hacia el usuario; detalle sensible solo en admin.
+4. Rendimiento web es requisito de producto: el path de reserva debe cargar ligero y responder rápido.
+5. Identidad institucional USFQ/COCOA se preserva; no inventar voz ni assets.
 
 ## Accessibility & Inclusion
 
-- Contraste de texto ≥ **4.5:1** (incluidos badges de estado).
-- Controles táctiles ≥ **44 px** de altura.
-- Estados no comunicados solo por color.
-- Focus visible en teclado.
-- UI principal en español; evitar inglés o jerga ambigua en flujos del usuario.
+Contraste de texto ≥ 4.5:1 y targets táctiles ≥ 44 px según `DESIGN.md`. No hay estándar WCAG formal adicional exigido por el producto en este momento; el rendimiento no sustituye esos mínimos.

@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import { useCart } from '../context/CartContext'
@@ -7,6 +8,11 @@ export function Layout() {
   const { itemCount } = useCart()
   const { pathname } = useLocation()
   const isLanding = pathname === '/'
+  const [navOpen, setNavOpen] = useState(false)
+
+  useEffect(() => {
+    setNavOpen(false)
+  }, [pathname])
 
   return (
     <div className="app-shell">
@@ -26,7 +32,21 @@ export function Layout() {
               <span className="brand__usfq">USFQ</span>
             </span>
           </NavLink>
-          <nav className="nav" aria-label="Principal">
+          <button
+            type="button"
+            className="nav-toggle"
+            aria-expanded={navOpen}
+            aria-controls="site-nav"
+            onClick={() => setNavOpen((open) => !open)}
+          >
+            {navOpen ? 'Cerrar' : 'Menú'}
+          </button>
+          <nav
+            id="site-nav"
+            className={navOpen ? 'nav nav--open' : 'nav'}
+            aria-label="Principal"
+            onClick={() => setNavOpen(false)}
+          >
             <NavLink to="/" end>
               Inicio
             </NavLink>
@@ -35,9 +55,7 @@ export function Layout() {
             <NavLink to="/carrito">
               Carrito{itemCount > 0 ? ` (${itemCount})` : ''}
             </NavLink>
-            {user && (
-              <NavLink to="/mis-reservas">Mis reservas</NavLink>
-            )}
+            {user && <NavLink to="/mis-reservas">Mis reservas</NavLink>}
             {isAdmin && <NavLink to="/admin">Administración</NavLink>}
             {!loading && !user && <NavLink to="/login">Entrar</NavLink>}
             {user && (
