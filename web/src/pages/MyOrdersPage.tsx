@@ -2,15 +2,17 @@ import { useEffect, useState } from 'react'
 import { Link, Navigate } from 'react-router-dom'
 import { OrderStatusBadge } from '../components/OrderStatusBadge'
 import { useAuth } from '../context/AuthContext'
+import { downloadOrderReceiptPdf } from '../lib/orderReceipt'
 import { supabase } from '../lib/supabase'
 import type { Order } from '../types/orders'
 
 export function MyOrdersPage() {
-  const { user, loading: authLoading } = useAuth()
+  const { user, profile, loading: authLoading } = useAuth()
   const [orders, setOrders] = useState<Order[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
   const [busyId, setBusyId] = useState<string | null>(null)
+  const [pdfBusyId, setPdfBusyId] = useState<string | null>(null)
 
   async function load() {
     if (!user) return
@@ -81,11 +83,36 @@ export function MyOrdersPage() {
     await load()
   }
 
+  async function downloadReceipt(order: Order) {
+    setPdfBusyId(order.id)
+    setError(null)
+    try {
+      await downloadOrderReceiptPdf(order, {
+        party: {
+          fullName: profile?.full_name,
+          email: profile?.email ?? user?.email,
+        },
+        generatedBy: profile?.email ?? user?.email ?? 'estudiante',
+      })
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : 'No se pudo generar el PDF del recibo',
+      )
+    } finally {
+      setPdfBusyId(null)
+    }
+  }
+
   return (
     <>
       <section className="page-hero">
         <h1>Mis reservas</h1>
-        <p>Historial de pedidos enviados y su estado.</p>
+        <p>
+          Historial de pedidos enviados. Descarga el recibo PDF de cada
+          reserva para seguimiento o reclamos.
+        </p>
       </section>
 
       {loading && <div className="state-block">Cargando reservas…</div>}
@@ -117,6 +144,11 @@ export function MyOrdersPage() {
                   dateStyle: 'short',
                   timeStyle: 'short',
                 })}`}
+              {order.return_at &&
+                ` · Dev. ${new Date(order.return_at).toLocaleString('es-EC', {
+                  dateStyle: 'short',
+                  timeStyle: 'short',
+                })}`}
             </p>
             {order.use_comment && <p>{order.use_comment}</p>}
             <ul className="kit-items">
@@ -131,16 +163,28 @@ export function MyOrdersPage() {
                 Nota del administrador: {order.admin_note}
               </p>
             )}
-            {(order.status === 'pendiente' || order.status === 'aprobada') && (
+            <div className="btn-row" style={{ marginTop: 12 }}>
               <button
                 type="button"
-                className="btn btn--danger"
-                disabled={busyId === order.id}
-                onClick={() => void cancelOrder(order)}
+                className="btn btn--secondary"
+                disabled={pdfBusyId === order.id}
+                onClick={() => void downloadReceipt(order)}
               >
-                {busyId === order.id ? 'Cancelando…' : 'Cancelar reserva'}
+                {pdfBusyId === order.id
+                  ? 'Generando PDF…'
+                  : 'Descargar recibo PDF'}
               </button>
-            )}
+              {(order.status === 'pendiente' || order.status === 'aprobada') && (
+                <button
+                  type="button"
+                  className="btn btn--danger"
+                  disabled={busyId === order.id}
+                  onClick={() => void cancelOrder(order)}
+                >
+                  {busyId === order.id ? 'Cancelando…' : 'Cancelar reserva'}
+                </button>
+              )}
+            </div>
           </article>
         ))}
       </div>

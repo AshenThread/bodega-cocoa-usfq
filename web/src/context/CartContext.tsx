@@ -22,6 +22,8 @@ type CartContextValue = {
   items: OrderItem[]
   loading: boolean
   itemCount: number
+  /** Se incrementa tras un alta exitosa: el nav anima el enlace Carrito. */
+  cartCue: number
   refreshCart: () => Promise<void>
   addLine: (input: AddLineInput) => Promise<string | null>
   removeLine: (itemId: string) => Promise<string | null>
@@ -39,6 +41,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const { user } = useAuth()
   const [cart, setCart] = useState<Order | null>(null)
   const [loading, setLoading] = useState(false)
+  const [cartCue, setCartCue] = useState(0)
 
   const expireIfNeeded = useCallback(async (order: Order) => {
     if (!order.cart_expires_at) return order
@@ -172,6 +175,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
       }
       await touchExpiry(order.id)
       await refreshCart()
+      setCartCue((n) => n + 1)
       return null
     },
     [ensureCart, refreshCart, touchExpiry, user],
@@ -224,12 +228,13 @@ export function CartProvider({ children }: { children: ReactNode }) {
       items,
       loading,
       itemCount: items.reduce((n, i) => n + i.quantity, 0),
+      cartCue,
       refreshCart,
       addLine,
       removeLine,
       submitCart,
     }),
-    [addLine, cart, items, loading, refreshCart, removeLine, submitCart],
+    [addLine, cart, cartCue, items, loading, refreshCart, removeLine, submitCart],
   )
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>

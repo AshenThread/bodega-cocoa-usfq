@@ -5,14 +5,25 @@ import { useCart } from '../context/CartContext'
 
 export function Layout() {
   const { user, profile, isAdmin, loading, signOut } = useAuth()
-  const { itemCount } = useCart()
+  const { itemCount, cartCue } = useCart()
   const { pathname } = useLocation()
   const isLanding = pathname === '/'
   const [navOpen, setNavOpen] = useState(false)
+  const [cartCueOn, setCartCueOn] = useState(false)
 
   useEffect(() => {
     setNavOpen(false)
   }, [pathname])
+
+  useEffect(() => {
+    if (!cartCue) return
+    setCartCueOn(true)
+    if (typeof window !== 'undefined' && window.matchMedia('(max-width: 860px)').matches) {
+      setNavOpen(true)
+    }
+    const id = window.setTimeout(() => setCartCueOn(false), 2800)
+    return () => window.clearTimeout(id)
+  }, [cartCue])
 
   return (
     <div className="app-shell">
@@ -51,8 +62,26 @@ export function Layout() {
               </NavLink>
               <NavLink to="/catalogo">Catálogo</NavLink>
               <NavLink to="/kits">Kits</NavLink>
-              <NavLink to="/carrito">
-                Carrito{itemCount > 0 ? ` (${itemCount})` : ''}
+              <NavLink
+                to="/carrito"
+                className={({ isActive }) =>
+                  [
+                    'nav-cart',
+                    isActive ? 'active' : '',
+                    cartCueOn ? 'nav-cart--cue' : '',
+                  ]
+                    .filter(Boolean)
+                    .join(' ')
+                }
+              >
+                <span className="nav-cart__label">
+                  Carrito{itemCount > 0 ? ` (${itemCount})` : ''}
+                </span>
+                {cartCueOn && (
+                  <span className="nav-cart__hint" aria-live="polite">
+                    Siguiente paso
+                  </span>
+                )}
               </NavLink>
               {user && <NavLink to="/mis-reservas">Mis reservas</NavLink>}
               {isAdmin && <NavLink to="/admin">Administración</NavLink>}
