@@ -17,7 +17,7 @@ export function Layout() {
   return (
     <div className="app-shell">
       <header className="site-header">
-        <div className="site-header__inner">
+        <div className="site-header__bar">
           <NavLink to="/" className="brand" aria-label="Bodega COCOA USFQ">
             <img
               className="brand__lockup"
@@ -30,48 +30,50 @@ export function Layout() {
               decoding="async"
             />
           </NavLink>
-          <button
-            type="button"
-            className="nav-toggle"
-            aria-expanded={navOpen}
-            aria-controls="site-nav"
-            onClick={() => setNavOpen((open) => !open)}
-          >
-            {navOpen ? 'Cerrar' : 'Menú'}
-          </button>
-          <nav
-            id="site-nav"
-            className={navOpen ? 'nav nav--open' : 'nav'}
-            aria-label="Principal"
-            onClick={() => setNavOpen(false)}
-          >
-            <NavLink to="/" end>
-              Inicio
-            </NavLink>
-            <NavLink to="/catalogo">Catálogo</NavLink>
-            <NavLink to="/kits">Kits</NavLink>
-            <NavLink to="/carrito">
-              Carrito{itemCount > 0 ? ` (${itemCount})` : ''}
-            </NavLink>
-            {user && <NavLink to="/mis-reservas">Mis reservas</NavLink>}
-            {isAdmin && <NavLink to="/admin">Administración</NavLink>}
-            {!loading && !user && <NavLink to="/login">Entrar</NavLink>}
-            {user && (
-              <button
-                type="button"
-                className="nav-btn"
-                onClick={() => void signOut()}
-                title={profile?.email ?? undefined}
-                aria-label={
-                  profile?.email
-                    ? `Cerrar sesión (${profile.email})`
-                    : 'Cerrar sesión'
-                }
-              >
-                Cerrar sesión
-              </button>
-            )}
-          </nav>
+          <div className="site-header__actions">
+            <button
+              type="button"
+              className="nav-toggle"
+              aria-expanded={navOpen}
+              aria-controls="site-nav"
+              onClick={() => setNavOpen((open) => !open)}
+            >
+              {navOpen ? 'Cerrar' : 'Menú'}
+            </button>
+            <nav
+              id="site-nav"
+              className={navOpen ? 'nav nav--open' : 'nav'}
+              aria-label="Principal"
+              onClick={() => setNavOpen(false)}
+            >
+              <NavLink to="/" end>
+                Inicio
+              </NavLink>
+              <NavLink to="/catalogo">Catálogo</NavLink>
+              <NavLink to="/kits">Kits</NavLink>
+              <NavLink to="/carrito">
+                Carrito{itemCount > 0 ? ` (${itemCount})` : ''}
+              </NavLink>
+              {user && <NavLink to="/mis-reservas">Mis reservas</NavLink>}
+              {isAdmin && <NavLink to="/admin">Administración</NavLink>}
+              {!loading && !user && <NavLink to="/login">Entrar</NavLink>}
+              {user && (
+                <button
+                  type="button"
+                  className="nav-btn"
+                  onClick={() => void signOut()}
+                  title={profile?.email ?? undefined}
+                  aria-label={
+                    profile?.email
+                      ? `Cerrar sesión (${profile.email})`
+                      : 'Cerrar sesión'
+                  }
+                >
+                  Cerrar sesión
+                </button>
+              )}
+            </nav>
+          </div>
         </div>
       </header>
       <main className={isLanding ? 'site-main site-main--flush' : 'site-main'}>
