@@ -1,16 +1,17 @@
 # Estado del proyecto — Bodega COCOA USFQ
 
-- **Actualizado:** 2026-12-01
-- **Nota:** Avance #3 — P0 demostrable + cierres P1 (horario, panel admin)
+- **Actualizado:** 2026-12-01 13:16:57 -05
+- **Nota:** Repo actualizado vía menú opción 2
 - **Rama:** `main`
 - **Repo:** https://github.com/AshenThread/bodega-cocoa-usfq
-- **App:** https://bodega-cocoa-catalogo.onrender.com
+- **GitHub:** Sincronizado con origin/main
+- **Commit:** `5da7d38`
 - **Scripts (autoría):** Ismael Zambrano — `menu.sh`
 
 ## Entrega actual
 
-Avance #3 — prototipo P0 (auth, catálogo, carrito multi-ítem, comentario, aprobar/rechazar, estados) + P1 (slots 09–18, cancelación, TTL carrito, resumen/edición admin, mantenimiento).
+Avance #2 — PRD, brand board y sistema de diseño.
 
 ## Próximo
 
-P2 / presentación final — correos, PDF, Excel, bloqueos, matriz de días completa, pulido responsive.
+Avance #3 — implementación de épicas del MVP.
