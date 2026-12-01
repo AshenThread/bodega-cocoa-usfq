@@ -3,7 +3,7 @@
 **Proyecto Final · Web Development 3**  
 **Equipo:** Grupo 1  
 **Integrantes:** Ismael Zambrano, Paula Hidalgo, Amelia Duclos  
-**Fecha:** 30 de noviembre de 2026  
+**Fecha:** 1 de diciembre de 2026
 **Versión:** 1.2 (ciclo de estados, reglas con cifras, prioridad 2 dic)
 
 ## 1. Problema y objetivo
@@ -133,32 +133,30 @@ atrasada   → completada
 | `baja` | No (solo admin) | Baja — mapear a Dañado / Extraviado (supuesto: tratar como no prestable) |
 
 <!-- PRD:REGLAS-DIAS -->
-### 4.6 Matriz de días de retiro y devolución (por categoría)
+### 4.4 Matriz de días de retiro y devolución (por categoría)
 
 Fuente de categorías: `catalogo_demo_estudiantes` (13 categorías).  
 **No inventar valores del cliente:** celdas en `PENDIENTE` hasta confirmar.  
-**Supuesto provisional comprobables:** si una categoría no tiene regla confirmada, se aplica **Lun–Vie** para retiro y devolución; **Cámaras** no se **devuelven** los sábados (ejemplo del cliente el 11/11/26 — se aplica aunque el resto de la fila siga PENDIENTE).
+**Supuesto temporal:** si una categoría no tiene regla, se asume **Lun–Vie** para retiro y devolución.
 
 | Categoría | Días retiro permitidos | Días devolución permitidos | Notas | Estado |
 |-----------|------------------------|----------------------------|-------|--------|
-| Accesorios de Cámara | PENDIENTE → Lun–Vie | PENDIENTE → Lun–Vie | Supuesto default | Abierto |
-| Accesorios de Video | PENDIENTE → Lun–Vie | PENDIENTE → Lun–Vie | Supuesto default | Abierto |
-| Cámaras | PENDIENTE → Lun–Vie | PENDIENTE → Lun–Vie (sin sábados) | Cliente: no devolver sábados | Parcial |
-| Foto | PENDIENTE → Lun–Vie | PENDIENTE → Lun–Vie | Supuesto default | Abierto |
-| Grabadoras y Mezcladoras | PENDIENTE → Lun–Vie | PENDIENTE → Lun–Vie | Supuesto default | Abierto |
-| Grip | PENDIENTE → Lun–Vie | PENDIENTE → Lun–Vie | Supuesto default | Abierto |
-| Interactividad | PENDIENTE → Lun–Vie | PENDIENTE → Lun–Vie | Supuesto default | Abierto |
-| Luces y Accesorios | PENDIENTE → Lun–Vie | PENDIENTE → Lun–Vie | Supuesto default | Abierto |
-| MOJO | PENDIENTE → Lun–Vie | PENDIENTE → Lun–Vie | Supuesto default | Abierto |
-| Medios interactivos | PENDIENTE → Lun–Vie | PENDIENTE → Lun–Vie | Supuesto default | Abierto |
-| Microfonía y Accesorios | PENDIENTE → Lun–Vie | PENDIENTE → Lun–Vie | Supuesto default | Abierto |
-| Trípodes | PENDIENTE → Lun–Vie | PENDIENTE → Lun–Vie | Supuesto default | Abierto |
-| Óptica | PENDIENTE → Lun–Vie | PENDIENTE → Lun–Vie | Supuesto default | Abierto |
-| *(default sin regla)* | Lun–Vie | Lun–Vie | Hasta confirmar | Supuesto |
+| Accesorios de Cámara | PENDIENTE | PENDIENTE |  | Abierto |
+| Accesorios de Video | PENDIENTE | PENDIENTE |  | Abierto |
+| Cámaras | PENDIENTE | PENDIENTE | Cliente: ejemplo no devolver sábados | Abierto |
+| Foto | PENDIENTE | PENDIENTE |  | Abierto |
+| Grabadoras y Mezcladoras | PENDIENTE | PENDIENTE |  | Abierto |
+| Grip | PENDIENTE | PENDIENTE |  | Abierto |
+| Interactividad | PENDIENTE | PENDIENTE |  | Abierto |
+| Luces y Accesorios | PENDIENTE | PENDIENTE |  | Abierto |
+| MOJO | PENDIENTE | PENDIENTE |  | Abierto |
+| Medios interactivos | PENDIENTE | PENDIENTE |  | Abierto |
+| Microfonía y Accesorios | PENDIENTE | PENDIENTE |  | Abierto |
+| Trípodes | PENDIENTE | PENDIENTE |  | Abierto |
+| Óptica | PENDIENTE | PENDIENTE |  | Abierto |
+| *(default sin regla)* | Lun–Vie (supuesto) | Lun–Vie (supuesto) | Hasta confirmar | Supuesto |
 
-Si el carrito mezcla categorías, el pedido solo es válido si **todos** los ítems permiten el día de retiro y el de devolución elegidos; si no, la UI bloquea el envío.
-
-Checklist operativo: [`docs/prd/huecos-prd.md`](huecos-prd.md).
+Checklist operativo de pendientes: [`docs/prd/huecos-prd.md`](huecos-prd.md).
 <!-- /PRD:REGLAS-DIAS -->
 
 ## 5. Fuera de alcance
