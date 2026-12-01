@@ -1,11 +1,11 @@
 # Estado del proyecto — Bodega COCOA USFQ
 
-- **Actualizado:** 2026-12-01 13:16:57 -05
+- **Actualizado:** 2026-12-01 13:34:06 -05
 - **Nota:** Repo actualizado vía menú opción 2
 - **Rama:** `main`
 - **Repo:** https://github.com/AshenThread/bodega-cocoa-usfq
 - **GitHub:** Sincronizado con origin/main
-- **Commit:** `5da7d38`
+- **Commit:** `b893f3d`
 - **Scripts (autoría):** Ismael Zambrano — `menu.sh`
 
 ## Entrega actual
