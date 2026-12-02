@@ -13,14 +13,14 @@
 # ╠═══════════════════════════════════════════════════════════════════════════╣
 # ║  Auditoría / autoría                                                      ║
 # ║                                                                           ║
-# ║    Autor      Ismael Zambrano                                              ║
+# ║    Autor      Ismael Zambrano                                             ║
 # ║    Equipo     Grupo 1 · Ismael Zambrano, Paula Hidalgo, Amelia Duclos     ║
 # ║    Proyecto   Bodega COCOA USFQ · Web Development 3                       ║
 # ║    Repo       github.com/AshenThread/bodega-cocoa-usfq                    ║
 # ║    Licencia   Uso académico del equipo — no redistribuir sin crédito      ║
 # ║                                                                           ║
 # ╠═══════════════════════════════════════════════════════════════════════════╣
-# ║  Mapa del script     ./scripts/menu.sh                                                     ║
+# ║  Mapa del script     ./scripts/menu.sh                                    ║
 # ║                                                                           ║
 # ║    [1]  Revisión actual     local + GitHub + checklist Avance             ║
 # ║    [2]  Sync repo           add → commit → push → docs/estado.md          ║
