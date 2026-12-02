@@ -20,7 +20,7 @@
 # ║    Licencia   Uso académico del equipo — no redistribuir sin crédito      ║
 # ║                                                                           ║
 # ╠═══════════════════════════════════════════════════════════════════════════╣
-# ║  Mapa del script                                                          ║
+# ║  Mapa del script     ./scripts/menu.sh                                                     ║
 # ║                                                                           ║
 # ║    [1]  Revisión actual     local + GitHub + checklist Avance             ║
 # ║    [2]  Sync repo           add → commit → push → docs/estado.md          ║
