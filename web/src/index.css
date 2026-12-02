@@ -1015,7 +1015,7 @@ select {
   color: var(--color-danger);
 }
 
-@media (max-width: 860px) {
+@media (max-width: 560px) {
   .admin-tools__filters--inventory {
     flex-wrap: wrap;
   }
@@ -1026,12 +1026,11 @@ select {
 
   .admin-tools__actions {
     flex: 1 1 auto;
+    flex-wrap: wrap;
     overflow-x: auto;
     padding-bottom: 4px;
   }
-}
 
-@media (max-width: 560px) {
   .inventory-group__trigger {
     grid-template-columns: 72px minmax(0, 1fr) auto;
     min-height: 76px;

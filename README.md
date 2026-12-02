@@ -73,12 +73,20 @@ Ver [`docs/prd/prd.md`](docs/prd/prd.md) §3.1.
 
 ### Usuarios demo (Supabase Auth)
 
-| Rol | Correo | Contraseña |
-|-----|--------|------------|
-| Admin | `admin.demo@usfq.edu.ec` | `BodegaAdmin2026!` |
-| Estudiante | `estudiante.demo@usfq.edu.ec` | `BodegaEstudiante2026!` |
+| Rol | Correo |
+|-----|--------|
+| Admin | `admin.demo@usfq.edu.ec` |
+| Estudiante | `estudiante.demo@usfq.edu.ec` |
 
-Solo para pruebas del curso; cámbialas antes de un entorno real.
+> ⚠️ Las contraseñas demo **no se versionan** en este repo público: pídelas al equipo e intercámbialas antes de cualquier entorno real. Ya fueron publicadas una vez — **rótalas en Supabase Auth** aunque se borren de aquí, porque el historial de git las conserva.
+
+## Seguridad — repo público (GitHub)
+
+Este repositorio es **público**. Para evitar filtración de datos:
+
+- **Nunca subas** `web/.env` (solo [`.env.example`](web/.env.example) está versionado), la `service_role` de Supabase, contraseñas, claves privadas (`*.pem` / `*.key`) ni credenciales — el [`.gitignore`](.gitignore) y el de [`web/`](web/.gitignore) las bloquean.
+- La `anon/publishable key` va **solo** como variable de entorno en Render (`sync: false` en [`render.yaml`](render.yaml)); en local vive en `web/.env`, ignorado.
+- Antes de cada `push`: corre `git status` y verifica que no aparezca ningún `.env` ni archivo `*secret*`.
 
 ## Épicas del MVP
 

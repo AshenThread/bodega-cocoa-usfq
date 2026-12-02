@@ -1,28 +1,47 @@
-# Dependencies
-node_modules/
-.venv/
-venv/
-__pycache__/
-*.pyc
+# Bodega COCOA USFQ — repo PÚBLICO
+# Nunca subir secretos: ver README §Seguridad.
 
-# Env & secrets
+# ── Entornos y secretos (NUNCA subir) ──
 .env
 .env.*
 !.env.example
+*.pem
+*.key
+credentials*.json
+*secret*.json
+*secrets*.txt
+.vercel/
+.supabase/
 
-# Build / cache
+# ── Dependencias / build ──
+node_modules/
 dist/
 build/
 .next/
 .cache/
 *.log
-.DS_Store
-
-# IDE
-.idea/
-*.swp
-*.swo
-
-# Coverage / test
 coverage/
 .nyc_output/
+
+# Python (por si acaso)
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Herramientas locales
+.impeccable/hook.cache.json
+
+# Sistema / editores
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+*.swo
+*.suo
+
+# Notas y archivos locales
+*.local
+local/
+tmp/
