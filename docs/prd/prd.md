@@ -3,8 +3,8 @@
 **Proyecto Final · Web Development 3**  
 **Equipo:** Grupo 1  
 **Integrantes:** Ismael Zambrano, Paula Hidalgo, Amelia Duclos  
-**Fecha:** 2 de diciembre de 2026  
-**Versión:** 1.3 (decisiones de la visita del 2 dic)
+**Fecha:** 3 de diciembre de 2026  
+**Versión:** 1.4 (cierre de huecos del equipo)
 
 ## 1. Problema y objetivo
 
@@ -43,7 +43,7 @@ Acceso con correo institucional. El alta de equipos y de kits la hace el admin d
 16. Diseño responsive: viewport móvil desde 360 px y escritorio desde 1280 px. Targets táctiles de al menos 44 px. En el celular el carrito queda **fijo arriba**, como ícono, con el número de ítems. El admin se usa sobre todo en escritorio.
 17. Reglas de día por tipo de ítem: equipos de lunes a viernes; espacios y aulas de lunes a sábado. Ver §4.5.
 18. Exportación desde el panel admin (el cliente usa el corte mensual). Reservas filtradas e inventario.
-19. **Alta de equipos por formulario** dentro del admin, con foto y todos los datos. Lo usan personas sin conocimientos técnicos. No es una carga por Excel. Lo que se guarda tiene que quedar solo en la base y en el catálogo.
+19. **Una sola pantalla de admin** para cargar y editar equipos, crear y editar kits, y subir las fotos. El formulario es de la aplicación. La app en Render escribe directo en Supabase. El ingreso es manual. No hay Google Forms, Google Sheets ni Excel.
 20. **Edición de kits:** quitar o añadir piezas, desarmar un kit para completar otros y crear kits nuevos.
 
 ### 3.1 Lo que se mostró el 2 de diciembre de 2026
@@ -69,7 +69,7 @@ Orden acordado con lo que la bodega pidió el 2 dic. El detalle y la fuente est�
 | Prioridad | Cambio | Estado |
 |-----------|--------|--------|
 | Alta | Editar una reserva desde el admin: agregar y quitar productos usando todo el catálogo, no solo lo que ya está en el carrito | Pendiente |
-| Alta | Cargar equipos nuevos con formulario (foto y datos) dentro del admin. Sincronización sola con la base y el catálogo. Sin Excel operativo | Pendiente |
+| Alta | Una pantalla del admin para equipos, kits y fotos. La app escribe en Supabase. Sin Google Forms ni Excel | Pendiente |
 | Alta | Editar kits: añadir o quitar piezas, desarmar un kit, crear kits nuevos | Pendiente |
 | UX | Domingo y horas fuera de 09:00 a 18:00 en gris. Sábado cerrado para equipos. La rama de espacios existe y se enciende cuando haya un espacio en el catálogo | Hecho |
 | UX | Campo de uso opcional, visible arriba del formulario | Hecho |
@@ -149,7 +149,7 @@ atrasada   → completada
 19. El administrador edita fechas, uso, nota interna y **las líneas** de una reserva no terminal, eligiendo del catálogo completo.
 20. Cada reserva genera un **comprobante** que el estudiante lleva impreso al salir de la U. Tamaño **A5** (dos copias en una A4). Incluye líneas, retiro, devolución, usuario, uso si lo escribió, y estado.
 21. El administrador exporta reservas (por fechas y estado) e inventario. En la visita valoró el corte **mensual**.
-22. Un equipo nuevo entra por **formulario** dentro del admin (foto y datos completos), no por Excel. Personas sin formación técnica, incluidos pasantes, tienen que poder usarlo. El alta queda sincronizada sola con la base y el catálogo. En la visita se mencionó Google Forms o Google Sheets de la cuenta de la bodega como vehículo posible. La condición cerrada es la sincronización automática, no la marca del formulario.
+22. Equipos, kits y fotos se gestionan en **una pantalla** del admin. El ingreso es manual. La aplicación en Render es la única que escribe en Supabase. Quedó descartado Google Forms y Google Sheets, que en la visita se habían mencionado como posibilidad.
 23. Un kit se puede corregir: quitar una pieza dañada (por ejemplo un flash), añadir otra, desarmarlo para completar otros kits, o crear un kit nuevo.
 24. Nombre de la plataforma: **Bodega COCOA USFQ**.
 
@@ -158,6 +158,8 @@ atrasada   → completada
 
 Fuente de categorías de equipo: `catalogo_demo_estudiantes` (13 categorías).  
 **Confirmado 2026-12-02** con la bodega: los equipos no se reservan sábado ni domingo. Las aulas y los espacios sí se reservan en sábado, y tampoco en domingo. Horario de las horas elegibles: 09:00 a 18:00. El control las muestra en gris cuando no aplican.
+
+**Cierre del equipo, 3 dic 2026.** No se carga un calendario de feriados ni de semestre. El admin puede cerrar fechas exactas para que ese día no se pueda enviar un pedido. La nota que explica el cierre es opcional. Esas fechas se ven deshabilitadas, igual que el domingo.
 
 | Categoría | Días retiro permitidos | Días devolución permitidos | Notas | Estado |
 |-----------|------------------------|----------------------------|-------|--------|
@@ -175,7 +177,7 @@ Fuente de categorías de equipo: `catalogo_demo_estudiantes` (13 categorías).
 | Trípodes | Lun a vie | Lun a vie | Equipo: nunca sábado ni domingo | Cerrado |
 | Óptica | Lun a vie | Lun a vie | Equipo: nunca sábado ni domingo | Cerrado |
 | Espacios y aulas | Lun a sáb | Lun a sáb | Excepción del sábado. Nunca domingo. Aún no están en el catálogo demo | Cerrado |
-| Salas de uso múltiple | Fuera de este corte | Fuera de este corte | La bodega lo quiere más adelante. No entra al corte del 16 dic | Después |
+| Salas de uso múltiple | A futuro | A futuro | No están en el catálogo. Cuando se modelen, ellas y las aulas son las únicas que se reservan en fin de semana. Los equipos no. No entra en este corte | Después |
 
 Checklist operativo: [`docs/prd/huecos-prd.md`](huecos-prd.md).
 <!-- /PRD:REGLAS-DIAS -->
@@ -187,7 +189,8 @@ Checklist operativo: [`docs/prd/huecos-prd.md`](huecos-prd.md).
 | Bot de WhatsApp | El cliente lo mencionó como deseo adicional. No entra antes del flujo de reserva, aprobación e inventario. |
 | Aprobación automática de reservas | El cliente exigió revisión manual. |
 | Renovación de reservas | Descartada el 11/11/26. Se crea un pedido nuevo. |
-| Carga operativa de equipos por Excel | Rechazada como flujo diario el 2/12/26. El alta es un formulario dentro del admin. |
+| Carga operativa de equipos por Excel, Google Forms o Google Sheets | El alta y la edición viven en una pantalla del admin. La app escribe en Supabase. |
+| Calendario precargado de feriados o de semestre | Siempre puede aparecer un día no programado. El admin cierra la fecha exacta. |
 | Registro libre como modelo final de cuentas | El administrador controla el acceso. El registro abierto de la demo es un atajo, ver [`docs/deuda-tecnica.md`](../deuda-tecnica.md). |
 | Integraciones de ERP, LMS o pagos | Fuera del plazo. El stack es correo institucional, Supabase, comprobante, export y Render. |
 | Cobro o proceso legal por daños | El MVP registra el estado y puede bloquear. No cobra. |
@@ -242,7 +245,16 @@ Registro completo: [`docs/visitas/2026-12-02.md`](../visitas/2026-12-02.md).
 - El campo de uso queda opcional y visible arriba.
 - En el celular el carrito es un ícono fijo arriba, con la cantidad.
 - Las salas de uso múltiple quedan para más adelante.
-- El equipo dejó pendiente el ajuste de tipografía.
+- El equipo dejó pendiente el ajuste de tipografía. El 3 dic se cerró con el toolkit v7: la familia que faltaba es Zalando Sans Expanded.
+
+### Cierre del equipo, 03/12/26
+
+Estas decisiones cierran huecos que la visita dejó abiertos. No son frases nuevas de la bodega.
+
+- Equipos, kits y fotos se cargan y se editan en una sola pantalla del admin. El trabajo va de la app en Render a Supabase. El ingreso es manual. No se usa Google Forms ni Sheets.
+- No se programa un calendario de feriados ni de semestre. El admin cierra fechas exactas, con una nota opcional, y ese día no se puede pedir.
+- Las salas de uso múltiple no están en el catálogo. A futuro, ellas y las aulas son las únicas que se reservan en fin de semana. Eso no se construye ahora.
+- La tipografía de campaña del toolkit es Zalando Sans Expanded. Helvetica Neue LT Std y Baskerville ya tenían sustituto web.
 
 ## 7. Supuestos y preguntas abiertas
 
@@ -256,10 +268,10 @@ Registro completo: [`docs/visitas/2026-12-02.md`](../visitas/2026-12-02.md).
 | S12 | Export | Reservas por fecha y estado, e inventario. El uso real que pidió ver es el corte mensual |
 | S15 | Fotos | Bucket Supabase `catalogo` |
 | S16 | Infra | Catálogo y reservas en Supabase. App en Render |
-| S17 | Formulario de alta | Vive dentro del admin y escribe solo en la base. El vehículo (formulario propio, Google Forms o Sheets) se elige al implementarlo, con esa condición |
+| S17 | Formulario de inventario | Una pantalla del admin para equipos, kits y fotos. Escribe solo en Supabase. Sin Google Forms, Sheets ni Excel |
 
 <!-- PRD:PREGUNTAS -->
-**Preguntas (priorizadas). Estado al 2 dic 2026:**
+**Preguntas (priorizadas). Estado al 3 dic 2026:**
 
 | # | Pregunta | Estado | Respuesta o supuesto |
 |---|----------|--------|----------------------|
@@ -271,12 +283,13 @@ Registro completo: [`docs/visitas/2026-12-02.md`](../visitas/2026-12-02.md).
 | 6 | Campo de uso | Cerrado | Opcional, visible arriba. Tope 280 si se escribe. Visita 2 dic. Deja atrás el mínimo de 20 caracteres y el de 5 palabras |
 | 7 | Contenido y formato del comprobante | Cerrado | El comprobante actual le sirve. Formato A5 para imprimir dos en una A4. Visita 2 dic |
 | 8 | Duración default del bloqueo | Cerrado | 7 días |
-| 9 | Feriados | Abierto | El 2 dic no se habló de feriados. Sigue sin calendario USFQ cargado |
+| 9 | Feriados y semestre | Cerrado como mecanismo | No se carga un calendario. El admin cierra la fecha exacta. La nota es opcional. Decisión del equipo, 3 dic |
 | 10 | Dominio de correo | Cerrado | `@usfq.edu.ec` y `@estud.usfq.edu.ec` |
 | 11 | ¿Aprobación parcial de líneas? | Cerrado | No. Pedido completo |
-| 12 | ¿Cómo se modelan los espacios? | Parcial | Mismo flujo de reserva, con sábado habilitado. Siguen fuera del catálogo demo. Las salas de uso múltiple son posteriores |
+| 12 | Espacios y salas de uso múltiple | Parcial | Aulas y espacios: sábado, según la visita. Las salas no están en el catálogo. En el futuro, salas y aulas son las únicas de fin de semana. No se construye ahora |
 | 13 | Columnas del export | Cerrado | id, estado, usuario, uso, retiro, devolución, líneas. Ver spec de admin |
-| 14 | ¿Formulario propio o Google Forms/Sheets? | Abierto | El resultado está cerrado (formulario en el admin, foto, datos, sync sola, sin Excel). Falta elegir el vehículo |
+| 14 | ¿Formulario propio o Google Forms/Sheets? | Cerrado | Una pantalla del admin. Render escribe en Supabase. Manual. Sin Google. Decisión del equipo, 3 dic |
+| 15 | Tipografía que faltaba | Cerrado | Toolkit v7: Zalando Sans Expanded. La UI de trabajo sigue en IBM Plex Sans y Libre Baskerville |
 <!-- /PRD:PREGUNTAS -->
 
 ## 8. Épicas del MVP

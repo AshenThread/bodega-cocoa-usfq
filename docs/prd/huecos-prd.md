@@ -1,8 +1,8 @@
 # Huecos del PRD
 
 **Proyecto:** Bodega COCOA USFQ  
-**Última revisión:** 2026-12-02 (PRD v1.3, visita a la bodega)  
-**Fuente oficial:** [`prd.md`](prd.md) v1.3  
+**Última revisión:** 2026-12-03 (PRD v1.4)  
+**Fuente oficial:** [`prd.md`](prd.md) v1.4  
 **Registro de la visita:** [`../visitas/2026-12-02.md`](../visitas/2026-12-02.md)
 
 Estados: `Abierto` | `Parcial` | `Cerrado`  
@@ -21,20 +21,20 @@ Cuando el cliente confirma un dato, el valor vive en `prd.md`. Este archivo es l
 | H07 | Campo de uso | Cerrado | Opcional, visible arriba. Tope 280 si se escribe. Cae el mínimo de 20 caracteres y el de 5 palabras |
 | H08 | Comprobante | Cerrado | El contenido actual sirve. Tamaño A5, dos copias en una A4 |
 | H09 | Duración default del bloqueo | Cerrado | 7 días |
-| H10 | Fines de semana | Parcial | Domingo cerrado. Sábado solo espacios y aulas. Feriados no se hablaron el 2 dic (H20) |
+| H10 | Fines de semana y cierres | Parcial | Domingo cerrado. Sábado solo espacios y aulas. El admin podrá cerrar fechas exactas, con nota opcional. Ese cierre aún no está en la pantalla |
+| H19 | Editar líneas, alta y kits | Abierto | Una sola pantalla del admin para equipos, kits y fotos. Render a Supabase. Sin Google. Aún no está construida |
+| H20 | Feriados USFQ | Cerrado | No hay calendario precargado. El admin cierra el día exacto. Nota opcional. Decisión del equipo, 3 dic |
+| H21 | Vehículo del formulario | Cerrado | Formulario propio, en una página. Sin Google Forms ni Sheets |
+| H22 | Tipografía en la UI | Cerrado | La que faltaba es Zalando Sans Expanded, del toolkit v7. Ya queda como fuente de campaña |
+| H23 | Salas de uso múltiple | Abierto | No están en el catálogo. A futuro, ellas y las aulas son las únicas de fin de semana. No entra en este corte |
 | H11 | Dominio de correo | Cerrado | `@usfq.edu.ec` y `@estud.usfq.edu.ec` |
 | H12 | Aprobación por pedido completo | Cerrado | Pedido completo |
-| H13 | Modelo de espacios | Parcial | Mismo flujo, con sábado. No están en el catálogo demo |
+| H13 | Modelo de espacios | Parcial | Sábado según la visita. Salas de uso múltiple y el fin de semana de aulas quedan a futuro (H23) |
 | H14 | Proyecto Supabase | Cerrado | `bodega-cocoa-usfq` · https://gptxccsgblbuwbljgqox.supabase.co |
 | H15 | Deploy Render | Cerrado | https://bodega-cocoa-catalogo.onrender.com |
 | H16 | Tolerancia de atraso | Cerrado | 30 min |
 | H17 | Columnas del export | Cerrado | id, estado, usuario, uso, retiro, devolución, líneas |
 | H18 | Ciclo de estados | Cerrado | §4.1 |
-| H19 | Editar líneas, alta de equipos, editar kits | Abierto | Pedido el 2 dic. Prioridad alta para el 16 dic. Aún no está en el prototipo |
-| H20 | Feriados USFQ | Abierto | No se cerró en la visita |
-| H21 | Vehículo del formulario de alta | Abierto | Resultado cerrado (formulario en el admin, foto, sync sola, sin Excel). Falta elegir formulario propio, Google Forms o Sheets |
-| H22 | Tipografía en la UI | Abierto | El equipo lo nombró como pendiente en la visita. El brand board ya define IBM Plex Sans, Libre Baskerville y Cinzel |
-| H23 | Salas de uso múltiple | Abierto | Deseo posterior. Fuera del corte del 16 dic |
 
 ## Confirmado (no moverlo sin una visita nueva)
 
@@ -56,5 +56,5 @@ Cuando el cliente confirma un dato, el valor vive en `prd.md`. Este archivo es l
 ## Cómo seguir
 
 1. Lo que falta construir está ordenado en la visita, sección "Lista de cambios para el 16 de diciembre".
-2. Al cerrar H20 o H21, se actualiza este archivo y la sección 7 del PRD.
+2. H19 sigue abierto: la pantalla única de equipos, kits y fotos todavía no está construida. H23 también: salas y fin de semana, a futuro.
 3. `./scripts/menu.sh` opción `[3]` no vuelve a pintar la matriz en PENDIENTE: el bloque trae la marca `Confirmado 2026-12-02`.

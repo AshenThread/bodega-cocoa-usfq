@@ -90,22 +90,24 @@ Criterios:
 
 **Estado:** Pendiente 16 dic. Prioridad alta. Visita, minuto 11:00 a 14:30  
 **Como** administrador o pasante sin conocimientos técnicos  
-**quiero** un formulario dentro del admin, con foto y todos los datos  
-**para** publicar un equipo sin Excel y sin pedir ayuda.
+**quiero** una sola pantalla del admin para el equipo, la foto y los kits  
+**para** publicar y corregir el inventario sin Excel y sin salir de la aplicación.
 
 Criterios:
 
 - DADO que completo foto y datos obligatorios y guardo
 - CUANDO vuelvo al catálogo
-- ENTONCES el equipo ya está en la base y se puede reservar, sin un paso manual de sincronización
+- ENTONCES el equipo ya está en Supabase y se puede reservar
 
 - DADO que dejo la foto o un dato obligatorio vacío
 - CUANDO intento guardar
 - ENTONCES el formulario me dice qué falta y no crea una ficha a medias
 
-- DADO que el vehículo termina siendo Google Forms o Sheets de la cuenta de la bodega
-- CUANDO alguien envía una ficha
-- ENTONCES igual termina solo en la base y en el catálogo
+- DADO que creo o edito un kit, o cambio sus piezas, en esa misma pantalla
+- CUANDO guardo
+- ENTONCES el cambio queda en Supabase y se ve en `/kits`
+
+No hay Google Forms ni Google Sheets. La app en Render es la que escribe.
 
 ## US-2.5 Editar un kit
 

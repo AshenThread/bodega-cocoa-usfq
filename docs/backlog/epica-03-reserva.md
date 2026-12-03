@@ -99,3 +99,26 @@ Criterios:
 - DADO que faltan menos de 60 minutos para el retiro
 - CUANDO intento cancelar
 - ENTONCES veo que solo se puede con 60 minutos de anticipación y el estado no cambia
+
+## US-3.6 Cerrar una fecha exacta
+
+**Estado:** Pendiente. Decisión del equipo, 3 dic 2026  
+**Como** administrador  
+**quiero** cerrar un día concreto y, si quiero, dejar una nota  
+**para** que nadie envíe un pedido en un feriado que no estaba programado.
+
+Criterios:
+
+- DADO que cierro una fecha
+- CUANDO un estudiante arma el pedido
+- ENTONCES ese día se ve deshabilitado y no puede elegirlo
+
+- DADO que no escribo la nota
+- CUANDO guardo el cierre
+- ENTONCES el día queda cerrado igual
+
+- DADO que escribo por qué
+- CUANDO el estudiante ve ese día
+- ENTONCES puede leer la nota
+
+No se carga una lista de feriados ni el calendario del semestre.

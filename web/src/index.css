@@ -36,7 +36,7 @@
   --font-sans-condensed: "IBM Plex Sans Condensed", "IBM Plex Sans", system-ui,
     sans-serif;
   --font-serif: "Libre Baskerville", Georgia, serif;
-  --font-display: "Cinzel", "Libre Baskerville", serif;
+  --font-display: "Zalando Sans Expanded", "IBM Plex Sans", sans-serif;
 
   --shadow-soft: 0 8px 28px rgba(35, 31, 32, 0.08);
   --max-width: 1120px;

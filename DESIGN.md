@@ -53,11 +53,13 @@ Familias de marca (print / referencia) y **alternativas web con licencia** (obli
 
 | Rol | Referencia de marca | Web (licencia) | Uso |
 |-----|---------------------|----------------|-----|
-| Sans UI | Helvetica / Helvetica Neue | **IBM Plex Sans** (SIL OFL) | UI, cuerpo, botones, navegación |
+| Sans UI | Helvetica Neue LT Std | **IBM Plex Sans** (SIL OFL) | UI, cuerpo, botones, navegación. Helvetica Neue no está licenciada para servirla en la web |
 | Serif | Baskerville | **Libre Baskerville** (SIL OFL) | Títulos secundarios y citas |
-| Display | University Roman | **Cinzel** (SIL OFL) | Lockups de marca / títulos institucionales puntuales |
+| Display de campaña | Zalando Sans Expanded | **Zalando Sans Expanded** (SIL OFL, en Google Fonts) | Frase de campaña y títulos de marca. Es la familia que el toolkit v7 usa y la app no tenía |
 
-Cargar desde Google Fonts (o self-host OFL). No depender de Helvetica/Baskerville/University Roman instaladas en el sistema: no están garantizadas ni licenciadas para web.
+Fuente: `USFQ WE WANT MORE TOOLKIT-v7 .pdf`, en la raíz del proyecto. Ese PDF no se versiona. El toolkit no usa University Roman ni Cinzel. Cinzel queda fuera.
+
+Cargar desde Google Fonts. No depender de Helvetica Neue ni de Baskerville instaladas en el sistema.
 
 | Token | Tamaño | Uso |
 |-------|--------|-----|
@@ -125,7 +127,7 @@ Cargar desde Google Fonts (o self-host OFL). No depender de Helvetica/Baskervill
 
   --font-sans: "IBM Plex Sans", system-ui, sans-serif;
   --font-serif: "Libre Baskerville", Georgia, serif;
-  --font-display: "Cinzel", "Libre Baskerville", serif;
+  --font-display: "Zalando Sans Expanded", "IBM Plex Sans", sans-serif;
 }
 ```
 

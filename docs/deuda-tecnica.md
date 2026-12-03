@@ -9,7 +9,7 @@
 | ID | Atajo | Dónde | Qué hay que hacer |
 |----|--------|-------|-------------------|
 | D03 | "Editar reserva" cambia fechas, uso y nota. No agrega ni quita productos del catálogo | `web/src/pages/AdminOrdersPage.tsx` | Prioridad alta de la visita. Buscador del catálogo dentro de la reserva |
-| D04 | No hay formulario para crear un equipo. El catálogo demo se cargó por SQL y CSV | `catalogo_demo_estudiantes/`, no hay pantalla de alta | Formulario en el admin, con foto, que escriba en Supabase. Sin Excel operativo |
+| D04 | No hay pantalla para crear o editar equipos, kits y fotos | No hay ruta de admin para eso | Una sola pantalla. La app escribe en Supabase. Sin Google Forms, Sheets ni Excel |
 | D05 | Los kits se leen de `v_kits` y se reservan enteros. No se arman ni se desarman | `web/src/pages/KitsPage.tsx` | Alta, añadir pieza, quitar pieza, desarmar |
 | D07 | La exportación es CSV de lo filtrado, no un libro mensual .xlsx | `downloadOrdersCsv` en `web/src/lib/orderReceipt.ts` | El cliente habló de exportación mensual y le gustó la que vio. Dejar explícito el corte del mes. El CSV abre en Excel y por ahora alcanza, con esa salvedad |
 | D09 | Cualquier correo `@usfq.edu.ec` puede crear cuenta. El PRD deja las cuentas en manos del admin. El primer registro de la demo queda como admin | `web/src/pages/LoginPage.tsx`, `web/src/context/AuthContext.tsx` | Cerrar el registro público antes de un uso real. Crear las cuentas desde el admin |
@@ -19,8 +19,7 @@
 | D13 | La unidad pasa a `ocupado` también mientras está solo en el carrito (`en_carrito`), no únicamente cuando la solicitud ya se envió | `supabase/migrations/20261201143000_asset_status_control_and_occupancy.sql` | La bodega aprobó el apartado por orden de llegada de las solicitudes. Conviene no dejar una unidad bloqueada por un carrito que luego expira, si el delete no dispara el trigger |
 | D14 | La migración de pedidos en el repo es un comentario, no el SQL completo. La fuente que corrió está en el proyecto Supabase | `supabase/migrations/20261130170000_orders_profiles_rls.sql` | Volcar el SQL aplicado para que el repo pueda reconstruir el esquema |
 | D15 | Google Fonts en el `<head>` bloquea el primer render | `web/index.html` | Self-host de las OFL cuando se cierre la tipografía |
-| D17 | No hay espacios ni aulas en el catálogo demo, y la regla del sábado ya está cerrada | PRD §4.5 | Hace falta el modelo antes de poder demostrar la excepción del sábado con datos |
-| D18 | La tipografía del sistema (IBM Plex Sans, Libre Baskerville, Cinzel) ya está cargada, y el equipo dijo en la visita que el cambio sigue pendiente | `DESIGN.md`, `web/src/index.css` | Cerrar contra el brand board qué falta: pesos, títulos o un reemplazo. No inventar otra familia |
+| D17 | No hay espacios ni aulas en el catálogo demo. El admin todavía no puede cerrar una fecha exacta | PRD §4.5 | Las salas y el fin de semana de aulas quedan a futuro. El cierre de un día, con nota opcional, entra cuando se construya |
 | D19 | `baja` sigue en el check de la base y en el código, mapeada como no visible. La bodega nombró dañado y extraviado, no "baja" | `web/src/lib/assetStatus.ts` | Dejar de ofrecer `baja` en la UI. Conservarla solo si hace falta leer filas viejas |
 
 ## Qué no es deuda

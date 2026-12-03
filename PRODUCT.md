@@ -45,7 +45,7 @@ Uso en laptop y celular (estudiantes y profesores). Admin principalmente en escr
 - Nombre de producto: **Bodega COCOA USFQ**.
 - Claim: **We want more humans, more dragons.**
 - Palabras clave: Reserva · Crea · Explora.
-- Identidad visual fuente: brand board y `DESIGN.md` (rojo USFQ `#E11B22`, negro, blanco; tipografías web IBM Plex Sans / Libre Baskerville / Cinzel).
+- Identidad visual fuente: brand board, `DESIGN.md` y el toolkit USFQ v7 (rojo USFQ `#E11B22`, negro, blanco; IBM Plex Sans, Libre Baskerville y Zalando Sans Expanded).
 - Assets de campaña para landing: foto de set `img/usfq-colegios-cocoa-estudiante-set-filmacion.webp`, logo USFQ blanco en hero, foto de ubicación edificio Miguel de Santiago `img/usfq-home-campus-cumbaya-miguel-santiago-posterior.webp`.
 - Lockup `img/LOGO+COCOA.png` (versión oscura) en el navbar.
 - Isotipo circular (`img/CocoaUSFQ.svg`) solo como favicon.
