@@ -11,7 +11,7 @@
 --   * Correos que no son institucionales no crean perfil.
 --
 -- Además un trigger impide que un usuario cambie su propio rol por la API
--- (aunque el gate de React se salte con DevTools): solo is_admin() puede
+-- (aunque el gate de React se salte con DevTools): saolo is_admin() puede
 -- cambiar profiles.role. Esto cierra la auto-promoción de un @estud.
 --
 -- NOTA (D14): el SQL original de orders/profiles/RLS + handle_new_user
