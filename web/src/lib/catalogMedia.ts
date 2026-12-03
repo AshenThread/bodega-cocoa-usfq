@@ -10,7 +10,23 @@ export function slugify(value: string): string {
   return base || 'item'
 }
 
+export const CATALOG_PHOTO_HINT =
+  'JPG, PNG o WEBP. Conviene que el lado largo ronde los 1200 px: se ve bien en el celular y no pesa de más. Máximo 4 MB. Es una foto del producto, no de cada número de serie.'
+
+const PHOTO_TYPES = ['image/jpeg', 'image/png', 'image/webp']
+const PHOTO_MAX_BYTES = 4 * 1024 * 1024
+
+export function assertCatalogPhoto(file: File): void {
+  if (!PHOTO_TYPES.includes(file.type)) {
+    throw new Error('La foto tiene que ser JPG, PNG o WEBP.')
+  }
+  if (file.size > PHOTO_MAX_BYTES) {
+    throw new Error('La foto pasa de 4 MB. Bájale el tamaño y vuelve a subirla.')
+  }
+}
+
 export async function uploadCatalogPhoto(file: File, nameHint: string): Promise<string> {
+  assertCatalogPhoto(file)
   const ext = file.name.split('.').pop()?.toLowerCase().replace(/[^a-z0-9]/g, '') || 'jpg'
   const path = `${slugify(nameHint)}-${Date.now()}.${ext}`
   const { error } = await supabase.storage.from('catalogo').upload(path, file, {

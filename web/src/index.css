@@ -722,11 +722,65 @@ select {
   color: var(--color-success);
 }
 
+.admin-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-4);
+}
+
 .admin-nav {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2);
-  margin: 0 0 var(--space-4);
+  margin: 0;
+}
+
+.admin-guide {
+  position: relative;
+}
+
+.admin-guide summary {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 2px;
+  color: var(--color-gris-texto);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  cursor: pointer;
+  list-style: none;
+}
+
+.admin-guide summary::-webkit-details-marker {
+  display: none;
+}
+
+.admin-guide summary:hover,
+.admin-guide[open] summary {
+  color: var(--color-negro);
+}
+
+.admin-guide summary:focus-visible {
+  outline: 2px solid var(--color-rojo);
+  outline-offset: 2px;
+}
+
+.admin-guide ol {
+  position: absolute;
+  right: 0;
+  z-index: 6;
+  width: min(420px, calc(100vw - 32px));
+  margin: 4px 0 0;
+  padding: var(--space-3) var(--space-3) var(--space-3) 2rem;
+  border: 1px solid rgba(35, 31, 32, 0.14);
+  background: var(--color-blanco);
+}
+
+.admin-guide li + li {
+  margin-top: 8px;
 }
 
 .admin-nav__link {

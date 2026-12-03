@@ -1,7 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { AdminGate } from '../components/AdminGate'
 import { AdminNav } from '../components/AdminNav'
-import { slugify, uploadCatalogPhoto } from '../lib/catalogMedia'
+import { slugify, uploadCatalogPhoto, CATALOG_PHOTO_HINT } from '../lib/catalogMedia'
 import { supabase } from '../lib/supabase'
 
 type KitRow = {
@@ -239,7 +239,12 @@ function KitTools() {
             </label>
             <label className="field">
               <span>Foto</span>
-              <input type="file" accept="image/*" onChange={(event) => setPhoto(event.target.files?.[0] ?? null)} />
+              <input
+                type="file"
+                accept="image/jpeg,image/png,image/webp"
+                onChange={(event) => setPhoto(event.target.files?.[0] ?? null)}
+              />
+              <span className="field__hint">{CATALOG_PHOTO_HINT}</span>
             </label>
             <button className="btn btn--primary" type="submit" disabled={busy}>
               Crear kit
@@ -317,12 +322,13 @@ function KitTools() {
                           <span>Foto del kit</span>
                           <input
                             type="file"
-                            accept="image/*"
+                            accept="image/jpeg,image/png,image/webp"
                             onChange={(event) => {
                               const file = event.target.files?.[0]
                               if (file) void kitPhoto(kit, file)
                             }}
                           />
+                          <span className="field__hint">{CATALOG_PHOTO_HINT}</span>
                         </label>
                         <button
                           type="button"

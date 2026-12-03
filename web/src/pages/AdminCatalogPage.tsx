@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState, type FormEvent } from 'react'
 import { AdminGate } from '../components/AdminGate'
 import { AdminNav } from '../components/AdminNav'
-import { setProductPhoto, slugify } from '../lib/catalogMedia'
+import { setProductPhoto, slugify, CATALOG_PHOTO_HINT } from '../lib/catalogMedia'
 import { supabase } from '../lib/supabase'
 import type { CatalogItem } from '../types/catalog'
 
@@ -240,9 +240,10 @@ function CatalogTools() {
               <span>Foto del producto</span>
               <input
                 type="file"
-                accept="image/*"
+                accept="image/jpeg,image/png,image/webp"
                 onChange={(event) => setPhoto(event.target.files?.[0] ?? null)}
               />
+              <span className="field__hint">{CATALOG_PHOTO_HINT}</span>
             </label>
             <button className="btn btn--primary" type="submit" disabled={busy}>
               {busy ? 'Guardando…' : 'Guardar producto'}
@@ -295,9 +296,12 @@ function CatalogTools() {
                   <span>Foto del producto (opcional)</span>
                   <input
                     type="file"
-                    accept="image/*"
+                    accept="image/jpeg,image/png,image/webp"
                     onChange={(event) => setUnitPhoto(event.target.files?.[0] ?? null)}
                   />
+                  <span className="field__hint">
+                    Si la subes aquí, reemplaza la foto del producto entero. {CATALOG_PHOTO_HINT}
+                  </span>
                 </label>
                 <div className="btn-row">
                   <button className="btn btn--primary" type="submit" disabled={busy}>
