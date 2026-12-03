@@ -8,12 +8,8 @@
 
 | ID | Atajo | Dónde | Qué hay que hacer |
 |----|--------|-------|-------------------|
-| D03 | "Editar reserva" cambia fechas, uso y nota. No agrega ni quita productos del catálogo | `web/src/pages/AdminOrdersPage.tsx` | Prioridad alta de la visita. Buscador del catálogo dentro de la reserva |
-| D04 | No hay pantalla para crear o editar equipos, kits y fotos | No hay ruta de admin para eso | Una sola pantalla. La app escribe en Supabase. Sin Google Forms, Sheets ni Excel |
-| D05 | Los kits se leen de `v_kits` y se reservan enteros. No se arman ni se desarman | `web/src/pages/KitsPage.tsx` | Alta, añadir pieza, quitar pieza, desarmar |
-| D07 | La exportación es CSV de lo filtrado, no un libro mensual .xlsx | `downloadOrdersCsv` en `web/src/lib/orderReceipt.ts` | El cliente habló de exportación mensual y le gustó la que vio. Dejar explícito el corte del mes. El CSV abre en Excel y por ahora alcanza, con esa salvedad |
-| D09 | Cualquier correo `@usfq.edu.ec` puede crear cuenta. El PRD deja las cuentas en manos del admin. El primer registro de la demo queda como admin | `web/src/pages/LoginPage.tsx`, `web/src/context/AuthContext.tsx` | Cerrar el registro público antes de un uso real. Crear las cuentas desde el admin |
-| D10 | `blocked_until` y `block_reason` existen en `profiles` y no hay pantalla para bloquear | `web/src/types/orders.ts` | Pantalla de bloqueo cuando entre el corte de usuarios. No la pidieron el 2 dic |
+| D09 | Cualquier correo `@usfq.edu.ec` puede crear cuenta. El PRD deja las cuentas en manos del admin. El primer registro de la demo queda como admin | `web/src/pages/LoginPage.tsx`, `web/src/context/AuthContext.tsx` | Cerrar el registro público antes de un uso real. El panel ya bloquea y cambia el rol |
+| D07 | La exportación es CSV de lo filtrado, no un libro mensual .xlsx | `downloadOrdersCsv` en `web/src/lib/orderReceipt.ts` | El cliente habló de exportación mensual y le gustó la que vio. El CSV abre en Excel |
 | D11 | No hay correos (solicitud, decisión, atraso) | No hay función de envío | Sigue en el MVP (§3 ítem 8) y no entró al recorrido del 2 dic |
 | D12 | `atrasada` no se marca sola a los 30 minutos. El admin aprieta "Marcar atrasada" | `web/src/pages/AdminOrdersPage.tsx` | Un job o una revisión al cargar el panel. La sanción sigue siendo manual |
 | D13 | La unidad pasa a `ocupado` también mientras está solo en el carrito (`en_carrito`), no únicamente cuando la solicitud ya se envió | `supabase/migrations/20261201143000_asset_status_control_and_occupancy.sql` | La bodega aprobó el apartado por orden de llegada de las solicitudes. Conviene no dejar una unidad bloqueada por un carrito que luego expira, si el delete no dispara el trigger |

@@ -1,7 +1,7 @@
 # Spec: panel de pedidos
 
-**Historias:** US-4.1, US-4.3, US-5.1, US-5.2  
-**Estado:** implementada para decisión, filtros, export CSV, fechas y notas. Sin edición de líneas (US-5.4)  
+**Historias:** US-4.1, US-4.3, US-5.1, US-5.2, US-5.4  
+**Estado:** implementada, incluida la edición de líneas contra el catálogo  
 **Pantalla:** `/admin`
 
 ## Acceso
@@ -34,9 +34,11 @@ Estados editables: `pendiente`, `aprobada`, `en_prestamo`, `atrasada`.
 - En préstamo: "Confirmar devolución" pasa a `completada`, y "Marcar atrasada" pasa a `atrasada`.
 - Atrasada: "Confirmar devolución" pasa a `completada`.
 - Pendiente o aprobada: "Cancelar pedido" pasa a `cancelada` y deja una nota.
-- "Editar reserva" abre retiro, devolución, comentario y nota interna.
-- Guardar esa edición usa el mismo calendario: domingo, sábado y horas fuera de 09:00 a 18:00 quedan deshabilitados. El uso, si se escribe, llega a 280 caracteres. Vacío se guarda como null.
-- Esa edición no agrega ni quita productos. Deuda D03. La historia que lo cubre es US-5.4.
+- "Editar reserva" abre el uso, el calendario, la nota y los productos del pedido.
+- Agregar y quitar escriben al momento en `order_items`. Una unidad solo entra si está Disponible. El trigger la pasa a Ocupada. Al quitarla, vuelve a Disponible si ningún otro pedido la tiene.
+- Dañada, extraviada, en reparación u ocupada se ven con su estado y el botón no la agrega.
+- Un kit entra como una sola línea. El buscador usa `v_catalogo` y `v_kits`.
+- Guardar cambios actualiza uso, fechas y nota. El calendario sigue deshabilitando domingo, sábado y horas fuera de 09:00 a 18:00. El uso, si se escribe, llega a 280 caracteres. No es el botón que mueve las líneas.
 
 ## Verificación
 
@@ -45,4 +47,4 @@ Estados editables: `pendiente`, `aprobada`, `en_prestamo`, `atrasada`.
 3. Rechazar otro pendiente lo deja en Rechazada.
 4. Actualizar lista refleja un pedido recién enviado.
 5. Exportar CSV baja tantas filas como muestra el botón.
-6. Editar reserva cambia la hora y no ofrece el catálogo para sumar un equipo.
+6. En Editar reserva, buscar un equipo disponible lo agrega al pedido. Una unidad dañada o en reparación muestra su estado y no se agrega. Quitar una línea la saca del pedido.

@@ -14,6 +14,8 @@ type Props = {
   value: string
   onChange: (next: string) => void
   allowSaturday: boolean
+  /** En el admin el título del calendario tiene que leerse de un vistazo. */
+  prominent?: boolean
 }
 
 const WEEKDAYS = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom']
@@ -38,7 +40,7 @@ function sameDay(a: Date, b: Date): boolean {
   )
 }
 
-export function ScheduleField({ id, label, value, onChange, allowSaturday }: Props) {
+export function ScheduleField({ id, label, value, onChange, allowSaturday, prominent = false }: Props) {
   const selected = parseLocalDateTime(value)
   const [cursor, setCursor] = useState(() => selected ?? new Date())
   const cells = useMemo(() => monthCells(cursor), [cursor])
@@ -74,7 +76,13 @@ export function ScheduleField({ id, label, value, onChange, allowSaturday }: Pro
 
   return (
     <div className="field schedule-field">
-      <span id={id}>{label}</span>
+      {prominent ? (
+        <h3 id={id} className="schedule-field__title">
+          {label}
+        </h3>
+      ) : (
+        <span id={id}>{label}</span>
+      )}
       <div className="schedule" role="group" aria-labelledby={id}>
         <div className="schedule-nav">
           <button type="button" className="schedule-nav__btn" onClick={() => shiftMonth(-1)}>

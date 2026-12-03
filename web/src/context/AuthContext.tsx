@@ -122,11 +122,28 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const domainError = validateInstitutionalEmail(email)
     if (domainError) return domainError
 
-    const { error } = await supabase.auth.signInWithPassword({
+    const { data, error } = await supabase.auth.signInWithPassword({
       email: email.trim().toLowerCase(),
       password,
     })
-    return error ? translateAuthError(error.message) : null
+    if (error) return translateAuthError(error.message)
+    const userId = data.user?.id
+    if (!userId) return null
+    const { data: row } = await supabase
+      .from('profiles')
+      .select('blocked_until, block_reason')
+      .eq('id', userId)
+      .maybeSingle()
+    if (row?.blocked_until && new Date(row.blocked_until).getTime() > Date.now()) {
+      await supabase.auth.signOut()
+      const until = new Date(row.blocked_until).toLocaleString('es-EC', {
+        dateStyle: 'medium',
+        timeStyle: 'short',
+      })
+      const why = row.block_reason?.trim()
+      return why ? `Cuenta bloqueada hasta ${until}. ${why}` : `Cuenta bloqueada hasta ${until}.`
+    }
+    return null
   }
 
   async function signUp(email: string, password: string, fullName: string) {

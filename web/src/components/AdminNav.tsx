@@ -3,6 +3,9 @@ import { NavLink } from 'react-router-dom'
 const LINKS = [
   { to: '/admin', end: true, label: 'Pedidos' },
   { to: '/admin/inventario', end: false, label: 'Inventario' },
+  { to: '/admin/catalogo', end: false, label: 'Catálogo' },
+  { to: '/admin/kits', end: false, label: 'Kits' },
+  { to: '/admin/usuarios', end: false, label: 'Usuarios' },
 ] as const
 
 export function AdminNav() {

@@ -335,13 +335,25 @@ select {
 }
 
 .field input,
-.field select {
+.field select,
+.field textarea {
   height: 44px;
   padding: 0 12px;
   border: 1px solid var(--color-gris);
   border-radius: var(--radius-sm);
   background: var(--color-blanco);
   color: var(--color-negro);
+}
+
+.field select {
+  cursor: pointer;
+}
+
+.field textarea {
+  height: auto;
+  min-height: 88px;
+  padding: 10px 12px;
+  cursor: text;
 }
 
 .field input:focus,
@@ -1127,6 +1139,64 @@ select {
   font-weight: 600;
 }
 
+.line-editor {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.line-editor h3 {
+  margin: 0;
+  font-size: var(--text-lg);
+}
+
+.line-results {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.line-results__btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--color-gris);
+  border-radius: var(--radius-sm);
+  background: var(--color-blanco);
+  color: var(--color-negro);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.line-results__btn:hover:not(:disabled),
+.line-results__btn[aria-expanded='true'] {
+  border-color: var(--color-rojo);
+}
+
+.line-results__btn:focus-visible {
+  outline: 2px solid var(--color-rojo);
+  outline-offset: 2px;
+}
+
+.line-results__btn:disabled {
+  cursor: not-allowed;
+  color: var(--color-gris-texto);
+}
+
+.line-detail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
 .unit-item__serial {
   font-size: var(--text-sm);
 }
@@ -1597,6 +1667,15 @@ select {
   background: #e6e6e6;
   color: var(--color-gris-texto);
   cursor: not-allowed;
+}
+
+.schedule-field__title {
+  margin: 0;
+  font-size: var(--text-xl);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  border-bottom: 3px solid var(--color-rojo);
+  padding-bottom: 4px;
 }
 
 .schedule {

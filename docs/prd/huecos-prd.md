@@ -22,7 +22,7 @@ Cuando el cliente confirma un dato, el valor vive en `prd.md`. Este archivo es l
 | H08 | Comprobante | Cerrado | El contenido actual sirve. Tamaño A5, dos copias en una A4 |
 | H09 | Duración default del bloqueo | Cerrado | 7 días |
 | H10 | Fines de semana y cierres | Parcial | Domingo cerrado. Sábado solo espacios y aulas. El admin podrá cerrar fechas exactas, con nota opcional. Ese cierre aún no está en la pantalla |
-| H19 | Editar líneas, alta y kits | Abierto | Una sola pantalla del admin para equipos, kits y fotos. Render a Supabase. Sin Google. Aún no está construida |
+| H19 | Alta de equipos y edición de kits | Abierto | Las líneas de una reserva ya se editan desde el catálogo. Falta la pantalla única para crear equipos, kits y fotos |
 | H20 | Feriados USFQ | Cerrado | No hay calendario precargado. El admin cierra el día exacto. Nota opcional. Decisión del equipo, 3 dic |
 | H21 | Vehículo del formulario | Cerrado | Formulario propio, en una página. Sin Google Forms ni Sheets |
 | H22 | Tipografía en la UI | Cerrado | La que faltaba es Zalando Sans Expanded, del toolkit v7. Ya queda como fuente de campaña |

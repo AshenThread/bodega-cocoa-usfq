@@ -72,7 +72,7 @@ Identidad visual: Paula Hidalgo y Amelia Duclos. El PRD y el repositorio los cie
 6. Aprobar o rechazar el pedido.
 7. Volver como estudiante y mostrar **Aprobada** o **Rechazada**.
 
-Lo que sigue para el 16 de diciembre, en este orden: editar las líneas de una reserva, alta de equipos por formulario y editar kits. El uso opcional, el calendario en gris, el carrito del celular y el comprobante A5 ya están en el código.
+Lo que sigue para el 16 de diciembre: la pantalla única para cargar y editar equipos, kits y fotos. Editar las líneas de una reserva ya está en el admin.
 
 ### Usuarios demo (Supabase Auth)
 

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Navigate } from 'react-router-dom'
 import { AdminNav } from '../components/AdminNav'
+import { OrderLineEditor } from '../components/OrderLineEditor'
 import { OrderStatusBadge } from '../components/OrderStatusBadge'
 import { ScheduleField } from '../components/ScheduleField'
 import { useAuth } from '../context/AuthContext'
@@ -98,8 +99,8 @@ export function AdminOrdersPage() {
   const [fromDate, setFromDate] = useState('')
   const [toDate, setToDate] = useState('')
 
-  async function load() {
-    setLoading(true)
+  async function load(silent = false) {
+    if (!silent) setLoading(true)
     setError(null)
     const { data, error: fetchError } = await supabase
       .from('orders')
@@ -479,13 +480,15 @@ export function AdminOrdersPage() {
                   Nota admin: {order.admin_note}
                 </p>
               )}
-              <ul className="kit-items">
-                {(order.order_items ?? []).map((item) => (
-                  <li key={item.id}>
-                    {item.label} × {item.quantity}
-                  </li>
-                ))}
-              </ul>
+              {!(isEditing && canEdit) && (
+                <ul className="kit-items">
+                  {(order.order_items ?? []).map((item) => (
+                    <li key={item.id}>
+                      {item.label} × {item.quantity}
+                    </li>
+                  ))}
+                </ul>
+              )}
 
               <div className="btn-row" style={{ marginTop: 12 }}>
                 <button
@@ -606,6 +609,11 @@ export function AdminOrdersPage() {
 
                   {isEditing && (
                     <>
+                      <OrderLineEditor
+                        orderId={order.id}
+                        items={order.order_items ?? []}
+                        onChanged={() => load(true)}
+                      />
                       <label className="field">
                         <span>Uso o justificación (opcional)</span>
                         <textarea
@@ -621,7 +629,8 @@ export function AdminOrdersPage() {
                       </label>
                       <ScheduleField
                         id={`retiro-${order.id}`}
-                        label="Retiro"
+                        label="RETIRO"
+                        prominent
                         value={draft.pickupAt}
                         allowSaturday={scheduleAllowsSaturday(
                           currentLineKinds(order.order_items?.length ?? 0),
@@ -632,7 +641,8 @@ export function AdminOrdersPage() {
                       />
                       <ScheduleField
                         id={`devolucion-${order.id}`}
-                        label="Devolución"
+                        label="DEVOLUCIÓN"
+                        prominent
                         value={draft.returnAt}
                         allowSaturday={scheduleAllowsSaturday(
                           currentLineKinds(order.order_items?.length ?? 0),

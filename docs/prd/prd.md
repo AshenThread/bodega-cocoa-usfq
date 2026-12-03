@@ -43,7 +43,7 @@ Acceso con correo institucional. El alta de equipos y de kits la hace el admin d
 16. Diseño responsive: viewport móvil desde 360 px y escritorio desde 1280 px. Targets táctiles de al menos 44 px. En el celular el carrito queda **fijo arriba**, como ícono, con el número de ítems. El admin se usa sobre todo en escritorio.
 17. Reglas de día por tipo de ítem: equipos de lunes a viernes; espacios y aulas de lunes a sábado. Ver §4.5.
 18. Exportación desde el panel admin (el cliente usa el corte mensual). Reservas filtradas e inventario.
-19. **Una sola pantalla de admin** para cargar y editar equipos, crear y editar kits, y subir las fotos. El formulario es de la aplicación. La app en Render escribe directo en Supabase. El ingreso es manual. No hay Google Forms, Google Sheets ni Excel.
+19. **Herramientas del admin** para cargar un producto nuevo, agregar una unidad a un producto que ya existe, subir la foto del producto, editar kits y manejar usuarios. La app en Render escribe directo en Supabase. El ingreso es manual. No hay Google Forms, Google Sheets ni Excel.
 20. **Edición de kits:** quitar o añadir piezas, desarmar un kit para completar otros y crear kits nuevos.
 
 ### 3.1 Lo que se mostró el 2 de diciembre de 2026
@@ -68,14 +68,14 @@ Orden acordado con lo que la bodega pidió el 2 dic. El detalle y la fuente est�
 
 | Prioridad | Cambio | Estado |
 |-----------|--------|--------|
-| Alta | Editar una reserva desde el admin: agregar y quitar productos usando todo el catálogo, no solo lo que ya está en el carrito | Pendiente |
+| Alta | Editar una reserva desde el admin: agregar y quitar productos usando todo el catálogo, no solo lo que ya está en el carrito | Hecho |
 | Alta | Una pantalla del admin para equipos, kits y fotos. La app escribe en Supabase. Sin Google Forms ni Excel | Pendiente |
 | Alta | Editar kits: añadir o quitar piezas, desarmar un kit, crear kits nuevos | Pendiente |
 | UX | Domingo y horas fuera de 09:00 a 18:00 en gris. Sábado cerrado para equipos. La rama de espacios existe y se enciende cuando haya un espacio en el catálogo | Hecho |
 | UX | Campo de uso opcional, visible arriba del formulario | Hecho |
 | UX | Carrito del celular fijo arriba, ícono con la cantidad | Hecho |
 | Ajuste | Comprobante en A5 | Hecho |
-| Pendiente del equipo | Cerrar el cambio de tipografía contra el brand board | Pendiente |
+| Pendiente del equipo | Tipografía de campaña: Zalando Sans Expanded, del toolkit v7 | Hecho |
 | Después del 16 dic | Reservar salas de uso múltiple | Fuera de este corte |
 
 ## 4. Reglas de negocio

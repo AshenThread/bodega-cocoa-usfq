@@ -72,7 +72,7 @@ Criterios:
 
 ## US-5.4 Cambiar los productos de una reserva
 
-**Estado:** Pendiente 16 dic. Prioridad alta. Visita, minuto 08:00  
+**Estado:** Implementada  
 **Como** administrador  
 **quiero** agregar y quitar productos de una reserva usando todo el catálogo  
 **para** corregir el pedido sin pedirle al estudiante que vuelva a armar el carrito.
