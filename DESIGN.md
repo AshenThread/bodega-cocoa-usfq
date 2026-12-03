@@ -172,10 +172,10 @@ Cargar desde Google Fonts (o self-host OFL). No depender de Helvetica/Baskervill
 | Estado | Visible para | Color | Texto |
 |--------|--------------|-------|-------|
 | Disponible | Usuario y admin | Success | Disponible |
-| En mantenimiento | Usuario y admin | Warning | En mantenimiento |
+| Ocupado | Usuario y admin | Gris texto | Ocupado |
+| En reparación | Usuario y admin | Warning | En reparación |
 | Dañado | Solo admin | Danger | Dañado |
 | Extraviado | Solo admin | Danger | Extraviado |
-| Baja | Solo admin | Danger | Baja |
 
 ### Estados de interfaz
 
@@ -189,10 +189,17 @@ Cargar desde Google Fonts (o self-host OFL). No depender de Helvetica/Baskervill
 ## Datos y textos
 
 - Fechas: `DD/MM/YYYY`
-- Horarios: formato 24h (`HH:mm`); slots de retiro/devolución dentro de **09:00–18:00** lun–vie (PRD)
-- Cantidades: enteros; IDs de equipo siempre visibles en tarjetas y PDF
-- Estados: exactamente los textos de las tablas anteriores
+- Horarios: formato 24h (`HH:mm`). Horas elegibles: **09:00 a 18:00**
+- Domingo, y las horas fuera de ese rango, se muestran deshabilitadas (gris). El usuario no se entera recién al enviar
+- Sábado: aulas y espacios sí. Equipos no
+- El campo de uso es opcional, va arriba del envío y, si se escribe, llega a 280 caracteres
+- En el celular el carrito es un ícono fijo en la barra, con la cantidad
+- El comprobante se imprime en A5
+- Cantidades: enteros. IDs de equipo siempre visibles en tarjetas y en el comprobante
+- Estados: exactamente los textos de las tablas anteriores, más Ocupado para la unidad ya apartada
 - Nombre de producto en UI y título de página: **Bodega COCOA USFQ**
+
+El prototipo del 2 dic todavía valida el horario al enviar, pide el uso obligatorio y genera el comprobante en A4. Esos huecos están en `docs/deuda-tecnica.md` (D01, D02, D06, D08). Esta sección es la regla visual acordada.
 
 ## Tono de voz
 
@@ -201,7 +208,7 @@ Directo, claro e institucional.
 **Así sí**  
 “Reserva el equipo que necesitas.”  
 “Tu reserva fue aprobada. Descarga el PDF.”  
-“Este equipo está en mantenimiento.”  
+“Este equipo está en reparación.”  
 “Tu carrito expira en 60 minutos.”  
 “La bodega atiende de 09:00 a 18:00.”
 
@@ -221,7 +228,7 @@ Lenguaje ambiguo o en inglés en la UI principal.
 ## No hacemos
 
 - Aprobaciones automáticas.
-- Ocultar equipos en mantenimiento al usuario.
+- Ocultar equipos en reparación al usuario.
 - Mostrar “dañado”, “extraviado” o “baja” a usuarios finales.
 - Renovaciones de reservas.
 - Interfaz solo en un dispositivo.
@@ -231,4 +238,4 @@ Lenguaje ambiguo o en inglés en la UI principal.
 
 ---
 
-Este `DESIGN.md` está alineado con el brand board y con el ciclo de estados/reglas del PRD v1.2. Créditos de identidad visual: **Paula Hidalgo** y **Amelia Duclos**.
+Este `DESIGN.md` está alineado con el brand board y con el PRD v1.3 (visita del 2 de diciembre de 2026). Donde la pantalla todavía no cumple una regla de esa visita, manda `docs/deuda-tecnica.md`. Créditos de identidad visual: **Paula Hidalgo** y **Amelia Duclos**.

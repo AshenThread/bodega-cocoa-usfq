@@ -2,8 +2,9 @@ import { useEffect, useMemo, useState } from 'react'
 import { Navigate } from 'react-router-dom'
 import { AdminNav } from '../components/AdminNav'
 import { OrderStatusBadge } from '../components/OrderStatusBadge'
+import { ScheduleField } from '../components/ScheduleField'
 import { useAuth } from '../context/AuthContext'
-import { validateBodegaSchedule } from '../lib/bodegaHours'
+import { currentLineKinds, scheduleAllowsSaturday, validateBodegaSchedule } from '../lib/bodegaHours'
 import {
   downloadOrderReceiptPdf,
   downloadOrdersCsv,
@@ -216,14 +217,21 @@ export function AdminOrdersPage() {
 
   async function saveEdit(order: Order) {
     const draft = drafts[order.id] ?? draftFromOrder(order)
-    const scheduleError = validateBodegaSchedule(draft.pickupAt, draft.returnAt)
-    if (scheduleError) {
-      setError(scheduleError)
+    const comment = draft.useComment.trim()
+    if (comment.length > 280) {
+      setError('El comentario de uso puede tener hasta 280 caracteres')
       return
     }
-    const comment = draft.useComment.trim()
-    if (comment.length > 0 && (comment.length < 20 || comment.length > 280)) {
-      setError('El comentario de uso debe tener entre 20 y 280 caracteres')
+    const allowSaturday = scheduleAllowsSaturday(
+      currentLineKinds(order.order_items?.length ?? 0),
+    )
+    const scheduleError = validateBodegaSchedule(
+      draft.pickupAt,
+      draft.returnAt,
+      allowSaturday,
+    )
+    if (scheduleError) {
+      setError(scheduleError)
       return
     }
     setBusyId(order.id)
@@ -599,31 +607,7 @@ export function AdminOrdersPage() {
                   {isEditing && (
                     <>
                       <label className="field">
-                        <span>Retiro</span>
-                        <input
-                          type="datetime-local"
-                          value={draft.pickupAt}
-                          onChange={(e) =>
-                            updateDraft(order.id, {
-                              pickupAt: e.target.value,
-                            })
-                          }
-                        />
-                      </label>
-                      <label className="field">
-                        <span>Devolución</span>
-                        <input
-                          type="datetime-local"
-                          value={draft.returnAt}
-                          onChange={(e) =>
-                            updateDraft(order.id, {
-                              returnAt: e.target.value,
-                            })
-                          }
-                        />
-                      </label>
-                      <label className="field">
-                        <span>Comentario de uso</span>
+                        <span>Uso o justificación (opcional)</span>
                         <textarea
                           rows={3}
                           value={draft.useComment}
@@ -635,6 +619,28 @@ export function AdminOrdersPage() {
                           maxLength={280}
                         />
                       </label>
+                      <ScheduleField
+                        id={`retiro-${order.id}`}
+                        label="Retiro"
+                        value={draft.pickupAt}
+                        allowSaturday={scheduleAllowsSaturday(
+                          currentLineKinds(order.order_items?.length ?? 0),
+                        )}
+                        onChange={(pickupAt) =>
+                          updateDraft(order.id, { pickupAt })
+                        }
+                      />
+                      <ScheduleField
+                        id={`devolucion-${order.id}`}
+                        label="Devolución"
+                        value={draft.returnAt}
+                        allowSaturday={scheduleAllowsSaturday(
+                          currentLineKinds(order.order_items?.length ?? 0),
+                        )}
+                        onChange={(returnAt) =>
+                          updateDraft(order.id, { returnAt })
+                        }
+                      />
                       <label className="field">
                         <span>Nota del administrador</span>
                         <input
@@ -646,9 +652,6 @@ export function AdminOrdersPage() {
                           }
                         />
                       </label>
-                      <p className="field__hint">
-                        Horario válido: lun–vie 09:00–18:00
-                      </p>
                       <button
                         type="button"
                         className="btn btn--primary"

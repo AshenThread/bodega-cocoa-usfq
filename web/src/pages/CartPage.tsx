@@ -1,26 +1,37 @@
 import { useMemo, useState, type FormEvent } from 'react'
 import { Link, Navigate } from 'react-router-dom'
 import { OrderStatusBadge } from '../components/OrderStatusBadge'
+import { ScheduleField } from '../components/ScheduleField'
 import { useAuth } from '../context/AuthContext'
 import { useCart } from '../context/CartContext'
+import {
+  formatLocalDateTime,
+  isDaySelectable,
+  parseLocalDateTime,
+  currentLineKinds,
+  scheduleAllowsSaturday,
+} from '../lib/bodegaHours'
 
 function defaultPickup(): string {
   const d = new Date()
   d.setDate(d.getDate() + 1)
-  while (d.getDay() === 0 || d.getDay() === 6) d.setDate(d.getDate() + 1)
   d.setHours(9, 0, 0, 0)
-  return toLocalInput(d)
+  while (!isDaySelectable(d, false)) d.setDate(d.getDate() + 1)
+  return formatLocalDateTime(d)
 }
 
-function defaultReturn(pickupLocal: string): string {
-  const d = new Date(pickupLocal)
-  d.setHours(18, 0, 0, 0)
-  return toLocalInput(d)
-}
-
-function toLocalInput(d: Date): string {
-  const pad = (n: number) => String(n).padStart(2, '0')
-  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`
+function defaultReturn(pickupLocal: string, allowSaturday: boolean): string {
+  const d = parseLocalDateTime(pickupLocal)
+  if (!d) return pickupLocal
+  if (d.getHours() < 18) {
+    d.setHours(18, 0, 0, 0)
+    return formatLocalDateTime(d)
+  }
+  const next = new Date(d)
+  next.setDate(next.getDate() + 1)
+  next.setHours(9, 0, 0, 0)
+  while (!isDaySelectable(next, allowSaturday)) next.setDate(next.getDate() + 1)
+  return formatLocalDateTime(next)
 }
 
 export function CartPage() {
@@ -28,7 +39,8 @@ export function CartPage() {
   const { cart, items, loading, removeLine, submitCart } = useCart()
   const [useComment, setUseComment] = useState('')
   const [pickupAt, setPickupAt] = useState(defaultPickup)
-  const [returnAt, setReturnAt] = useState(() => defaultReturn(defaultPickup()))
+  const [returnAt, setReturnAt] = useState(() => defaultReturn(defaultPickup(), false))
+  const allowSaturday = scheduleAllowsSaturday(currentLineKinds(items.length))
   const [error, setError] = useState<string | null>(null)
   const [ok, setOk] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
@@ -124,43 +136,35 @@ export function CartPage() {
           <form className="panel form-stack" onSubmit={onSubmit}>
             <h2>Enviar solicitud</h2>
             <label className="field">
-              <span>Comentario de uso (20–280)</span>
+              <span>Uso o justificación (opcional)</span>
               <textarea
                 value={useComment}
                 onChange={(e) => setUseComment(e.target.value)}
                 rows={4}
-                minLength={20}
                 maxLength={280}
-                placeholder="Ej. Rodaje corto documental COCOA para clase de producción"
-                required
+                placeholder="Rodaje, documental u otro motivo"
               />
-              <span className="field__hint">{useComment.length}/280</span>
+              <span className="field__hint">
+                Sirve para que la bodega no tenga que escribirte. {useComment.length}/280
+              </span>
             </label>
-            <label className="field">
-              <span>Retiro</span>
-              <input
-                type="datetime-local"
-                value={pickupAt}
-                onChange={(e) => {
-                  setPickupAt(e.target.value)
-                  setReturnAt(defaultReturn(e.target.value))
-                }}
-                required
-              />
-            </label>
-            <label className="field">
-              <span>Devolución</span>
-              <input
-                type="datetime-local"
-                value={returnAt}
-                onChange={(e) => setReturnAt(e.target.value)}
-                required
-              />
-            </label>
-            <p className="field__hint">
-              Retiro y devolución solo lun–vie 09:00–18:00 (formato 24h). Fuera
-              de ese horario el envío se rechaza.
-            </p>
+            <ScheduleField
+              id="retiro"
+              label="Retiro"
+              value={pickupAt}
+              allowSaturday={allowSaturday}
+              onChange={(next) => {
+                setPickupAt(next)
+                setReturnAt(defaultReturn(next, allowSaturday))
+              }}
+            />
+            <ScheduleField
+              id="devolucion"
+              label="Devolución"
+              value={returnAt}
+              allowSaturday={allowSaturday}
+              onChange={setReturnAt}
+            />
             {error && <p className="form-msg form-msg--error">{error}</p>}
             {ok && <p className="form-msg form-msg--info">{ok}</p>}
             <button className="btn btn--primary btn--block" type="submit" disabled={busy}>

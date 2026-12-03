@@ -92,11 +92,11 @@ escribir_estado() {
 
 ## Entrega actual
 
-Avance #2 — PRD, brand board y sistema de diseño.
+Avance #3. Prototipo presentado al cliente (2 dic 2026). Registro: docs/visitas/2026-12-02.md
 
 ## Próximo
 
-Avance #3 — implementación de épicas del MVP.
+Presentación final del 16 de diciembre de 2026. Prioridad: docs/visitas/2026-12-02.md
 EOF
 }
 
@@ -158,15 +158,19 @@ opcion_1_revision() {
   fi
   echo
 
-  cyn "▸ Archivos clave Avance #2"
+  cyn "▸ Archivos clave Avance #3"
   local ok=0 miss=0
   for f in \
     README.md \
+    AGENTS.md \
     DESIGN.md \
     docs/prd/prd.md \
+    docs/deuda-tecnica.md \
+    docs/visitas/2026-12-02.md \
+    docs/backlog/README.md \
+    docs/specs/README.md \
     docs/diseno/brand-board.html \
-    docs/diseno/brand-board.jpg \
-    docs/entrega/Avance2_BodegaCOCOA_USFQ_Grupo1.docx
+    docs/diseno/brand-board.jpg
   do
     if [[ -f "$f" ]]; then
       grn "  ✓ $f"
@@ -182,14 +186,14 @@ opcion_1_revision() {
   if [[ "$miss" -gt 0 ]]; then
     red "  • Completa los archivos faltantes antes de entregar."
   else
-    grn "  • Estructura de Avance #2 completa en local."
+    grn "  • Estructura de Avance #3 completa en local."
   fi
   if [[ -n "$(git status --porcelain 2>/dev/null)" ]]; then
     ylw "  • Hay cambios locales: usa [2] para subirlos a GitHub."
   fi
-  ylw "  • Para D2L: sube el .docx y el enlace $REPO_URL"
-  ylw "  • Plazo Avance #2: 25 nov 2026, 23:59."
-  echo "  • Siguiente: Avance #3 (épicas del MVP)."
+  ylw "  • Para D2L: sube el enlace $REPO_URL (un integrante, en nombre del equipo)."
+  ylw "  • Plazo Avance #3: 2 dic 2026, 23:59. Tiene que incluir docs/visitas/2026-12-02.md."
+  echo "  • Siguiente: presentación final, 16 dic 2026."
   if [[ -f "$ESTADO_FILE" ]]; then
     echo
     cyn "▸ Último estado registrado"
@@ -227,7 +231,7 @@ opcion_2_actualizar() {
   echo "Se hará: add → commit (si hay cambios) → push → docs/estado.md"
   read -r -p "Mensaje de commit (Enter = mensaje automático): " msg
   if [[ -z "${msg// }" ]]; then
-    msg="Actualiza entrega Avance #2 y estado del proyecto."
+    msg="Actualiza la entrega del Avance #3 y el estado del proyecto."
   fi
 
   git add -A
@@ -415,6 +419,10 @@ cats_path = Path(sys.argv[2])
 huecos_path = Path(sys.argv[3])
 text = prd_path.read_text(encoding="utf-8")
 
+if "Confirmado 2026-12-02" in text:
+    print("SKIP: la matriz ya tiene la confirmación del 2026-12-02. No se pisan las celdas.")
+    raise SystemExit(0)
+
 # ── Categorías del catálogo demo (UTF-8-SIG por si hay BOM) ──
 rows = []
 with cats_path.open(encoding="utf-8-sig", newline="") as f:
@@ -537,8 +545,8 @@ opcion_3_prd() {
 
   echo
   cyn "▸ Siguiente"
-  echo "  1. Llena celdas PENDIENTE de la matriz de días cuando el cliente confirme."
-  echo "  2. Actualiza estados en docs/prd/huecos-prd.md."
+  echo "  1. La matriz de días quedó confirmada el 2026-12-02. La opción de plantilla no la pisa."
+  echo "  2. Las decisiones nuevas van a docs/prd/prd.md y a docs/visitas/2026-12-02.md."
   echo "  3. Usa [2] para commit + push a GitHub."
   pause
 }

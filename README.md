@@ -35,41 +35,44 @@ VITE_SUPABASE_ANON_KEY=<anon_or_publishable_key>
 
 Plataforma web para que estudiantes y profesores reserven equipos y espacios de forma autónoma, con selección de unidades específicas (ID único), carrito multi-ítem, notificaciones por correo y gestión manual completa por el administrador.
 
-## Documentación Avance #2
+## Documentación
 
-| Documento | Ubicación | Créditos |
-|-----------|-----------|----------|
-| PRD | [`docs/prd/prd.md`](docs/prd/prd.md) · huecos [`docs/prd/huecos-prd.md`](docs/prd/huecos-prd.md) | Equipo |
-| Catálogo demo | [`catalogo_demo_estudiantes/`](catalogo_demo_estudiantes/) | Base para Supabase |
-| Brand board | [`docs/diseno/brand-board.html`](docs/diseno/brand-board.html) · [`brand-board.jpg`](docs/diseno/brand-board.jpg) | Paula Hidalgo, Amelia Duclos |
-| Sistema de diseño | [`DESIGN.md`](DESIGN.md) | Paula Hidalgo, Amelia Duclos (identidad); Ismael Zambrano (repo) |
+| Documento | Ubicación |
+|-----------|-----------|
+| PRD v1.3 | [`docs/prd/prd.md`](docs/prd/prd.md) · huecos [`docs/prd/huecos-prd.md`](docs/prd/huecos-prd.md) |
+| Visita 2 dic 2026 | [`docs/visitas/2026-12-02.md`](docs/visitas/2026-12-02.md) |
+| Historias | [`docs/backlog/`](docs/backlog/README.md) |
+| Specs de lo construido | [`docs/specs/`](docs/specs/README.md) |
+| Deuda técnica | [`docs/deuda-tecnica.md`](docs/deuda-tecnica.md) |
+| Reglas para el agente | [`AGENTS.md`](AGENTS.md) |
+| Catálogo demo | [`catalogo_demo_estudiantes/`](catalogo_demo_estudiantes/) |
+| Brand board | [`docs/diseno/brand-board.html`](docs/diseno/brand-board.html) · [`brand-board.jpg`](docs/diseno/brand-board.jpg) |
+| Sistema de diseño | [`DESIGN.md`](DESIGN.md) |
 
-## Reglas clave del MVP
+Identidad visual: Paula Hidalgo y Amelia Duclos. El PRD y el repositorio los cierra el equipo.
 
-- Sin aprobación automática: todo lo decide el administrador.
-- Ciclo de estados: En carrito → Pendiente → Aprobada/Rechazada/Cancelada → En préstamo → Completada (o Atrasada).
-- Cada unidad de equipo tiene ID único (aunque sea del mismo modelo).
-- Carrito multi-ítem con expiración a 60 minutos; cancelación ≥ 60 min antes del retiro.
-- Bodega: lun–vie 09:00–18:00 (supuesto); UI en 24h; tolerancia de devolución 30 min.
-- Reportes Excel (.xlsx) para admin (reservas e inventario).
-- Colores y tipografías solo los definidos en `DESIGN.md` (contraste texto ≥ 4.5:1; fuentes OFL).
-- Sin librerías de UI (Tailwind, Bootstrap, MUI, etc.) salvo indicación contraria.
+## Reglas que ya están acordadas
 
-## Prioridad 2 de diciembre (Avance #3)
+- Nada se aprueba solo.
+- El pedido puede llevar varias líneas. La decisión es del pedido completo.
+- Cada unidad tiene ID propio.
+- El carrito expira a los 60 minutos. La cancelación pide 60 minutos de anticipación.
+- Horario 09:00 a 18:00. Domingo cerrado. Sábado solo para aulas y espacios. En el calendario esos días y las horas de fuera se ven en gris. El demo todavía no tiene espacios, así que el sábado sigue cerrado.
+- El uso es opcional y va arriba del envío. Tope de 280 caracteres si se escribe.
+- El comprobante se descarga en A5.
+- Colores y tipografías: `DESIGN.md`. Sin librerías de UI.
 
-Ver [`docs/prd/prd.md`](docs/prd/prd.md) §3.1.
+## Recorrido que se mostró el 2 de diciembre
 
-**App demo:** https://bodega-cocoa-catalogo.onrender.com · local: `cd web && npm run dev`
+1. Abrir la app e iniciar sesión como **estudiante**.
+2. En Catálogo, abrir al menos dos unidades (o un kit) y agregarlas al carrito.
+3. En **Carrito**, el uso es opcional y va arriba. Elige retiro y devolución en el calendario (domingo, sábado y horas fuera de 09:00 a 18:00 están en gris) y **Enviar a aprobación**.
+4. En **Mis reservas**, el estado es **Pendiente de aprobación**.
+5. Cerrar sesión, entrar como **admin**, abrir **Administración**.
+6. Aprobar o rechazar el pedido.
+7. Volver como estudiante y mostrar **Aprobada** o **Rechazada**.
 
-### Checklist de demo (P0)
-
-1. Abre la app (Render o local) e inicia sesión como **estudiante**.
-2. En Catálogo, abre ≥ 2 productos/unidades (o un kit) y agrégalos al carrito.
-3. Ve a **Carrito**: comentario 20–280 caracteres, retiro/devolución lun–vie 09:00–18:00 → **Enviar a aprobación**.
-4. En **Mis reservas**, confirma estado **Pendiente de aprobación**.
-5. Cierra sesión → entra como **admin** → **Admin**.
-6. Aprueba o rechaza el pedido (≤ 3 clics; nota opcional).
-7. Vuelve a entrar como estudiante y muestra el estado **Aprobada** / **Rechazada**.
+Lo que sigue para el 16 de diciembre, en este orden: editar las líneas de una reserva, alta de equipos por formulario y editar kits. El uso opcional, el calendario en gris, el carrito del celular y el comprobante A5 ya están en el código.
 
 ### Usuarios demo (Supabase Auth)
 
@@ -85,16 +88,19 @@ Ver [`docs/prd/prd.md`](docs/prd/prd.md) §3.1.
 Este repositorio es **público**. Para evitar filtración de datos:
 
 - **Nunca subas** `web/.env` (solo [`.env.example`](web/.env.example) está versionado), la `service_role` de Supabase, contraseñas, claves privadas (`*.pem` / `*.key`) ni credenciales — el [`.gitignore`](.gitignore) y el de [`web/`](web/.gitignore) las bloquean.
-- La `anon/publishable key` va **solo** como variable de entorno en Render (`sync: false` en [`render.yaml`](render.yaml)); en local vive en `web/.env`, ignorado.
+- La `anon/publishable key` va **solo** como variable de entorno en Render (`sync: false` en [`render.yaml`](render.yaml)). En local vive en `web/.env`, ignorado.
+- `docs/fuentes/` está en el `.gitignore`. Ahí pueden vivir el Excel original, las fotos de origen y la transcripción cruda. No se suben.
 - Antes de cada `push`: corre `git status` y verifica que no aparezca ningún `.env` ni archivo `*secret*`.
 
-## Épicas del MVP
+## Épicas
 
 1. Autenticación y gestión de usuarios
-2. Catálogo e inventario ← **demo actual**
+2. Catálogo e inventario
 3. Proceso de reserva
 4. Aprobación, notificaciones y documentos
 5. Panel de administración
+
+Historias en [`docs/backlog/`](docs/backlog/README.md). Specs en [`docs/specs/`](docs/specs/README.md).
 
 ## Hoja de comandos
 

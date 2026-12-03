@@ -1,55 +1,60 @@
-# Huecos del PRD — cola operativa
+# Huecos del PRD
 
 **Proyecto:** Bodega COCOA USFQ  
-**Última revisión:** 2026-11-30 (PRD v1.2 — estados, cifras, supuestos, prioridad 2 dic)  
-**Fuente oficial:** [`prd.md`](prd.md) v1.2  
+**Última revisión:** 2026-12-02 (PRD v1.3, visita a la bodega)  
+**Fuente oficial:** [`prd.md`](prd.md) v1.3  
+**Registro de la visita:** [`../visitas/2026-12-02.md`](../visitas/2026-12-02.md)
 
 Estados: `Abierto` | `Parcial` | `Cerrado`  
-Al confirmar un dato con el cliente, cambia el estado aquí y refleja el valor en `prd.md`.
+Cuando el cliente confirma un dato, el valor vive en `prd.md`. Este archivo es la cola, no una segunda fuente.
 
-## Checklist priorizado
+## Checklist
 
-| ID  | Tema                                                | Estado  | Notas / valor confirmado                                                                                             |
-| --- | --------------------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------- |
-| H01 | Matriz días retiro/devolución por las 13 categorías | Abierto | Tabla §4.6; default Lun–Vie (S13)                                                                                    |
-| H02 | Excepciones por producto o kit (¿sí/no?)            | Abierto |                                                                                                                      |
-| H03 | Horario físico Bodega vs UI 24h                     | Cerrado | lun–vie **08:00–17:00**; UI 24h                                                                                      |
-| H04 | Kits como un solo ítem de carrito                   | Cerrado | sí, una línea                                                                                                        |
-| H05 | stock_items: cantidad vs unidad lógica              | Cerrado | por cantidad                                                                                                         |
-| H06 | `baja` vs dañado / extraviado                       | Cerrado | Extraviado o dañado solo ve admin, y no disponible los usuarios                                                      |
-| H07 | Límite caracteres comentario de uso                 | Cerrado | 5 palabras minimo                                                                                                    |
-| H08 | Contenido exacto del PDF                            | Parcial | Detalles del pedido, hora, fecha y cantidad e items especificos, notas de admin (opcional) y fecha maxima de entrega |
-| H09 | Duración default bloqueo usuario                    | Cerrado | **7 días**                                                                                                           |
-| H10 | Feriados / fines de semana / semestre               | Cerrado | loquear sáb–dom y feriados (lo puede cerrar admin desde su panel)                                                    |
-| H11 | Dominio correo institucional                        | Cerrado | `@usfq.edu.ec y @estud.usfq.edu.ec`                                                                                  |
-| H12 | Aprobación parcial por línea vs pedido completo     | Cerrado | Pedido completo                                                                                                      |
-| H13 | Modelo de espacios (estudio TV, etc.) en catálogo   | Abierto | Supuesto S10                                                                                                         |
-| H14 | Proyecto Supabase creado + URL                      | Cerrado | `bodega-cocoa-usfq` · https://gptxccsgblbuwbljgqox.supabase.co                                                       |
-| H15 | Deploy Render                                       | Cerrado | https://bodega-cocoa-catalogo.onrender.com                                                                           |
-| H16 | Tolerancia de atraso (15–30 min)                    | Cerrado | Fijada en **30 min** (S3) hasta confirmar                                                                            |
-| H17 | Columnas exactas reportes Excel                     | Cerrado | Supuesto S12: reservas + inventario                                                                                  |
-| H18 | Ciclo de estados de reserva en PRD                  | Cerrado | §4.1 — 8 estados + transiciones                                                                                      |
+| ID | Tema | Estado | Notas / valor confirmado |
+| --- | --- | --- | --- |
+| H01 | Matriz de días por categoría | Cerrado | Equipos lun a vie. Espacios y aulas lun a sáb. Nunca domingo. Visita 2 dic. §4.5 |
+| H02 | Excepciones por producto o kit | Cerrado | La regla es por tipo (equipo vs espacio), no por producto suelto. Visita 2 dic |
+| H03 | Horario de la bodega | Cerrado | 09:00 a 18:00. El control deshabilita el resto en gris. Sustituye la nota previa de 08:00 a 17:00 |
+| H04 | Kits como una línea de carrito | Cerrado | Sí. Además el admin edita las piezas (H19) |
+| H05 | stock_items por cantidad | Cerrado | Por cantidad |
+| H06 | Dañado / extraviado / reparación / ocupado | Cerrado | Esos cuatro más Disponible son los que la bodega reconoció. Dañado y extraviado solo admin |
+| H07 | Campo de uso | Cerrado | Opcional, visible arriba. Tope 280 si se escribe. Cae el mínimo de 20 caracteres y el de 5 palabras |
+| H08 | Comprobante | Cerrado | El contenido actual sirve. Tamaño A5, dos copias en una A4 |
+| H09 | Duración default del bloqueo | Cerrado | 7 días |
+| H10 | Fines de semana | Parcial | Domingo cerrado. Sábado solo espacios y aulas. Feriados no se hablaron el 2 dic (H20) |
+| H11 | Dominio de correo | Cerrado | `@usfq.edu.ec` y `@estud.usfq.edu.ec` |
+| H12 | Aprobación por pedido completo | Cerrado | Pedido completo |
+| H13 | Modelo de espacios | Parcial | Mismo flujo, con sábado. No están en el catálogo demo |
+| H14 | Proyecto Supabase | Cerrado | `bodega-cocoa-usfq` · https://gptxccsgblbuwbljgqox.supabase.co |
+| H15 | Deploy Render | Cerrado | https://bodega-cocoa-catalogo.onrender.com |
+| H16 | Tolerancia de atraso | Cerrado | 30 min |
+| H17 | Columnas del export | Cerrado | id, estado, usuario, uso, retiro, devolución, líneas |
+| H18 | Ciclo de estados | Cerrado | §4.1 |
+| H19 | Editar líneas, alta de equipos, editar kits | Abierto | Pedido el 2 dic. Prioridad alta para el 16 dic. Aún no está en el prototipo |
+| H20 | Feriados USFQ | Abierto | No se cerró en la visita |
+| H21 | Vehículo del formulario de alta | Abierto | Resultado cerrado (formulario en el admin, foto, sync sola, sin Excel). Falta elegir formulario propio, Google Forms o Sheets |
+| H22 | Tipografía en la UI | Abierto | El equipo lo nombró como pendiente en la visita. El brand board ya define IBM Plex Sans, Libre Baskerville y Cinzel |
+| H23 | Salas de uso múltiple | Abierto | Deseo posterior. Fuera del corte del 16 dic |
 
-## Confirmado (no tocar sin cliente)
+## Confirmado (no moverlo sin una visita nueva)
 
 | ID | Tema | Estado | Valor |
 |----|------|--------|-------|
-| C01 | Pedido multi-ítem (ej. 3 cámaras + espacio) | Cerrado | Sí |
-| C02 | Admin revisa / aprueba / rechaza el pedido | Cerrado | Manual, nada automático |
-| C03 | ID único por unidad (assets) | Cerrado | Sí |
-| C04 | Carrito expira 1 h | Cerrado | 60 minutos |
-| C05 | Cancelación mín. 1 h antes | Cerrado | ≥ 60 minutos |
-| C06 | Catálogo demo como base de datos | Cerrado | `catalogo_demo_estudiantes` → Supabase |
-| C07 | Reportes Excel (entrevistas) | Cerrado | En alcance MVP (§3.18); P2 para el 2 dic |
-| C08 | Cámaras: no devolver sábados | Cerrado | Ejemplo cliente 11/11/26 |
+| C01 | Pedido multi-ítem | Cerrado | Sí |
+| C02 | Admin aprueba o rechaza a mano | Cerrado | Nada automático |
+| C03 | ID único por unidad | Cerrado | Sí |
+| C04 | Carrito expira a la hora | Cerrado | 60 minutos |
+| C05 | Cancelación mínima | Cerrado | 60 minutos antes del retiro |
+| C06 | Catálogo demo | Cerrado | `catalogo_demo_estudiantes` en Supabase |
+| C07 | Export del admin | Cerrado | Le gustó el corte mensual |
+| C08 | Sábado | Cerrado | Espacios y aulas sí. Equipos no |
+| C09 | Comprobante impreso | Cerrado | Sirve para salir de la U. Formato A5 |
+| C10 | Apartado por orden de llegada | Cerrado | La primera solicitud deja la unidad ocupada |
+| C11 | Notas internas y estados de inventario | Cerrado | Le gustaron |
+| C12 | Dirección visual del prototipo | Cerrado | Muy visual y sencilla. Quiere implementarla pronto |
 
-## Prioridad Avance #3 (2 dic 2026)
+## Cómo seguir
 
-Ver PRD §3.1: **P0** auth + carrito multi-ítem + comentario + aprobar/rechazar + estados básicos; **P1** fechas/horario/cancelación/panel; **P2** correos, PDF, Excel, matriz completa.
-
-## Cómo llenar poco a poco
-
-1. Anota el valor en la columna **Notas / valor confirmado**.
-2. Pasa el **Estado** a `Parcial` o `Cerrado`.
-3. Copia el valor a la sección correspondiente de `prd.md` (matriz §4.6 o preguntas §7).
-4. Corre `./scripts/menu.sh` → `[3]` para re-auditar → `[2]` para subir a GitHub.
+1. Lo que falta construir está ordenado en la visita, sección "Lista de cambios para el 16 de diciembre".
+2. Al cerrar H20 o H21, se actualiza este archivo y la sección 7 del PRD.
+3. `./scripts/menu.sh` opción `[3]` no vuelve a pintar la matriz en PENDIENTE: el bloque trae la marca `Confirmado 2026-12-02`.

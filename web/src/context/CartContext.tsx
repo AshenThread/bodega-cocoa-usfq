@@ -7,7 +7,7 @@ import {
   useState,
   type ReactNode,
 } from 'react'
-import { validateBodegaSchedule } from '../lib/bodegaHours'
+import { currentLineKinds, scheduleAllowsSaturday, validateBodegaSchedule } from '../lib/bodegaHours'
 import { supabase } from '../lib/supabase'
 import type { Order, OrderItem } from '../types/orders'
 import { useAuth } from './AuthContext'
@@ -201,10 +201,17 @@ export function CartProvider({ children }: { children: ReactNode }) {
     async (input: { useComment: string; pickupAt: string; returnAt: string }) => {
       if (!cart) return 'El carrito está vacío'
       const comment = input.useComment.trim()
-      if (comment.length < 20 || comment.length > 280) {
-        return 'El comentario de uso debe tener entre 20 y 280 caracteres'
+      if (comment.length > 280) {
+        return 'El comentario de uso puede tener hasta 280 caracteres'
       }
-      const scheduleError = validateBodegaSchedule(input.pickupAt, input.returnAt)
+      const allowSaturday = scheduleAllowsSaturday(
+        currentLineKinds(cart.order_items?.length ?? 0),
+      )
+      const scheduleError = validateBodegaSchedule(
+        input.pickupAt,
+        input.returnAt,
+        allowSaturday,
+      )
       if (scheduleError) return scheduleError
       if (!cart.order_items?.length) return 'Agrega al menos un artículo'
 
@@ -212,7 +219,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
         .from('orders')
         .update({
           status: 'pendiente',
-          use_comment: comment,
+          use_comment: comment || null,
           pickup_at: new Date(input.pickupAt).toISOString(),
           return_at: new Date(input.returnAt).toISOString(),
           cart_expires_at: null,

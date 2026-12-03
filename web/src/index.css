@@ -1433,6 +1433,178 @@ select {
   animation: cart-cue-hint 0.9s ease-in-out infinite;
 }
 
+.cart-pin {
+  display: none;
+}
+
+@media (max-width: 860px) {
+  .cart-pin {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-width: 44px;
+    min-height: 44px;
+    margin-right: 8px;
+    padding: 0 10px;
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    color: var(--color-blanco);
+    cursor: pointer;
+    background: transparent;
+  }
+
+  .cart-pin svg {
+    display: block;
+  }
+
+  .cart-pin__count {
+    min-width: 1.25rem;
+    font-size: var(--text-sm);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+  }
+
+  .cart-pin:hover,
+  .cart-pin:focus-visible,
+  .cart-pin--cue {
+    border-color: var(--color-rojo);
+    background: var(--color-rojo);
+    color: var(--color-blanco);
+  }
+
+  .cart-pin:focus-visible {
+    outline: 2px solid var(--color-blanco);
+    outline-offset: 2px;
+  }
+
+  .nav .nav-cart {
+    display: none;
+  }
+}
+
+.schedule-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.schedule-nav__label {
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.schedule-nav__btn,
+.schedule-day,
+.schedule-hour,
+.schedule-minute select {
+  font: inherit;
+  cursor: pointer;
+}
+
+.schedule-nav__btn,
+.schedule-day,
+.schedule-hour {
+  min-height: 44px;
+  border: 1px solid var(--color-gris);
+  border-radius: var(--radius-sm);
+  background: var(--color-blanco);
+  color: var(--color-negro);
+}
+
+.schedule-nav__btn {
+  padding: 0 10px;
+}
+
+.schedule-weekdays,
+.schedule-days,
+.schedule-hours {
+  display: grid;
+  gap: 4px;
+}
+
+.schedule-weekdays,
+.schedule-days {
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.schedule-weekdays {
+  color: var(--color-gris-texto);
+  font-size: var(--text-xs);
+  text-align: center;
+}
+
+.schedule-hours {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+.schedule-day,
+.schedule-hour {
+  padding: 0;
+}
+
+.schedule-day--outside {
+  opacity: 0.72;
+}
+
+.schedule-day:disabled,
+.schedule-hour:disabled {
+  background: #e6e6e6;
+  color: var(--color-gris-texto);
+  cursor: not-allowed;
+}
+
+.schedule-day[aria-pressed='true'],
+.schedule-hour[aria-pressed='true'] {
+  background: var(--color-negro);
+  border-color: var(--color-negro);
+  color: var(--color-blanco);
+}
+
+.schedule-nav__btn:hover,
+.schedule-day:hover:not(:disabled),
+.schedule-hour:hover:not(:disabled) {
+  border-color: var(--color-rojo);
+}
+
+.schedule-nav__btn:focus-visible,
+.schedule-day:focus-visible,
+.schedule-hour:focus-visible,
+.schedule-minute select:focus-visible {
+  outline: 2px solid var(--color-rojo);
+  outline-offset: 2px;
+}
+
+.schedule-minute {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.schedule-minute select {
+  min-height: 44px;
+  min-width: 88px;
+  border: 1px solid var(--color-gris);
+  border-radius: var(--radius-sm);
+  background: var(--color-blanco);
+  color: var(--color-negro);
+  padding: 0 8px;
+}
+
+.schedule-minute select:disabled {
+  background: #e6e6e6;
+  color: var(--color-gris-texto);
+  cursor: not-allowed;
+}
+
+.schedule {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
 @keyframes cart-cue-pulse {
   0%,
   100% {
@@ -1922,7 +2094,8 @@ select {
   .btn--primary:hover::after,
   .btn--primary:focus-visible::after,
   .nav-cart--cue,
-  .nav-cart--cue .nav-cart__hint {
+  .nav-cart--cue .nav-cart__hint,
+  .cart-pin--cue {
     animation: none !important;
     opacity: 1;
     transform: none;

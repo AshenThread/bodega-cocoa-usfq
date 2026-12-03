@@ -18,9 +18,6 @@ export function Layout() {
   useEffect(() => {
     if (!cartCue) return
     setCartCueOn(true)
-    if (typeof window !== 'undefined' && window.matchMedia('(max-width: 860px)').matches) {
-      setNavOpen(true)
-    }
     const id = window.setTimeout(() => setCartCueOn(false), 2800)
     return () => window.clearTimeout(id)
   }, [cartCue])
@@ -42,6 +39,29 @@ export function Layout() {
             />
           </NavLink>
           <div className="site-header__actions">
+            <NavLink
+              to="/carrito"
+              className={cartCueOn ? 'cart-pin cart-pin--cue' : 'cart-pin'}
+              aria-label={`Carrito, ${itemCount} ${itemCount === 1 ? 'artículo' : 'artículos'}`}
+            >
+              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+                <path
+                  d="M6 8h12l-1 11H7L6 8z"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                />
+                <path
+                  d="M9 8V6.8A2.2 2.2 0 0 1 11.2 4.6h1.6A2.2 2.2 0 0 1 15 6.8V8"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                />
+              </svg>
+              <span className="cart-pin__count" aria-hidden="true">
+                {itemCount}
+              </span>
+            </NavLink>
             <button
               type="button"
               className="nav-toggle"

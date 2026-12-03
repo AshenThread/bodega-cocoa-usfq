@@ -24,16 +24,19 @@ Reserva audiovisual institucional con aprobación humana obligatoria: nada se ap
 
 ## Operating Context
 
-Uso en laptop y celular (estudiantes/profesores). Admin principalmente en escritorio. Retiro y devolución presencial en horario de bodega lun–vie 09:00–18:00. Flujo real: catálogo → carrito → solicitud con comentario de uso → decisión admin → préstamo/devolución.
+Uso en laptop y celular (estudiantes y profesores). Admin principalmente en escritorio. Retiro y devolución de equipos de lunes a viernes, 09:00 a 18:00. Aulas y espacios también el sábado. El domingo no. Flujo real: catálogo, carrito, solicitud con uso opcional, decisión del admin, préstamo y devolución.
 
 ## Capabilities and Constraints
 
-- Auth solo con correo institucional `@usfq.edu.ec` (según PRD).
-- Catálogo de equipos, kits y espacios; selección de unidad (asset) o cantidad (stock).
-- Pedido multi-ítem; aprobación/rechazo manual del pedido completo.
-- Ciclo de estados de reserva visible (texto + color).
-- Carrito con expiración; cancelación con anticipación mínima respecto al retiro.
-- Responsive: móvil ≥ 360 px, escritorio ≥ 1280 px; targets táctiles ≥ 44 px.
+- Auth con correo institucional `@usfq.edu.ec` o `@estud.usfq.edu.ec`.
+- Catálogo de equipos, kits y espacios. Selección de unidad (asset) o cantidad (stock).
+- Pedido multi-ítem. Aprobación o rechazo manual del pedido completo.
+- Campo de uso opcional, visible arriba del envío.
+- Ciclo de estados de reserva visible (texto y color).
+- Carrito con expiración. Cancelación con 60 minutos de anticipación respecto al retiro.
+- En el celular el carrito queda fijo arriba, con la cantidad.
+- Comprobante en A5.
+- Responsive: móvil desde 360 px, escritorio desde 1280 px. Targets táctiles de al menos 44 px.
 - Prioridad de producto adicional confirmada: **muy buen rendimiento web** (peso de assets, LCP del hero, sin trabajo innecesario en el path crítico).
 - Stack existente: app React/Vite en `web/` (no greenfield).
 
