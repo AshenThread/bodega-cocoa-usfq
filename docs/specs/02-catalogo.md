@@ -24,7 +24,7 @@
 
 ## Qué no hace
 
-- No crea equipos. Eso es US-2.4.
+- Crea equipos. Eso es US-2.4, en `/admin/catalogo` (AdminCatalogPage).
 - No lista espacios ni aulas. No están en el catálogo demo.
 
 ## Verificación

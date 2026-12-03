@@ -1,8 +1,8 @@
 # Huecos del PRD
 
 **Proyecto:** Bodega COCOA USFQ  
-**Última revisión:** 2026-12-03 (PRD v1.4)  
-**Fuente oficial:** [`prd.md`](prd.md) v1.4  
+**Última revisión:** 2026-12-03 (PRD v1.5)
+**Fuente oficial:** [`prd.md`](prd.md) v1.5
 **Registro de la visita:** [`../visitas/2026-12-02.md`](../visitas/2026-12-02.md)
 
 Estados: `Abierto` | `Parcial` | `Cerrado`  
@@ -22,7 +22,7 @@ Cuando el cliente confirma un dato, el valor vive en `prd.md`. Este archivo es l
 | H08 | Comprobante | Cerrado | El contenido actual sirve. Tamaño A5, dos copias en una A4 |
 | H09 | Duración default del bloqueo | Cerrado | 7 días |
 | H10 | Fines de semana y cierres | Parcial | Domingo cerrado. Sábado solo espacios y aulas. El admin podrá cerrar fechas exactas, con nota opcional. Ese cierre aún no está en la pantalla |
-| H19 | Alta de equipos y edición de kits | Abierto | Las líneas de una reserva ya se editan desde el catálogo. Falta la pantalla única para crear equipos, kits y fotos |
+| H19 | Alta de equipos y edición de kits | Cerrado | Las líneas de una reserva ya se editan desde el catálogo. La pantalla única para crear equipos, kits y fotos está construida (Admin Catalogo + Admin Kits) y su base está verificada el 3 dic 2026 (PRD §9.1) |
 | H20 | Feriados USFQ | Cerrado | No hay calendario precargado. El admin cierra el día exacto. Nota opcional. Decisión del equipo, 3 dic |
 | H21 | Vehículo del formulario | Cerrado | Formulario propio, en una página. Sin Google Forms ni Sheets |
 | H22 | Tipografía en la UI | Cerrado | La que faltaba es Zalando Sans Expanded, del toolkit v7. Ya queda como fuente de campaña |
@@ -56,5 +56,5 @@ Cuando el cliente confirma un dato, el valor vive en `prd.md`. Este archivo es l
 ## Cómo seguir
 
 1. Lo que falta construir está ordenado en la visita, sección "Lista de cambios para el 16 de diciembre".
-2. H19 sigue abierto: la pantalla única de equipos, kits y fotos todavía no está construida. H23 también: salas y fin de semana, a futuro.
+2. H19 se cerró el 3 dic 2026: la pantalla única de equipos, kits y fotos está construida. H23 sigue abierto: salas y fin de semana, a futuro.
 3. `./scripts/menu.sh` opción `[3]` no vuelve a pintar la matriz en PENDIENTE: el bloque trae la marca `Confirmado 2026-12-02`.

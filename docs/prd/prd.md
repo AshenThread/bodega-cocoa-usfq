@@ -4,7 +4,7 @@
 **Equipo:** Grupo 1  
 **Integrantes:** Ismael Zambrano, Paula Hidalgo, Amelia Duclos  
 **Fecha:** 3 de diciembre de 2026  
-**Versión:** 1.4 (cierre de huecos del equipo)
+**Versión:** 1.5 (migraciones verificadas en Supabase y estado real del admin)
 
 ## 1. Problema y objetivo
 
@@ -48,7 +48,7 @@ Acceso con correo institucional. El alta de equipos y de kits la hace el admin d
 
 ### 3.1 Lo que se mostró el 2 de diciembre de 2026
 
-El prototipo desplegado recorre este flujo. Las tres prioridades altas de §3.2 siguen pendientes.
+El prototipo desplegado recorre este flujo. Las tres prioridades altas de §3.2 ya están Hecho al 3 dic 2026: ver §3.2 y §9.1.
 
 | Pieza | Qué se puede hacer hoy |
 |-------|------------------------|
@@ -69,14 +69,16 @@ Orden acordado con lo que la bodega pidió el 2 dic. El detalle y la fuente est�
 | Prioridad | Cambio | Estado |
 |-----------|--------|--------|
 | Alta | Editar una reserva desde el admin: agregar y quitar productos usando todo el catálogo, no solo lo que ya está en el carrito | Hecho |
-| Alta | Una pantalla del admin para equipos, kits y fotos. La app escribe en Supabase. Sin Google Forms ni Excel | Pendiente |
-| Alta | Editar kits: añadir o quitar piezas, desarmar un kit, crear kits nuevos | Pendiente |
+| Alta | Una pantalla del admin para equipos, kits y fotos. La app escribe en Supabase. Sin Google Forms ni Excel | Hecho |
+| Alta | Editar kits: añadir o quitar piezas, desarmar un kit, crear kits nuevos | Hecho |
 | UX | Domingo y horas fuera de 09:00 a 18:00 en gris. Sábado cerrado para equipos. La rama de espacios existe y se enciende cuando haya un espacio en el catálogo | Hecho |
 | UX | Campo de uso opcional, visible arriba del formulario | Hecho |
 | UX | Carrito del celular fijo arriba, ícono con la cantidad | Hecho |
 | Ajuste | Comprobante en A5 | Hecho |
 | Pendiente del equipo | Tipografía de campaña: Zalando Sans Expanded, del toolkit v7 | Hecho |
 | Después del 16 dic | Reservar salas de uso múltiple | Fuera de este corte |
+
+Al 3 dic 2026, con el código en `web/` y las migraciones verificadas en Supabase (ver §9.1), solo quedan abiertos para el 16 dic: el cierre de fechas exactas por el admin (H10) y las salas de uso múltiple, que quedan fuera de este corte.
 
 ## 4. Reglas de negocio
 
@@ -257,6 +259,10 @@ Estas decisiones cierran huecos que la visita dejó abiertos. No son frases nuev
 - La tipografía de campaña del toolkit es Zalando Sans Expanded. Helvetica Neue LT Std y Baskerville ya tenían sustituto web.
 - Dominio por rol (aclaración del equipo, 03/12/26): estudiantes son solo `@estud.usfq.edu.ec` y nacen `usuario`; admins son `@usfq.edu.ec`. Ser `@usfq.edu.ec` no hace admin solo: se promueve manualmente en Admin → Usuarios. Un estudiante en pasantía puede ser promovido por un admin `@usfq.edu.ec`, nunca por registro. Ver spec 01 y migración `domain_split_estud_staff`.
 
+### Verificación de migraciones, 03/12/26
+
+No es una frase nueva de la bodega. El equipo verificó el 3 dic 2026 que los cinco archivos de `supabase/migrations/` están activos en el proyecto `bodega-cocoa-usfq` y que `domain_split_estud_staff` quedó registrada como `20261203194153`. El detalle por archivo está en §9.1. Con eso, el alta de equipos y la edición de kits (§3.2) pasan a Hecho: el código (`AdminCatalogPage`, `AdminKitsPage`) y la base ya lo tienen.
+
 ## 7. Supuestos y preguntas abiertas
 
 **Supuestos que siguen vigentes:**
@@ -334,8 +340,20 @@ Historias: [`docs/backlog/`](../backlog/README.md). Specs de lo ya construido: [
 | Base de datos | Supabase `bodega-cocoa-usfq` · `https://gptxccsgblbuwbljgqox.supabase.co` · bucket `catalogo` |
 | App web | Render · https://bodega-cocoa-catalogo.onrender.com · código en `web/` |
 | Reservas | Tablas `profiles`, `orders`, `order_items` con RLS. Migraciones en `supabase/migrations/` |
+
+**Migraciones verificadas en Supabase el 3 dic 2026** (proyecto `bodega-cocoa-usfq`, tabla `supabase_migrations.schema_migrations`):
+
+| Archivo local en `supabase/migrations/` | Versión remota | Estado | Qué activa |
+|---|---|---|---|
+| `20261130170000_orders_profiles_rls.sql` | `20261130165127` `orders_profiles_rls` + `20261130165141` `fix_profiles_update_rls` + `20261130165208` `harden_security_definer_grants` | Activa | Tablas `profiles`, `orders`, `order_items`, RLS, `handle_new_user` base. El archivo local es la nota del esquema P0 (D14); la fuente remota son esas tres. |
+| `20261201143000_asset_status_control_and_occupancy.sql` | `20261201192125` `asset_status_control_and_occupancy` | Activa | `assets_status_check`, `sync_asset_status_from_holds`, triggers `order_items_before_asset`, `order_items_after_asset_sync`, `orders_after_status_sync_assets`, policy `lectura assets catalogo`. |
+| `20261203130000_grant_is_admin_execute_to_anon.sql` | `20261203175807` `grant_is_admin_execute_to_anon` | Activa | `grant execute on public.is_admin() to anon`. Verificado: `has_function_privilege('anon','public.is_admin()','EXECUTE') = true`. |
+| `20261203133000_admin_catalog_kits_photos.sql` | `20261203182643` `admin_catalog_kits_photos` | Activa | Policies `admin escribe products/assets/product_images/kits/kit_items`, vista `v_kits` (`security_invoker`), storage `catalogo`: `lectura publica catalogo`, `admin sube fotos catalogo`, `admin reemplaza fotos catalogo`. |
+| `20261203141500_domain_split_estud_staff.sql` | `20261203194153` `domain_split_estud_staff` | Activa y registrada el 3 dic 2026 | `handle_new_user` por dominio (`@estud` → `usuario`, `@usfq` → `usuario` salvo bootstrap `admin`), trigger `on_auth_user_created` en `auth.users`, `prevent_role_self_change` y trigger `profiles_prevent_role_self_change`. Antes del 3 dic las funciones ya corrían en remoto pero sin fila en `schema_migrations`; el 3 dic se registró con `apply_migration` (idempotente). |
+
+Verificación del 3 dic 2026: triggers presentes `order_items_after_asset_sync`, `order_items_before_asset`, `orders_after_status_sync_assets`, `orders_set_updated_at`, `profiles_prevent_role_self_change`, `on_auth_user_created` en `auth.users`; vista `v_kits` con `items` agregados; RLS de `products`, `assets`, `kits`, `kit_items`, `product_images`, `profiles`, `orders`, `order_items` activa; bucket `catalogo` con lectura pública y escritura solo admin.
 <!-- /PRD:INFRA -->
 
 ## 10. Uso de IA
 
-Grok (xAI) ayudó a estructurar el PRD inicial. Cursor apoyó la v1.1 y la v1.2 (ciclo de estados, cifras, prioridad del 2 dic). La **v1.3** incorpora la visita del 2 de diciembre de 2026 a partir de las notas del equipo y del resumen de la transcripción. La transcripción cruda no se sube al repositorio. Identidad visual: **Paula Hidalgo** y **Amelia Duclos**. Las decisiones de esta versión las revisa el equipo. No se agregan reglas de negocio que la bodega no haya dicho.
+Grok (xAI) ayudó a estructurar el PRD inicial. Cursor apoyó la v1.1 y la v1.2 (ciclo de estados, cifras, prioridad del 2 dic). La **v1.3** incorpora la visita del 2 de diciembre de 2026 a partir de las notas del equipo y del resumen de la transcripción. La **v1.5** marca como Hecho el alta de equipos y la edición de kits y detalla la verificación de migraciones en Supabase del 3 dic 2026 (§9.1). La transcripción cruda no se sube al repositorio. Identidad visual: **Paula Hidalgo** y **Amelia Duclos**. Las decisiones de esta versión las revisa el equipo. No se agregan reglas de negocio que la bodega no haya dicho.

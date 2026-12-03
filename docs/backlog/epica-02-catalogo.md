@@ -88,7 +88,8 @@ Criterios:
 
 ## US-2.4 Cargar un equipo nuevo por formulario
 
-**Estado:** Pendiente 16 dic. Prioridad alta. Visita, minuto 11:00 a 14:30  
+**Estado:** Implementada. Prioridad alta. Visita, minuto 11:00 a 14:30  
+**Pantalla:** `web/src/pages/AdminCatalogPage.tsx` (`/admin/catalogo`)  
 **Como** administrador o pasante sin conocimientos técnicos  
 **quiero** una sola pantalla del admin para el equipo, la foto y los kits  
 **para** publicar y corregir el inventario sin Excel y sin salir de la aplicación.
@@ -111,7 +112,8 @@ No hay Google Forms ni Google Sheets. La app en Render es la que escribe.
 
 ## US-2.5 Editar un kit
 
-**Estado:** Pendiente 16 dic. Prioridad alta. Visita, minuto 14:40 a 16:40  
+**Estado:** Implementada. Prioridad alta. Visita, minuto 14:40 a 16:40  
+**Pantalla:** `web/src/pages/AdminKitsPage.tsx` (`/admin/kits`)  
 **Como** administrador  
 **quiero** quitar una pieza dañada, añadir otra, desarmar un kit o crear uno nuevo  
 **para** completar otros kits sin esperar una carga externa.

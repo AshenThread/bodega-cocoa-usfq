@@ -1,8 +1,8 @@
 # Spec: kits
 
-**Historia:** US-2.3  
-**Estado:** implementada para consulta y reserva. Sin edición.  
-**Pantalla:** `/kits`
+**Historia:** US-2.3, US-2.5  
+**Estado:** implementada para consulta, reserva y edición admin.  
+**Pantallas:** `/kits`, `/admin/kits`
 
 ## Comportamiento
 
@@ -13,12 +13,14 @@
 - Con sesión, `addLine({ kind: 'kit', kitId, label })` crea **una** línea con `kit_id`. No copia las piezas como líneas sueltas.
 - El botón se deshabilita mientras esa alta está en curso.
 
-## Qué no hace
+## Qué ve el admin (US-2.5)
 
-- No añade ni quita piezas.
-- No desarma un kit.
-- No crea un kit nuevo.
-- Eso es US-2.5, prioridad alta del 16 dic.
+- `/admin/kits` crea kits, añade o quita piezas (`kit_items` con `source: 'admin'`), desarma (deja `published_on_web = false` y borra las piezas) y cambia la foto en el bucket `catalogo`.
+- La reserva del estudiante sigue siendo una sola línea con `kit_id`.
+
+## Qué no hace en esta pantalla
+
+- No lista espacios ni aulas. No están en el catálogo demo.
 
 ## Verificación
 

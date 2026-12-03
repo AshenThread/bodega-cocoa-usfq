@@ -33,10 +33,10 @@ Igual que el panel de pedidos: sin sesión va a `/login`. Sin rol admin, el avis
 - Si esa relación desaparece y nadie más la tiene, vuelve a `disponible`, salvo que el estado sea de reparación, daño, extravío o baja: esos no los pisa el sync.
 - El carrito también aparta. Deuda D13, por si un carrito expirado no libera la unidad.
 
-## Qué no hace
+## Qué no hace esta pantalla
 
-- No crea un equipo nuevo. US-2.4.
-- No edita las piezas de un kit. US-2.5.
+- Crea un equipo nuevo. Eso es US-2.4, en `/admin/catalogo` (AdminCatalogPage).
+- Edita las piezas de un kit. Eso es US-2.5, en `/admin/kits` (AdminKitsPage).
 
 ## Verificación
 

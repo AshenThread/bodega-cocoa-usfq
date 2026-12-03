@@ -15,6 +15,8 @@ El estado `Implementada` describe lo que corre hoy en `web/`. El estado `Pendien
 | Mis reservas | `/mis-reservas` | [US-3.5](epica-03-reserva.md), [US-4.2](epica-04-documentos.md) | [05-mis-reservas](../specs/05-mis-reservas.md) |
 | Admin pedidos | `/admin` | [US-4.1](epica-04-documentos.md), [US-5.1](epica-05-admin.md) | [06-admin-pedidos](../specs/06-admin-pedidos.md) |
 | Admin inventario | `/admin/inventario` | [US-5.3](epica-05-admin.md) | [07-admin-inventario](../specs/07-admin-inventario.md) |
+| Admin catálogo | `/admin/catalogo` | [US-2.4](epica-02-catalogo.md) | [07-admin-inventario](../specs/07-admin-inventario.md), [02-catalogo](../specs/02-catalogo.md) |
+| Admin kits | `/admin/kits` | [US-2.5](epica-02-catalogo.md) | [03-kits](../specs/03-kits.md) |
 | Comprobante | botón en reservas y en admin | [US-4.2](epica-04-documentos.md) | [08-comprobante](../specs/08-comprobante.md) |
 
 ## Épicas
