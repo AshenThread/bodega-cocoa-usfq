@@ -1,15 +1,17 @@
-# Estado del proyecto: Bodega COCOA USFQ
+# Estado del proyecto — Bodega COCOA USFQ
 
-- **Actualizado:** 2026-12-02
-- **Nota:** Avance #3 documentado con la visita a la bodega. El prototipo que se mostró no se modificó en este cierre.
+- **Actualizado:** 2026-12-03 12:54:20 -05
+- **Nota:** Repo actualizado vía menú opción 2
 - **Rama:** `main`
 - **Repo:** https://github.com/AshenThread/bodega-cocoa-usfq
-- **App:** https://bodega-cocoa-catalogo.onrender.com
+- **GitHub:** Sincronizado con origin/main
+- **Commit:** `a38e95f`
+- **Scripts (autoría):** Ismael Zambrano — `menu.sh`
 
 ## Entrega actual
 
-Avance #3. Prototipo presentado al cliente el 2 de diciembre de 2026. Registro: `docs/visitas/2026-12-02.md`. PRD v1.3.
+Avance #3. Prototipo presentado al cliente (2 dic 2026). Registro: docs/visitas/2026-12-02.md
 
 ## Próximo
 
-Presentación final del 16 de diciembre de 2026. El orden de los cambios está en la visita: editar líneas de la reserva, formulario de alta de equipos, editar kits, calendario en gris, uso opcional, carrito fijo en el celular, comprobante A5.
+Presentación final del 16 de diciembre de 2026. Prioridad: docs/visitas/2026-12-02.md
