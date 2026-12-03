@@ -40,8 +40,9 @@ export function LoginPage() {
     <section className="auth-panel">
       <h1>{mode === 'login' ? 'Iniciar sesión' : 'Crear cuenta'}</h1>
       <p className="auth-panel__lead">
-        Solo correos institucionales <strong>@usfq.edu.ec</strong>. El primer
-        usuario registrado queda como administrador (arranque de la demo).
+        Solo correos institucionales: estudiantes <strong>@estud.usfq.edu.ec</strong> y
+        personal <strong>@usfq.edu.ec</strong>. Solo el personal puede ser
+        administrador, y solo si la bodega lo promueve desde Admin → Usuarios.
       </p>
 
       <form className="form-stack" onSubmit={onSubmit}>
@@ -62,7 +63,7 @@ export function LoginPage() {
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            placeholder="nombre@usfq.edu.ec"
+            placeholder="nombre@estud.usfq.edu.ec o nombre@usfq.edu.ec"
             autoComplete="email"
             required
           />

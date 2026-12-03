@@ -23,12 +23,28 @@ type AuthContextValue = {
 
 const AuthContext = createContext<AuthContextValue | null>(null)
 
-const INSTITUTIONAL_DOMAIN = '@usfq.edu.ec'
+const STAFF_DOMAIN = '@usfq.edu.ec'
+const STUDENT_DOMAIN = '@estud.usfq.edu.ec'
+
+function normalizeEmail(email: string): string {
+  return email.trim().toLowerCase()
+}
+
+function isStudentEmail(email: string): boolean {
+  return normalizeEmail(email).endsWith(STUDENT_DOMAIN)
+}
+
+function isStaffEmail(email: string): boolean {
+  return normalizeEmail(email).endsWith(STAFF_DOMAIN)
+}
+
+function isInstitutionalEmail(email: string): boolean {
+  return isStudentEmail(email) || isStaffEmail(email)
+}
 
 function validateInstitutionalEmail(email: string): string | null {
-  const normalized = email.trim().toLowerCase()
-  if (!normalized.endsWith(INSTITUTIONAL_DOMAIN)) {
-    return `Usa un correo ${INSTITUTIONAL_DOMAIN}`
+  if (!isInstitutionalEmail(email)) {
+    return `Usa un correo ${STUDENT_DOMAIN} (estudiantes) o ${STAFF_DOMAIN} (personal)`
   }
   return null
 }

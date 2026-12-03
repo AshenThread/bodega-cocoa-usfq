@@ -11,9 +11,9 @@ Pantalla: `web/src/pages/LoginPage.tsx`. Sesión: `web/src/context/AuthContext.t
 
 Criterios:
 
-- DADO que escribo un correo que no termina en `@usfq.edu.ec`
+- DADO que escribo un correo que no es `@estud.usfq.edu.ec` ni `@usfq.edu.ec`
 - CUANDO intento entrar o crear la cuenta
-- ENTONCES veo "Usa un correo @usfq.edu.ec" y no se abre sesión
+- ENTONCES veo "Usa un correo @estud.usfq.edu.ec (estudiantes) o @usfq.edu.ec (personal)" y no se abre sesión
 
 - DADO que el correo es institucional y la contraseña es correcta
 - CUANDO envío el formulario de entrada
@@ -23,7 +23,7 @@ Criterios:
 - CUANDO envío el formulario
 - ENTONCES veo "Correo o contraseña incorrectos"
 
-`@estud.usfq.edu.ec` pasa la validación actual porque termina en `@usfq.edu.ec`.
+`@estud.usfq.edu.ec` (estudiante) nace `usuario`; `@usfq.edu.ec` (personal) nace `usuario` salvo bootstrap. Solo un admin promueve a `admin` en Admin → Usuarios.
 
 ## US-1.2 Cerrar sesión
 

@@ -79,7 +79,7 @@ Lo que sigue para el 16 de diciembre: la pantalla única para cargar y editar eq
 | Rol | Correo |
 |-----|--------|
 | Admin | `admin.demo@usfq.edu.ec` |
-| Estudiante | `estudiante.demo@usfq.edu.ec` |
+| Estudiante | `estudiante.demo@estud.usfq.edu.ec` |
 
 > ⚠️ Las contraseñas demo **no se versionan** en este repo público: pídelas al equipo e intercámbialas antes de cualquier entorno real. Ya fueron publicadas una vez — **rótalas en Supabase Auth** aunque se borren de aquí, porque el historial de git las conserva.
 

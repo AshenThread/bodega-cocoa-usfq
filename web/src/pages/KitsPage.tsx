@@ -87,35 +87,20 @@ export function KitsPage() {
         <div className="state-block">No hay kits en el catálogo.</div>
       )}
 
-      <div className="grid">
+      <div className="kit-catalog">
         {kits.map((kit) => (
-          <article key={kit.id} className="card">
-            <div className="card__media">
+          <article key={kit.id} className="kit-line">
+            <div className="kit-line__media">
               {kit.image_url ? (
-                <img src={kit.image_url} alt={kit.name} loading="lazy" />
+                <img src={kit.image_url} alt="" width={160} height={120} loading="lazy" />
               ) : (
-                <div className="card__placeholder">Sin foto</div>
+                <div className="kit-line__placeholder">Sin foto</div>
               )}
             </div>
-            <div className="card__body">
-              <span className="card__category">Kit</span>
-              <h2 className="card__title">{kit.name}</h2>
-              {kit.description && (
-                <p style={{ margin: 0, color: '#555', fontSize: '14px' }}>
-                  {kit.description}
-                </p>
-              )}
-              <div className="card__stats">
-                {typeof kit.available_count === 'number' && (
-                  <span className="badge badge--success">
-                    Disponibles {kit.available_count}
-                  </span>
-                )}
-                <span className="badge badge--muted">
-                  {kit.items?.length ?? 0} componentes
-                </span>
-              </div>
-              {kit.items?.length > 0 && (
+            <div className="kit-line__body">
+              <h2>{kit.name}</h2>
+              {kit.description && <p>{kit.description}</p>}
+              {kit.items?.length > 0 ? (
                 <ul className="kit-items">
                   {kit.items.map((item, idx) => (
                     <li key={`${kit.id}-${item.product_id}-${idx}`}>
@@ -123,26 +108,18 @@ export function KitsPage() {
                     </li>
                   ))}
                 </ul>
+              ) : (
+                <p className="field__hint">Sin piezas.</p>
               )}
-              <button
-                type="button"
-                className="btn btn--primary btn--block"
-                style={{ marginTop: 12 }}
-                disabled={busyId === kit.id}
-                onClick={() => void handleAddKit(kit)}
-              >
-                {busyId === kit.id ? (
-                  'Agregando…'
-                ) : (
-                  <>
-                    Reservar kit
-                    <span className="btn__mark" aria-hidden="true">
-                      →
-                    </span>
-                  </>
-                )}
-              </button>
             </div>
+            <button
+              type="button"
+              className="btn btn--primary"
+              disabled={busyId === kit.id}
+              onClick={() => void handleAddKit(kit)}
+            >
+              {busyId === kit.id ? 'Agregando…' : 'Reservar kit'}
+            </button>
           </article>
         ))}
       </div>

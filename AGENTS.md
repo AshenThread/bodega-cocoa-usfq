@@ -85,6 +85,6 @@ Cada pantalla sale de una historia. Cada historia tiene criterios DADO / CUANDO 
 | Rol | Correo |
 |-----|--------|
 | Admin | `admin.demo@usfq.edu.ec` |
-| Estudiante | `estudiante.demo@usfq.edu.ec` |
+| Estudiante | `estudiante.demo@estud.usfq.edu.ec` |
 
 Las contraseñas no se escriben en este archivo ni en el README.

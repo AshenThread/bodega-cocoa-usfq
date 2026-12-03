@@ -255,6 +255,7 @@ Estas decisiones cierran huecos que la visita dejó abiertos. No son frases nuev
 - No se programa un calendario de feriados ni de semestre. El admin cierra fechas exactas, con una nota opcional, y ese día no se puede pedir.
 - Las salas de uso múltiple no están en el catálogo. A futuro, ellas y las aulas son las únicas que se reservan en fin de semana. Eso no se construye ahora.
 - La tipografía de campaña del toolkit es Zalando Sans Expanded. Helvetica Neue LT Std y Baskerville ya tenían sustituto web.
+- Dominio por rol (aclaración del equipo, 03/12/26): estudiantes son solo `@estud.usfq.edu.ec` y nacen `usuario`; admins son `@usfq.edu.ec`. Ser `@usfq.edu.ec` no hace admin solo: se promueve manualmente en Admin → Usuarios. Un estudiante en pasantía puede ser promovido por un admin `@usfq.edu.ec`, nunca por registro. Ver spec 01 y migración `domain_split_estud_staff`.
 
 ## 7. Supuestos y preguntas abiertas
 
